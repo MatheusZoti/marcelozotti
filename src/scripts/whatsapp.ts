@@ -1,13 +1,6 @@
 // Rastreia todo clique em link de WhatsApp marcado com data-cta.
-// O link funciona sozinho (href completo); este script só avisa o Google Tag Manager.
-
-type EventoDataLayer = { event: string; [chave: string]: unknown };
-
-declare global {
-  interface Window {
-    dataLayer?: EventoDataLayer[];
-  }
-}
+// O link funciona sozinho (href completo); este script só avisa o Analytics (e o GTM, quando entrar).
+import { registrar } from './medir';
 
 document.addEventListener('click', (evento) => {
   const alvo = evento.target;
@@ -16,8 +9,5 @@ document.addEventListener('click', (evento) => {
   const link = alvo.closest<HTMLAnchorElement>('a[data-cta]');
   if (!link) return;
 
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'whatsapp_click', cta: link.dataset.cta });
+  registrar('whatsapp_click', { cta: link.dataset.cta });
 });
-
-export {};

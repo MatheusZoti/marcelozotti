@@ -156,14 +156,12 @@ const poeira = Array.from({ length: 10 }, () => ({
 
 <script>
   // Registra os cliques nos links (o do WhatsApp já é registrado por scripts/whatsapp.ts)
-  type JanelaComDataLayer = Window & { dataLayer?: Record<string, unknown>[] };
+  import { registrar } from '../scripts/medir';
 
   document.addEventListener('click', (evento) => {
     const link = (evento.target as Element).closest<HTMLAnchorElement>('a[data-link]');
     if (!link) return;
-    const janela = window as JanelaComDataLayer;
-    janela.dataLayer = janela.dataLayer ?? [];
-    janela.dataLayer.push({ event: 'link_click', destino: link.dataset.link });
+    registrar('link_click', { destino: link.dataset.link });
   });
 </script>
 

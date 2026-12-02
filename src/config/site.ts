@@ -4,6 +4,11 @@
 // e este tem 8 (41 9962-6962). Se mudar, altere apenas esta linha.
 export const WHATSAPP_NUMERO = '554199626962';
 
+// Google Analytics 4 (tag do Google direto no site). Vazio = Analytics desligado.
+// Quando o GTM entrar (Google Ads e Meta), o GA4 pode passar para dentro do GTM: nesse caso,
+// deixe GA_ID vazio aqui, senão as visitas são contadas duas vezes.
+export const GA_ID = 'G-S7F685SD58';
+
 // PENDENTE: ID do contêiner do Google Tag Manager (ex.: 'GTM-XXXXXXX'). Vazio = GTM desligado.
 export const GTM_ID = '';
 

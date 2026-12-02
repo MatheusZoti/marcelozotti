@@ -6,7 +6,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/luz.css';
 import '../styles/movimento.css';
-import { GTM_ID, SITE } from '../config/site';
+import { GA_ID, GTM_ID, SITE } from '../config/site';
 
 interface Props {
   titulo?: string;
@@ -49,6 +49,21 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonica} />
     <!-- PENDENTE: imagem Open Graph 1200×630 -->
     <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      GA_ID && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+          <script is:inline define:vars={{ GA_ID }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', GA_ID);
+          </script>
+        </>
+      )
+    }
 
     {
       GTM_ID && (
