@@ -3,7 +3,7 @@
 // e os números da operação em linhas de painel (número grande, rótulo ao lado).
 // No celular: título, foto, texto e números; em telas largas, a foto à esquerda.
 import { Picture } from 'astro:assets';
-import fotoEscritorio from '../../assets/fotos/curso-marcelo-escritorio.jpg';
+import fotoMarcelo from '../../assets/fotos/hero-marcelo-retrato.jpg'; // a mesma foto do topo
 import { marcelo } from '../../conteudo/curso';
 ---
 
@@ -21,11 +21,11 @@ import { marcelo } from '../../conteudo/curso';
 
     <figure class="placa placa--acesa marcelo__foto" data-revelar>
       <Picture
-        src={fotoEscritorio}
+        src={fotoMarcelo}
         formats={['avif', 'webp']}
         widths={[480, 720, 960]}
         sizes="(min-width: 1024px) 540px, 92vw"
-        alt="Marcelo Zotti sorrindo, sentado à mesa do escritório da Brazotti, com o logo da empresa na parede"
+        alt="Marcelo Zotti sorrindo, sentado, de óculos, blazer cinza e camiseta preta"
         loading="lazy"
       />
     </figure>
@@ -107,10 +107,11 @@ import { marcelo } from '../../conteudo/curso';
   .marcelo__foto :global(img) {
     width: 100%;
     height: auto;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 4 / 5;
+    object-position: 50% 20%;
     object-fit: cover;
     border-radius: 21px;
-    /* a parede clara do escritório não ofusca o escuro da página */
+    /* o pé da foto se dissolve no escuro da página */
     mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
     filter: brightness(0.9) saturate(0.95);
   }

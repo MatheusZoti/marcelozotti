@@ -1,11 +1,11 @@
 ---
 // Bloco 1 · Hero do curso: selo, título com o nome do curso, apoio e o formulário (o único foco
-// laranja da tela). Ao lado (embaixo, no celular), o Marcelo no galpão com as placas de dados do
+// laranja da tela). Ao lado (embaixo, no celular), o Marcelo (a mesma foto do topo da mentoria) com as placas de dados do
 // curso em órbita, como no hero da mentoria. Luz no máximo: feixe a 67,5° e brilho atrás da foto.
 // Entrada só com CSS (o conteúdo aparece mesmo sem JavaScript). A foto e as placas esperam
 // aparecer na tela para entrar (data-revelar), o que no celular acontece depois do formulário.
 import { Picture } from 'astro:assets';
-import fotoGalpao from '../../assets/fotos/curso-marcelo-galpao.jpg';
+import fotoHero from '../../assets/fotos/hero-marcelo-retrato.jpg'; // a mesma foto do topo da mentoria
 import { hero } from '../../conteudo/curso';
 import PlacaDado from '../ui/PlacaDado.astro';
 import Formulario from './Formulario.astro';
@@ -48,11 +48,11 @@ const palavras = hero.tituloAntes.split(' ');
     <div class="curso-hero__palco" data-revelar>
       <figure class="placa placa--acesa curso-hero__foto">
         <Picture
-          src={fotoGalpao}
+          src={fotoHero}
           formats={['avif', 'webp']}
           widths={[360, 540, 720, 960]}
           sizes="(min-width: 1024px) 380px, 86vw"
-          alt="Marcelo Zotti, de óculos e camiseta azul-marinho, explicando no galpão da Brazotti, com caixas de produtos ao fundo"
+          alt="Marcelo Zotti sorrindo, sentado, de óculos, blazer cinza e camiseta preta"
           loading="eager"
           fetchpriority="high"
         />
@@ -272,6 +272,11 @@ const palavras = hero.tituloAntes.split(' ');
     display: grid;
   }
 
+  /* número ímpar de placas: a última ocupa a fileira inteira, sem buraco ao lado */
+  .curso-hero__orbita:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   /* entrada: cada placa sobe desfocada e assenta (na órbita, vem do seu lado) */
   .curso-hero__dados :global(.curso-hero__dado) {
     --entra-x: 0px;
@@ -369,15 +374,16 @@ const palavras = hero.tituloAntes.split(' ');
       left: -2%;
       top: 8%;
     }
+    /* três placas em zigue-zague: esquerda no alto, direita no meio, esquerda embaixo */
     .curso-hero__orbita--2 {
       --flutua: 7.2s;
-      left: -6%;
-      top: 60%;
+      right: -6%;
+      top: 38%;
     }
     .curso-hero__orbita--3 {
       --flutua: 5.6s;
-      right: -4%;
-      top: 2%;
+      left: -6%;
+      bottom: 6%;
     }
     .curso-hero__orbita--4 {
       --flutua: 6.8s;
@@ -386,11 +392,11 @@ const palavras = hero.tituloAntes.split(' ');
     }
 
     .curso-hero__orbita--1 :global(.curso-hero__dado),
-    .curso-hero__orbita--2 :global(.curso-hero__dado) {
+    .curso-hero__orbita--3 :global(.curso-hero__dado) {
       --entra-x: -48px;
       --entra-y: 0px;
     }
-    .curso-hero__orbita--3 :global(.curso-hero__dado),
+    .curso-hero__orbita--2 :global(.curso-hero__dado),
     .curso-hero__orbita--4 :global(.curso-hero__dado) {
       --entra-x: 48px;
       --entra-y: 0px;

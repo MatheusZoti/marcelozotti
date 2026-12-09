@@ -49,21 +49,6 @@ const fotos = [
     qualidade: 65,
     desfoque: 1.2, // leve: some no escuro e comprime muito melhor
   },
-  // página do curso (/curso/): fotos só com o Marcelo (o parceiro ainda não autorizou)
-  {
-    origem: 'VISITA_BRAZOTTI-31.jpg',
-    destino: 'curso-marcelo-galpao.jpg', // topo: Marcelo explicando no galpão
-    recorte: { left: 0, top: 0, width: 4032, height: 5040 }, // 4:5
-    largura: 1200,
-    qualidade: 80,
-  },
-  {
-    origem: 'VISITA_BRAZOTTI-122.jpg',
-    destino: 'curso-marcelo-escritorio.jpg', // "Quem ensina": mesa do escritório da Brazotti
-    recorte: { left: 1000, top: 0, width: 5040, height: 4032 }, // 5:4
-    largura: 1200,
-    qualidade: 80,
-  },
 ];
 
 const filtro = process.argv[2] ?? '';

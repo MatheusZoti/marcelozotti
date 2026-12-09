@@ -19,7 +19,6 @@ export const hero = {
   dados: [
     { numero: '4', rotulo: 'módulos', acesa: true },
     { numero: '16', rotulo: 'aulas + bônus' },
-    { numero: '1', rotulo: 'tarefa por aula' },
     // PENDENTE: confirmar com o cliente (slide 2 do módulo 1). Sem confirmação, trocar por
     // { numero: '6+', rotulo: 'anos vendendo em marketplaces', acesa: true }.
     { numero: '600 mil+', rotulo: 'pedidos na operação do Marcelo', acesa: true },
@@ -70,7 +69,7 @@ export interface Modulo {
 export const modulos = {
   rotulo: 'O caminho',
   titulo: '4 módulos, do primeiro passo ao primeiro pedido despachado.',
-  apoio: 'Cada aula termina com uma tarefa prática. Você sai de cada módulo com algo pronto.',
+  apoio: 'Uma sequência pensada para você sair de cada módulo com algo pronto.',
   lista: [
     {
       numero: '01',
@@ -214,7 +213,7 @@ export const faq = {
 export const final = {
   rotulo: 'Lista de espera',
   titulo: 'Garanta seu lugar na turma de fundadores.',
-  resumo: ['4 módulos', '16 aulas + bônus', '1 tarefa por aula'],
+  resumo: ['4 módulos', '16 aulas + bônus'],
   apoio: 'Leva 20 segundos. Na próxima tela, você entra no grupo.',
 };
 
