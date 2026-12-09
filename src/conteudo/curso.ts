@@ -38,25 +38,6 @@ export const dores = {
   franqueza: 'É para quem quer aprender a vender do jeito certo, com método e pé no chão.',
 };
 
-// Exemplo da aula 8 (módulo 2). Não são taxas oficiais nem resultado de aluno.
-export const conta = {
-  rotulo: 'Antes do primeiro estoque',
-  titulo: 'Comprar por R$ 50 e vender por R$ 70 não é R$ 20 de lucro.',
-  apoio:
-    'Antes do lucro, saem tarifa, frete, impostos, embalagem, operação e publicidade. Um exemplo do curso:',
-  preco: 100,
-  saidas: [
-    { nome: 'Custo do produto', valor: 40 },
-    { nome: 'Envio (produto de 1 kg)', valor: 16.85 },
-    { nome: 'Tarifa do Mercado Livre (12%)', valor: 12 },
-    { nome: 'Impostos (8%)', valor: 8 },
-    { nome: 'Operação (5%)', valor: 5 },
-    { nome: 'Publicidade (5%)', valor: 5 },
-    { nome: 'Embalagem', valor: 2 },
-  ],
-  nota: 'Exemplo da aula 8. Cada produto tem a sua conta, e o curso ensina você a fazer a sua antes de comprar.',
-};
-
 export interface Modulo {
   numero: string;
   nome: string;
