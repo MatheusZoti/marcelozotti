@@ -1,0 +1,116 @@
+---
+// Rodapé enxuto do curso: assinatura completa do logo (≥ 280 px, regra do brand book), o aviso
+// de conteúdo educativo, a nota de privacidade, © e o crédito da Ilimita (como no rodapé da
+// mentoria). [data-rodape] esconde o botão flutuante quando o rodapé aparece.
+import logo from '../../assets/logos/logo-transparente-p-fundo-escuro.svg?url';
+import { rodape } from '../../conteudo/curso';
+import SimboloIlimita from '../ui/SimboloIlimita.astro';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="curso-rodape" data-rodape>
+  <div class="container">
+    <img
+      class="curso-rodape__logo"
+      src={logo}
+      alt="Marcelo Zotti, mentor de marketplaces"
+      width="300"
+      height="186"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <div class="curso-rodape__textos">
+      <p>{rodape.aviso}</p>
+      <p>{rodape.privacidade}</p>
+    </div>
+
+    <div class="curso-rodape__linha">
+      <p>© {ano} Marcelo Zotti</p>
+      <a class="curso-rodape__credito" href="https://ilimita.com.br" target="_blank" rel="noopener">
+        Feito com amor
+        <SimboloIlimita class="curso-rodape__ilimita" />
+        <span class="visualmente-oculto">pela Ilimita (abre em uma nova aba)</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .curso-rodape {
+    padding: 64px 0 calc(32px + env(safe-area-inset-bottom));
+    background: var(--navy-noite);
+    border-top: 1px solid color-mix(in oklab, var(--offwhite) 8%, transparent);
+  }
+
+  .curso-rodape__logo {
+    display: block;
+    width: 280px; /* mínimo do brand book para a assinatura completa */
+    height: auto;
+    /* o arquivo já traz a área de proteção em volta do desenho */
+    margin-left: -18px;
+  }
+
+  .curso-rodape__textos {
+    display: grid;
+    gap: 6px;
+    max-width: 44rem;
+    margin-top: 32px;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--texto-suave);
+  }
+
+  .curso-rodape__linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid color-mix(in oklab, var(--offwhite) 8%, transparent);
+    font-size: 0.75rem;
+    color: var(--texto-apagado);
+  }
+
+  /* crédito da Ilimita: discreto, acende de leve com o mouse */
+  .curso-rodape__credito {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--texto-apagado);
+    transition: color var(--transicao);
+  }
+
+  .curso-rodape__credito :global(.curso-rodape__ilimita) {
+    width: auto;
+    height: 18px;
+    transition:
+      color var(--transicao),
+      rotate 600ms var(--mola);
+  }
+
+  @media (hover: hover) {
+    .curso-rodape__credito:hover {
+      color: var(--texto-suave);
+    }
+
+    .curso-rodape__credito:hover :global(.curso-rodape__ilimita) {
+      color: var(--offwhite);
+      rotate: 12deg;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .curso-rodape__logo {
+      width: 300px;
+    }
+  }
+</style>

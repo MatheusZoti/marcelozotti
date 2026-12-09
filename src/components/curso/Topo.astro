@@ -1,0 +1,47 @@
+---
+// Topo da página do curso: só o símbolo MZ, sem link e sem botão (o foco é o formulário).
+import Simbolo from '../../assets/logos/simbolo-transparente-p-fundo-escuro.svg';
+---
+
+<header class="topo">
+  <div class="container">
+    <Simbolo class="topo__simbolo" role="img" aria-label="Marcelo Zotti" />
+  </div>
+</header>
+
+<style>
+  .topo {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    padding-top: 12px;
+  }
+
+  /* o SVG inclui a área de proteção do símbolo; a margem negativa alinha o desenho ao texto */
+  .topo__simbolo {
+    display: block;
+    width: 104px;
+    height: auto;
+    margin-left: -8px;
+    animation: topo-entra 900ms var(--saida) 120ms backwards;
+  }
+
+  @keyframes topo-entra {
+    from {
+      opacity: 0;
+      translate: 0 -14px;
+      filter: blur(6px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .topo {
+      padding-top: 20px;
+    }
+
+    .topo__simbolo {
+      width: 128px;
+      margin-left: -10px;
+    }
+  }
+</style>

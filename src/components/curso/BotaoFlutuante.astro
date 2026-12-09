@@ -1,0 +1,101 @@
+---
+// Botão flutuante do curso, só no celular: leva ao formulário do fim da página.
+// Aparece depois do hero e some quando um formulário, outro botão laranja ou o rodapé está na
+// tela, para nunca haver dois focos laranja ao mesmo tempo (regra do brand book).
+// Começa escondido: sem JavaScript, os formulários continuam ao alcance da rolagem.
+---
+
+<a
+  class="curso-flutuante botao-luz"
+  href="#inscricao-final"
+  data-curso-flutuante
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <span>Quero entrar na lista</span>
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M12 5v13M6 13l6 6 6-6"></path>
+  </svg>
+</a>
+
+<script>
+  const botao = document.querySelector<HTMLAnchorElement>('[data-curso-flutuante]');
+  const celular = window.matchMedia('(max-width: 767px)');
+
+  if (botao && 'IntersectionObserver' in window) {
+    // o que, estando na tela, esconde o botão: o hero, os formulários, outros botões laranja
+    // e o rodapé
+    const bloqueios = [
+      ...document.querySelectorAll<HTMLElement>('.curso-hero, .lista, .botao--acao, [data-rodape]'),
+    ];
+    const visiveis = new Set<Element>();
+
+    const atualizar = () => {
+      const mostrar = celular.matches && visiveis.size === 0;
+      botao.classList.toggle('curso-flutuante--visivel', mostrar);
+      botao.toggleAttribute('aria-hidden', !mostrar);
+      botao.tabIndex = mostrar ? 0 : -1;
+    };
+
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) =>
+        entrada.isIntersecting ? visiveis.add(entrada.target) : visiveis.delete(entrada.target),
+      );
+      atualizar();
+    });
+    bloqueios.forEach((el) => observador.observe(el));
+    celular.addEventListener('change', atualizar);
+  }
+</script>
+
+<style>
+  .curso-flutuante {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    border-radius: 999px; /* o visual de luz vem de .botao-luz (styles/luz.css) */
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    opacity: 0;
+    translate: 0 24px;
+    pointer-events: none;
+    /* inclui --foco e transform para manter o retorno de toque de .botao-luz */
+    transition:
+      opacity 260ms ease,
+      translate 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      --foco 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .curso-flutuante--visivel {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 768px) {
+    .curso-flutuante {
+      display: none;
+    }
+  }
+</style>

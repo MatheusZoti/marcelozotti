@@ -1,6 +1,7 @@
 // Gera as versões web das fotos e dos logos usados no site.
 // Os originais (fotos de 10–19 MB e SVGs com metadados) nunca são alterados nem publicados.
-// Uso: npm run assets
+// Uso: npm run assets            (tudo)
+//      npm run assets -- curso   (só os arquivos cujo nome de destino contém "curso")
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -48,7 +49,24 @@ const fotos = [
     qualidade: 65,
     desfoque: 1.2, // leve: some no escuro e comprime muito melhor
   },
+  // página do curso (/curso/): fotos só com o Marcelo (o parceiro ainda não autorizou)
+  {
+    origem: 'VISITA_BRAZOTTI-31.jpg',
+    destino: 'curso-marcelo-galpao.jpg', // topo: Marcelo explicando no galpão
+    recorte: { left: 0, top: 0, width: 4032, height: 5040 }, // 4:5
+    largura: 1200,
+    qualidade: 80,
+  },
+  {
+    origem: 'VISITA_BRAZOTTI-122.jpg',
+    destino: 'curso-marcelo-escritorio.jpg', // "Quem ensina": mesa do escritório da Brazotti
+    recorte: { left: 1000, top: 0, width: 5040, height: 4032 }, // 5:4
+    largura: 1200,
+    qualidade: 80,
+  },
 ];
+
+const filtro = process.argv[2] ?? '';
 
 const logos = [
   'simbolo/simbolo-transparente-p-fundo-escuro.svg',
@@ -59,6 +77,7 @@ await mkdir(saidaFotos, { recursive: true });
 await mkdir(saidaLogos, { recursive: true });
 
 for (const foto of fotos) {
+  if (!foto.destino.includes(filtro)) continue;
   const destino = path.join(saidaFotos, foto.destino);
   let imagem = sharp(path.join(pastaFotos, foto.origem)).rotate();
   if (foto.recorte) imagem = imagem.extract(foto.recorte);
@@ -72,6 +91,7 @@ for (const foto of fotos) {
 
 // Remove só o bloco <metadata> (manifesto C2PA); o desenho do logo fica idêntico.
 for (const logo of logos) {
+  if (!path.basename(logo).includes(filtro)) continue;
   const svg = await readFile(path.join(raiz, 'logos/svg', logo), 'utf8');
   const limpo = svg
     .replace(/<metadata>[\s\S]*?<\/metadata>/, '')

@@ -1,0 +1,190 @@
+---
+// Bloco 5 · Quem ensina: o Marcelo no escritório da Brazotti, a história do slide 2 do módulo 1
+// e os números da operação em linhas de painel (número grande, rótulo ao lado).
+// No celular: título, foto, texto e números; em telas largas, a foto à esquerda.
+import { Picture } from 'astro:assets';
+import fotoEscritorio from '../../assets/fotos/curso-marcelo-escritorio.jpg';
+import { marcelo } from '../../conteudo/curso';
+---
+
+<section class="bloco marcelo" aria-labelledby="marcelo-titulo">
+  <div class="container marcelo__grade">
+    <header class="marcelo__topo" data-revelar>
+      <p class="rotulo rotulo-digita" style={`--letras: ${marcelo.rotulo.length}`}>
+        {marcelo.rotulo}
+      </p>
+      <h2 id="marcelo-titulo" class="bloco__titulo marcelo__titulo">
+        <span class="marcelo__titulo-base">{marcelo.titulo}</span>
+        <span class="marcelo__titulo-luz">{marcelo.tituloLuz}</span>
+      </h2>
+    </header>
+
+    <figure class="placa placa--acesa marcelo__foto" data-revelar>
+      <Picture
+        src={fotoEscritorio}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 540px, 92vw"
+        alt="Marcelo Zotti sorrindo, sentado à mesa do escritório da Brazotti, com o logo da empresa na parede"
+        loading="lazy"
+      />
+    </figure>
+
+    <div class="marcelo__corpo" data-revelar>
+      {marcelo.paragrafos.map((paragrafo) => <p class="marcelo__paragrafo entra">{paragrafo}</p>)}
+
+      <ul class="marcelo__numeros" role="list">
+        {
+          marcelo.numeros.map((item, i) => (
+            <li class:list={['placa', 'marcelo__dado', { 'placa--acesa': item.acesa }]} style={`--i:${i}`}>
+              <span class="numero marcelo__numero">{item.numero}</span>
+              <span class="marcelo__rotulo">{item.rotulo}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .marcelo {
+    overflow: clip;
+    background:
+      radial-gradient(70% 50% at 15% 40%, color-mix(in oklab, var(--azul) 16%, transparent), transparent 70%),
+      var(--navy-noite);
+  }
+
+  .marcelo__grade {
+    display: grid;
+    grid-template-areas:
+      'topo'
+      'foto'
+      'corpo';
+    gap: 32px;
+  }
+
+  .marcelo__topo {
+    grid-area: topo;
+    display: grid;
+    gap: 14px;
+  }
+
+  .marcelo__titulo-base,
+  .marcelo__titulo-luz {
+    display: block;
+  }
+
+  .marcelo__titulo-base {
+    animation: mov-sobe 1000ms var(--saida) calc(var(--lote, 0ms) + 200ms) backwards;
+  }
+
+  .marcelo__titulo-luz {
+    color: var(--azul-luz);
+    animation: mov-varredura 1500ms var(--saida) calc(var(--lote, 0ms) + 450ms) backwards;
+  }
+
+  /* ---------- Foto ---------- */
+  .marcelo__foto {
+    grid-area: foto;
+    margin: 0;
+    padding: 8px;
+    border-radius: 28px;
+    animation: marcelo-foto 1400ms var(--saida) var(--lote, 0ms) backwards;
+  }
+
+  /* abre num corte a 67,5°, como a foto do hero */
+  @keyframes marcelo-foto {
+    from {
+      opacity: 0.2;
+      clip-path: polygon(-20% 133%, 120% 166%, 120% 200%, -20% 200%);
+    }
+    to {
+      clip-path: polygon(-20% -50%, 120% -17%, 120% 200%, -20% 200%);
+    }
+  }
+
+  .marcelo__foto :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: 21px;
+    /* a parede clara do escritório não ofusca o escuro da página */
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    filter: brightness(0.9) saturate(0.95);
+  }
+
+  /* ---------- Texto e números ---------- */
+  .marcelo__corpo {
+    grid-area: corpo;
+    display: grid;
+    gap: 16px;
+  }
+
+  .marcelo__paragrafo {
+    max-width: 38rem;
+    font-size: var(--fs-lead);
+    color: var(--texto-suave);
+  }
+
+  .marcelo__paragrafo:last-of-type {
+    color: var(--texto);
+  }
+
+  /* números alinhados numa coluna só (a do maior número), rótulos na outra */
+  .marcelo__numeros {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .marcelo__dado {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 14px 18px;
+    animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + 300ms + var(--i) * 110ms) backwards;
+  }
+
+  .marcelo__numero {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+    white-space: nowrap;
+    color: var(--offwhite);
+  }
+
+  .marcelo__rotulo {
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+
+  .placa--acesa .marcelo__rotulo {
+    color: color-mix(in oklab, var(--offwhite) 88%, var(--azul));
+  }
+
+  /* ---------- Telas largas: foto à esquerda, texto à direita ---------- */
+  @media (min-width: 1024px) {
+    .marcelo__grade {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'foto topo'
+        'foto corpo';
+      grid-template-rows: auto 1fr;
+      column-gap: 64px;
+      row-gap: 28px;
+      align-items: start;
+    }
+
+    .marcelo__foto {
+      align-self: center;
+    }
+  }
+</style>

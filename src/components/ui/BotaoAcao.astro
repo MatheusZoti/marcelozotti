@@ -1,0 +1,93 @@
+---
+// Botão de ação (o foco laranja da tela) que não leva ao WhatsApp do Marcelo:
+// enviar o formulário do curso, entrar no grupo de espera, ir até o formulário.
+// Mesmo visual do BotaoWhatsApp variante "acao": o material vem de .botao-luz (styles/luz.css).
+// Com href vira link; sem href vira <button>. "desativado" mostra um botão apagado, sem laranja.
+// Ícone: slot "icone" (antes do texto, ex.: WhatsApp) ou "depois" (depois do texto, ex.: seta).
+interface Props {
+  href?: string;
+  tipo?: 'button' | 'submit';
+  novaAba?: boolean;
+  desativado?: boolean;
+  class?: string;
+  [atributo: `data-${string}`]: string | undefined;
+}
+
+const {
+  href,
+  tipo = 'submit',
+  novaAba = false,
+  desativado = false,
+  class: classe,
+  ...dados
+} = Astro.props;
+---
+
+{
+  href && !desativado ? (
+    <a
+      class:list={['botao', 'botao--acao', 'botao-luz', classe]}
+      href={href}
+      target={novaAba ? '_blank' : undefined}
+      rel={novaAba ? 'noopener' : undefined}
+      {...dados}
+    >
+      <slot name="icone" />
+      <span>
+        <slot />
+      </span>
+      <slot name="depois" />
+      {novaAba && <span class="visualmente-oculto">(abre em uma nova aba)</span>}
+    </a>
+  ) : (
+    <button
+      class:list={[
+        'botao',
+        desativado ? 'botao--desativado' : ['botao--acao', 'botao-luz'],
+        classe,
+      ]}
+      type={tipo}
+      disabled={desativado}
+      {...dados}
+    >
+      <slot name="icone" />
+      <span>
+        <slot />
+      </span>
+      <slot name="depois" />
+    </button>
+  )
+}
+
+<style>
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* visual, hover e transições vêm da classe global .botao-luz (styles/luz.css) */
+  .botao--acao {
+    min-height: 60px;
+    padding: 0 32px;
+    font-size: 1.0625rem;
+  }
+
+  .botao--desativado {
+    min-height: 60px;
+    padding: 0 28px;
+    font-size: 1.0625rem;
+    color: var(--texto-suave);
+    border: 1px dashed color-mix(in oklab, var(--offwhite) 28%, transparent);
+    cursor: not-allowed;
+  }
+</style>

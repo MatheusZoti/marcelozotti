@@ -1,0 +1,191 @@
+---
+// Bloco 7 · Perguntas rápidas: luz apagada, 6 perguntas em <details> (abrem sem JavaScript).
+// Mesmo desenho do FAQ da mentoria: número, linha que vira luz ao abrir e losango a 45°.
+import { faq } from '../../conteudo/curso';
+---
+
+<section class="bloco curso-faq" aria-labelledby="curso-faq-titulo">
+  <div class="container curso-faq__grade">
+    <header class="curso-faq__topo" data-revelar>
+      <p class="rotulo rotulo-digita" style={`--letras: ${faq.rotulo.length}`}>{faq.rotulo}</p>
+      <h2 id="curso-faq-titulo" class="bloco__titulo entra">{faq.titulo}</h2>
+    </header>
+
+    <div class="curso-faq__lista" data-revelar>
+      {
+        faq.itens.map(({ pergunta, resposta }, i) => (
+          <details class="pergunta" style={`--i:${i}`}>
+            <summary class="pergunta__titulo">
+              <span class="numero pergunta__numero" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="pergunta__texto">{pergunta}</span>
+              <span class="pergunta__marca" aria-hidden="true" />
+            </summary>
+            <p class="pergunta__resposta">{resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .curso-faq {
+    background: linear-gradient(180deg, var(--navy-noite), var(--navy-profundo) 50%, var(--navy-noite));
+  }
+
+  .curso-faq__grade {
+    display: grid;
+    gap: 32px;
+  }
+
+  .curso-faq__topo {
+    display: grid;
+    gap: 14px;
+  }
+
+  /* ---------- Lista ---------- */
+  .curso-faq__lista {
+    border-top: 1px solid color-mix(in oklab, var(--offwhite) 12%, transparent);
+  }
+
+  .pergunta {
+    position: relative;
+    border-bottom: 1px solid color-mix(in oklab, var(--offwhite) 12%, transparent);
+    /* brilho que nasce à esquerda quando a pergunta está aberta */
+    background: linear-gradient(90deg, color-mix(in oklab, var(--azul) 12%, transparent), transparent 60%)
+      no-repeat 0 0 / 0% 100%;
+    transition: background-size 600ms var(--saida);
+    animation: mov-sobe 800ms var(--saida) calc(var(--lote, 0ms) + var(--i) * 60ms) backwards;
+  }
+
+  .pergunta[open] {
+    background-size: 100% 100%;
+  }
+
+  /* linha de baixo vira luz ao abrir */
+  .pergunta::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--azul-luz), color-mix(in oklab, var(--azul) 40%, transparent));
+    box-shadow: 0 0 10px color-mix(in oklab, var(--azul-luz) 60%, transparent);
+    transform-origin: left center;
+    scale: 0 1;
+    transition: scale 600ms var(--saida);
+  }
+
+  .pergunta[open]::after {
+    scale: 1 1;
+  }
+
+  .pergunta__titulo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 4px 20px 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--transicao);
+  }
+
+  .pergunta__titulo::-webkit-details-marker {
+    display: none;
+  }
+
+  .pergunta__titulo:focus-visible {
+    outline: 2px solid var(--azul-fio);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .pergunta__numero {
+    flex: none;
+    min-width: 1.6em;
+    font-size: 0.75rem;
+    color: var(--texto-apagado);
+    transition: color var(--transicao);
+  }
+
+  .pergunta__texto {
+    flex: 1;
+    transition: translate 500ms var(--saida);
+  }
+
+  .pergunta[open] .pergunta__numero {
+    color: var(--azul-luz);
+  }
+
+  .pergunta[open] .pergunta__texto {
+    color: var(--offwhite);
+  }
+
+  /* marcador: losango vazado a 45° que dá meia volta e acende ao abrir */
+  .pergunta__marca {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: 4px;
+    rotate: var(--ang-fita);
+    border: 1.5px solid color-mix(in oklab, var(--offwhite) 45%, transparent);
+    border-radius: 1px;
+    transition:
+      background-color var(--transicao),
+      border-color var(--transicao),
+      box-shadow var(--transicao),
+      rotate 500ms var(--mola);
+  }
+
+  .pergunta[open] .pergunta__marca {
+    rotate: calc(var(--ang-fita) + 180deg);
+    border-color: var(--azul-luz);
+    background: var(--azul-luz);
+    box-shadow: 0 0 12px var(--azul-luz);
+  }
+
+  @media (hover: hover) {
+    .pergunta__titulo:hover {
+      color: var(--azul-luz);
+    }
+
+    .pergunta__titulo:hover .pergunta__texto {
+      translate: 6px 0;
+    }
+
+    .pergunta__titulo:hover .pergunta__numero {
+      color: var(--azul-luz);
+    }
+  }
+
+  .pergunta__resposta {
+    max-width: 44rem;
+    /* alinha com o texto da pergunta (número de 1,6em a 12 px + 16 px de espaço) */
+    padding: 0 8px 22px calc(1.2rem + 16px);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--texto-suave);
+  }
+
+  .pergunta[open] .pergunta__resposta {
+    animation: mov-sobe 500ms var(--saida) backwards;
+  }
+
+  /* ---------- Telas largas: título à esquerda, lista à direita ---------- */
+  @media (min-width: 1024px) {
+    .curso-faq__grade {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .curso-faq__topo {
+      position: sticky;
+      top: 48px;
+    }
+  }
+</style>

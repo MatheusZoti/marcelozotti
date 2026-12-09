@@ -1,0 +1,335 @@
+---
+// /curso/obrigado/ · Depois da inscrição na lista de espera: a única tarefa da página é levar a
+// pessoa ao grupo de espera no WhatsApp. Fora do Google (noindex) e fora do sitemap.
+// O nome vem do formulário (sessionStorage 'lista:nome', só o primeiro nome); aberta direto,
+// a página mostra o título sem nome. Sem o link do grupo, o botão aparece desativado.
+import Base from '../../layouts/Base.astro';
+import Topo from '../../components/curso/Topo.astro';
+import BotaoAcao from '../../components/ui/BotaoAcao.astro';
+import IconeWhatsApp from '../../components/ui/IconeWhatsApp.astro';
+import { GRUPO_WHATSAPP_URL, INSTAGRAM_URL } from '../../config/site';
+import '../../styles/curso.css';
+
+const temGrupo = GRUPO_WHATSAPP_URL !== '';
+---
+
+<Base
+  indexar={false}
+  titulo="Falta só um passo · Lista de espera | Marcelo Zotti"
+  descricao="Inscrição recebida na lista de espera do curso Do Zero às Primeiras Vendas no Mercado Livre. Falta entrar no grupo de espera no WhatsApp."
+>
+  <Topo slot="cabecalho" />
+
+  <section class="obrigado" aria-labelledby="obrigado-titulo">
+    <div class="obrigado__luz" aria-hidden="true">
+      <div class="feixe obrigado__feixe"></div>
+      <div class="obrigado__brilho"></div>
+    </div>
+
+    <div class="container obrigado__conteudo">
+      <p class="rotulo obrigado__rotulo">
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+        </svg>
+        Inscrição confirmada
+      </p>
+
+      <h1 id="obrigado-titulo" class="obrigado__titulo" data-obrigado-titulo>Falta só um passo.</h1>
+      <script is:inline>
+        // logo depois do título, para o nome entrar antes da primeira pintura (sem troca visível)
+        try {
+          var nome = sessionStorage.getItem('lista:nome');
+          if (nome) {
+            document.querySelector('[data-obrigado-titulo]').textContent =
+              'Falta só um passo, ' + nome + '.';
+          }
+        } catch (erro) {
+          // sem sessionStorage: fica o título sem nome
+        }
+      </script>
+
+      <ol class="etapas" role="list" aria-label="Seu progresso">
+        <li class="etapa etapa--feita">
+          <span class="etapa__marca" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              focusable="false"
+            >
+              <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+            </svg>
+          </span>
+          <span class="etapa__nome">Inscrição</span>
+          <span class="visualmente-oculto">(concluída)</span>
+        </li>
+        <li class="etapa etapa--agora" aria-current="step">
+          <span class="etapa__marca numero" aria-hidden="true">2</span>
+          <span class="etapa__nome">Grupo</span>
+          <span class="visualmente-oculto">(falta esta)</span>
+        </li>
+      </ol>
+
+      <p class="obrigado__texto">
+        A data de abertura e a condição de fundador saem primeiro no grupo. Entre agora para não
+        perder o aviso.
+      </p>
+
+      <div class="obrigado__acao">
+        {
+          temGrupo ? (
+            <BotaoAcao href={GRUPO_WHATSAPP_URL} novaAba data-grupo="">
+              <IconeWhatsApp slot="icone" tamanho={22} />
+              Entrar no grupo do WhatsApp
+            </BotaoAcao>
+          ) : (
+            <BotaoAcao tipo="button" desativado>
+              Link do grupo em breve
+            </BotaoAcao>
+          )
+        }
+        <p class="obrigado__nota">O grupo é só de avisos: só a equipe envia mensagens.</p>
+      </div>
+
+      <p class="obrigado__instagram">
+        Enquanto isso, acompanhe o Marcelo no Instagram:
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener"
+          >@marcelozotti_<span class="visualmente-oculto"> (abre em uma nova aba)</span></a
+        >
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { registrar } from '../../scripts/medir';
+
+  document.querySelector('[data-grupo]')?.addEventListener('click', () => {
+    registrar('entrar_grupo', { origem: 'obrigado' });
+  });
+</script>
+
+<style>
+  .obrigado {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding: 112px 0 64px;
+    background:
+      radial-gradient(120% 70% at 50% 0%, var(--navy) 0%, transparent 70%),
+      linear-gradient(180deg, var(--navy-profundo) 60%, var(--navy-noite) 100%);
+  }
+
+  /* ---------- Luz: feixe a 67,5° atrás do botão ---------- */
+  .obrigado__luz {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .obrigado__feixe {
+    --feixe-largura: 320px;
+    --feixe-x: 58%;
+    --feixe-y: -25%;
+    --feixe-altura: 160%;
+    transform-origin: 50% 0;
+    animation: obrigado-feixe 1600ms var(--saida) backwards;
+  }
+
+  @keyframes obrigado-feixe {
+    from {
+      opacity: 0;
+      scale: 1 0.15;
+    }
+  }
+
+  .obrigado__brilho {
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    width: 560px;
+    height: 560px;
+    translate: -50% -50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--azul) 34%, transparent),
+      transparent
+    );
+  }
+
+  /* ---------- Conteúdo, centralizado ---------- */
+  .obrigado__conteudo {
+    display: grid;
+    justify-items: center;
+    max-width: 40rem;
+    text-align: center;
+  }
+
+  .obrigado__rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border: 1px solid color-mix(in oklab, var(--azul-fio) 55%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--azul) 22%, transparent);
+    font-size: 0.75rem;
+    color: var(--offwhite);
+    animation: mov-sobe 900ms var(--saida) 150ms backwards;
+  }
+
+  .obrigado__rotulo svg {
+    color: var(--azul-luz);
+  }
+
+  .obrigado__titulo {
+    margin-top: 24px;
+    font-size: var(--fs-h1);
+    animation: mov-sobe 1000ms var(--saida) 300ms backwards;
+  }
+
+  /* ---------- Progresso: inscrição feita, grupo é o que falta ---------- */
+  .etapas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 8.5rem);
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    animation: mov-sobe 1000ms var(--saida) 450ms backwards;
+  }
+
+  /* trilho entre as duas marcas: metade acesa (a parte já feita) */
+  .etapas::before {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: 25%;
+    right: 25%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--azul-luz) 0 50%,
+      color-mix(in oklab, var(--offwhite) 16%, transparent) 50% 100%
+    );
+  }
+
+  .etapa {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .etapa__marca {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 0.875rem;
+  }
+
+  .etapa--feita .etapa__marca {
+    background: var(--azul-luz);
+    color: var(--navy);
+    box-shadow: 0 0 18px color-mix(in oklab, var(--azul-luz) 70%, transparent);
+  }
+
+  .etapa--agora .etapa__marca {
+    border: 2px solid var(--azul-luz);
+    background: var(--navy-profundo);
+    color: var(--offwhite);
+    animation: obrigado-pulso 2.2s ease-in-out 1.2s infinite;
+  }
+
+  @keyframes obrigado-pulso {
+    50% {
+      box-shadow: 0 0 0 8px color-mix(in oklab, var(--azul-luz) 18%, transparent);
+    }
+  }
+
+  .etapa__nome {
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+
+  .etapa--agora .etapa__nome {
+    color: var(--offwhite);
+  }
+
+  .obrigado__texto {
+    max-width: 32rem;
+    margin-top: 28px;
+    font-size: var(--fs-lead);
+    color: var(--texto-suave);
+    animation: mov-sobe 1000ms var(--saida) 600ms backwards;
+  }
+
+  .obrigado__acao {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 32px;
+    animation: mov-sobe 1000ms var(--saida) 750ms backwards;
+  }
+
+  .obrigado__acao :global(.botao) {
+    width: 100%;
+  }
+
+  .obrigado__nota {
+    font-size: var(--fs-pequeno);
+    color: var(--texto-suave);
+  }
+
+  .obrigado__instagram {
+    margin-top: 48px;
+    font-size: var(--fs-pequeno);
+    color: var(--texto-apagado);
+    animation: mov-aparece 1000ms ease 1000ms backwards;
+  }
+
+  .obrigado__instagram a {
+    color: var(--texto-suave);
+    text-decoration-color: color-mix(in oklab, var(--azul-luz) 60%, transparent);
+    text-underline-offset: 3px;
+    transition: color var(--transicao);
+  }
+
+  @media (hover: hover) {
+    .obrigado__instagram a:hover {
+      color: var(--offwhite);
+    }
+  }
+
+  @media (min-width: 560px) {
+    .obrigado__acao :global(.botao) {
+      width: auto;
+    }
+  }
+</style>

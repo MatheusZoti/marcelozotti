@@ -1,0 +1,41 @@
+---
+// /curso/ · Lista de espera do curso "Do Zero às Primeiras Vendas no Mercado Livre".
+// A página não vende: capta nome, WhatsApp e e-mail (Planilha Google) e leva ao grupo de espera.
+// Desenho: docs/superpowers/specs/2026-12-09-curso-lista-de-espera-design.md
+import Base from '../../layouts/Base.astro';
+import Topo from '../../components/curso/Topo.astro';
+import Hero from '../../components/curso/Hero.astro';
+import Dores from '../../components/curso/Dores.astro';
+import Conta from '../../components/curso/Conta.astro';
+import Modulos from '../../components/curso/Modulos.astro';
+import Marcelo from '../../components/curso/Marcelo.astro';
+import Fundador from '../../components/curso/Fundador.astro';
+import Faq from '../../components/curso/Faq.astro';
+import Final from '../../components/curso/Final.astro';
+import BotaoFlutuante from '../../components/curso/BotaoFlutuante.astro';
+import Rodape from '../../components/curso/Rodape.astro';
+import { CURSO_PRONTO } from '../../config/site';
+import { pagina } from '../../conteudo/curso';
+import '../../styles/curso.css';
+
+// aviso no terminal do build: sem os dois links, a página grava nada e o botão do grupo fica apagado
+if (!CURSO_PRONTO) {
+  console.warn(
+    '[curso] PLANILHA_URL e/ou GRUPO_WHATSAPP_URL vazios em src/config/site.ts: não publique /curso/ ainda.',
+  );
+}
+---
+
+<Base titulo={pagina.titulo} descricao={pagina.descricao}>
+  <Topo slot="cabecalho" />
+  <Hero />
+  <Dores />
+  <Conta />
+  <Modulos />
+  <Marcelo />
+  <Fundador />
+  <Faq />
+  <Final />
+  <BotaoFlutuante />
+  <Rodape slot="rodape" />
+</Base>

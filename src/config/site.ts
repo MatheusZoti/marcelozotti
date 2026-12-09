@@ -12,6 +12,22 @@ export const GA_ID = 'G-S7F685SD58';
 // PENDENTE: ID do contêiner do Google Tag Manager (ex.: 'GTM-XXXXXXX'). Vazio = GTM desligado.
 export const GTM_ID = '';
 
+// ── Curso "Do Zero às Primeiras Vendas no Mercado Livre" (/curso/ e /curso/obrigado/) ──
+// Link do app da Web do Apps Script da planilha (termina em /exec).
+// Passo a passo em docs/planilha-lista-de-espera.md. Vazio = o formulário não grava nada.
+export const PLANILHA_URL =
+  'https://script.google.com/macros/s/AKfycby6nOW7E5idUtQvpiwXmlEPOAbJ0QpuHLrJk9x9sSGTfoDHu9UmDnjSePeoWs86NrgG/exec';
+
+// Link de convite do grupo de espera no WhatsApp.
+// Vazio = o botão da página de obrigado aparece desativado ("Link do grupo em breve").
+export const GRUPO_WHATSAPP_URL = 'https://chat.whatsapp.com/Jrqp1lwCHuJD52wsjnV1cn';
+
+export const INSTAGRAM_URL = 'https://www.instagram.com/marcelozotti_/';
+
+// Só com os dois links preenchidos a página /curso/ entra no sitemap.
+// NÃO publique (push na main) antes de preencher os dois.
+export const CURSO_PRONTO = PLANILHA_URL !== '' && GRUPO_WHATSAPP_URL !== '';
+
 export const SITE = {
   nome: 'Marcelo Zotti · Mentor de Marketplaces',
   titulo: 'Mentoria individual de marketplaces com Marcelo Zotti | Mercado Livre e Shopee',

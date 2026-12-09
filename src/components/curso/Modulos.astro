@@ -1,0 +1,245 @@
+---
+// Bloco 4 · O caminho: Entender → Analisar → Anunciar → Operar. Quando o bloco aparece, as placas
+// acendem uma depois da outra (a luz interna sobe no vidro) e a barra de progresso de cada módulo
+// mostra em que ponto do caminho ele está. Aulas numeradas de 01 a 16 (o bônus não conta).
+import { modulos } from '../../conteudo/curso';
+
+let contador = 0;
+const lista = modulos.lista.map((modulo) => ({
+  ...modulo,
+  aulas: modulo.aulas.map((titulo) => ({ titulo, numero: String(++contador).padStart(2, '0') })),
+}));
+const total = lista.length;
+---
+
+<section class="bloco modulos" aria-labelledby="modulos-titulo">
+  <div class="container">
+    <header class="bloco__topo" data-revelar>
+      <p class="rotulo rotulo-digita" style={`--letras: ${modulos.rotulo.length}`}>
+        {modulos.rotulo}
+      </p>
+      <h2 id="modulos-titulo" class="bloco__titulo entra">{modulos.titulo}</h2>
+      <p class="bloco__apoio entra">{modulos.apoio}</p>
+    </header>
+
+    <ol class="modulos__lista" role="list" data-revelar>
+      {
+        lista.map((modulo, i) => (
+          <li class="placa holofote modulo" style={`--i:${i}`}>
+            <span class="modulo__luz" aria-hidden="true" />
+
+            <div class="modulo__topo">
+              <span class="numero modulo__numero" aria-hidden="true">
+                {modulo.numero}
+              </span>
+              <span class="modulo__progresso" aria-hidden="true">
+                {Array.from({ length: total }, (_, passo) => (
+                  <i class:list={{ 'modulo__passo--feito': passo <= i }} />
+                ))}
+              </span>
+            </div>
+
+            <h3 class="modulo__nome">
+              <span class="visualmente-oculto">Módulo {modulo.numero}: </span>
+              {modulo.nome}
+            </h3>
+            <p class="rotulo modulo__tema">{modulo.tema}</p>
+
+            <ol class="modulo__aulas" role="list">
+              {modulo.aulas.map((aula) => (
+                <li>
+                  <span class="numero modulo__aula-numero">
+                    <span class="visualmente-oculto">Aula </span>
+                    {aula.numero}
+                  </span>
+                  <span>{aula.titulo}</span>
+                </li>
+              ))}
+              {modulo.bonus && (
+                <li class="modulo__bonus">
+                  <span class="modulo__selo">Bônus</span>
+                  <span>{modulo.bonus}</span>
+                </li>
+              )}
+            </ol>
+
+            <p class="modulo__sai">
+              <span class="rotulo">Você sai com</span>
+              {modulo.resultado}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .modulos {
+    background:
+      radial-gradient(90% 60% at 50% 100%, color-mix(in oklab, var(--azul) 14%, transparent), transparent 70%),
+      var(--navy-profundo);
+  }
+
+  .modulos__lista {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .modulo {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 20px 20px;
+    /* apagada até a luz chegar (a luz é a .modulo__luz, que acende em sequência) */
+    background: color-mix(in oklab, var(--navy) 55%, transparent);
+    animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + var(--i) * 120ms) backwards;
+  }
+
+  /* luz interna da placa: acende uma depois da outra e fica acesa */
+  .modulo__luz {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      120% 70% at 20% 0%,
+      color-mix(in oklab, var(--azul) 52%, transparent),
+      color-mix(in oklab, var(--azul) 14%, transparent) 55%,
+      transparent 80%
+    );
+    box-shadow: var(--sombra-acesa);
+    animation: modulo-acende 900ms ease calc(var(--lote, 0ms) + 500ms + var(--i) * 420ms) both;
+  }
+
+  @keyframes modulo-acende {
+    from {
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+      filter: brightness(1.5);
+    }
+  }
+
+  .modulo__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .modulo__numero {
+    font-size: var(--fs-numero);
+    line-height: 1;
+    color: var(--offwhite);
+  }
+
+  /* progresso: 4 traços, acesos até o módulo atual */
+  .modulo__progresso {
+    display: flex;
+    gap: 4px;
+  }
+
+  .modulo__progresso i {
+    width: 18px;
+    height: 4px;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--offwhite) 14%, transparent);
+  }
+
+  .modulo__progresso i.modulo__passo--feito {
+    background: var(--azul-luz);
+    box-shadow: 0 0 8px color-mix(in oklab, var(--azul-luz) 70%, transparent);
+  }
+
+  .modulo__nome {
+    margin-top: 18px;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .modulo__tema {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: color-mix(in oklab, var(--offwhite) 80%, var(--azul));
+  }
+
+  .modulo__aulas {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in oklab, var(--offwhite) 10%, transparent);
+  }
+
+  .modulo__aulas li {
+    display: grid;
+    grid-template-columns: 2.4em minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--texto);
+  }
+
+  .modulo__aula-numero {
+    font-size: 0.8125rem;
+    color: var(--azul-luz);
+  }
+
+  .modulo__selo {
+    justify-self: start;
+    padding: 1px 6px;
+    border: 1px solid var(--azul-fio);
+    border-radius: 6px;
+    font-family: var(--fonte-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--offwhite);
+    translate: 0 -1px;
+  }
+
+  /* "você sai com": o entregável do módulo, no pé da placa */
+  .modulo__sai {
+    display: grid;
+    gap: 6px;
+    margin-top: auto; /* o pé fica alinhado entre as placas da mesma fileira */
+    padding-top: 18px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--offwhite);
+  }
+
+  .modulo__sai .rotulo {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--azul-luz);
+  }
+
+  @media (min-width: 768px) {
+    .modulos__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .modulo {
+      padding: 26px 24px 24px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .modulos__lista {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .modulo {
+      padding: 24px 20px 22px;
+    }
+  }
+</style>

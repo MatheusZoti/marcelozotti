@@ -1,0 +1,48 @@
+/* Página do curso (/curso/ e /curso/obrigado/): estrutura comum dos blocos.
+   O visual de cada bloco fica no próprio componente (src/components/curso/). */
+
+.bloco {
+  position: relative;
+  isolation: isolate;
+  padding: 88px 0;
+}
+
+@media (min-width: 1024px) {
+  .bloco {
+    padding: 120px 0;
+  }
+}
+
+.bloco__topo {
+  display: grid;
+  gap: 14px;
+  max-width: 46rem;
+  margin-bottom: 40px;
+}
+
+.bloco__topo--centro {
+  margin-inline: auto;
+  justify-items: center;
+  text-align: center;
+}
+
+.bloco__titulo {
+  font-size: var(--fs-h2);
+}
+
+.bloco__apoio {
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  color: var(--texto-suave);
+}
+
+/* entrada padrão: sobe do desfoque quando o bloco [data-revelar] aparece (revelar.ts) */
+.entra {
+  animation: mov-sobe 900ms var(--saida) var(--lote, 0ms) backwards;
+}
+
+@media (min-width: 1024px) {
+  .bloco__topo {
+    margin-bottom: 56px;
+  }
+}

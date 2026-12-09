@@ -11,9 +11,11 @@ import { GA_ID, GTM_ID, SITE } from '../config/site';
 interface Props {
   titulo?: string;
   descricao?: string;
+  /** false = página fora do Google (ex.: obrigado do curso) */
+  indexar?: boolean;
 }
 
-const { titulo = SITE.titulo, descricao = SITE.descricao } = Astro.props;
+const { titulo = SITE.titulo, descricao = SITE.descricao, indexar = true } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -24,6 +26,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
+    {!indexar && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonica} />
     <meta name="theme-color" content="#06111f" />
     <link rel="icon" type="image/png" href="/favicon.png" />

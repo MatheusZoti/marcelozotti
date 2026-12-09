@@ -1,0 +1,103 @@
+---
+// Bloco 2 · Você se reconhece? Luz apagada (o respiro depois do hero): placas escuras com as
+// situações de quem quer começar e uma linha franca, com barra lateral, sobre para quem não é.
+import { dores } from '../../conteudo/curso';
+---
+
+<section class="bloco dores" aria-labelledby="dores-titulo">
+  <div class="container">
+    <header class="bloco__topo" data-revelar>
+      <p class="rotulo rotulo-digita" style={`--letras: ${dores.rotulo.length}`}>{dores.rotulo}</p>
+      <h2 id="dores-titulo" class="bloco__titulo entra">{dores.titulo}</h2>
+    </header>
+
+    <ul class="dores__lista" role="list" data-revelar>
+      {
+        dores.itens.map((item, i) => (
+          <li class="placa dores__item" style={`--i:${i}`}>
+            <span class="numero dores__numero" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p>{item}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="dores__franqueza" data-revelar>
+      <strong>{dores.franquezaDestaque}</strong>
+      {dores.franqueza}
+    </p>
+  </div>
+</section>
+
+<style>
+  .dores {
+    background: var(--navy-noite);
+  }
+
+  .dores__lista {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* placa apagada: vidro escuro, sem luz interna */
+  .dores__item {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 20px 20px 22px;
+    background: color-mix(in oklab, var(--navy) 42%, transparent);
+    border-color: color-mix(in oklab, var(--offwhite) 7%, transparent);
+    box-shadow: none;
+    animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + var(--i) * 110ms) backwards;
+    transition: border-color var(--transicao);
+  }
+
+  .dores__numero {
+    flex: none;
+    font-size: 0.875rem;
+    color: var(--azul-luz);
+  }
+
+  .dores__item p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--texto);
+  }
+
+  @media (hover: hover) {
+    .dores__item:hover {
+      border-color: color-mix(in oklab, var(--azul-fio) 45%, transparent);
+    }
+  }
+
+  /* franqueza: barra lateral azul, como uma nota de quem fala sério */
+  .dores__franqueza {
+    max-width: 42rem;
+    margin-top: 40px;
+    padding: 4px 0 4px 20px;
+    border-left: 2px solid var(--azul);
+    font-size: var(--fs-lead);
+    color: var(--texto-suave);
+    animation: mov-sobe 900ms var(--saida) var(--lote, 0ms) backwards;
+  }
+
+  .dores__franqueza strong {
+    color: var(--offwhite);
+  }
+
+  @media (min-width: 768px) {
+    .dores__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .dores__item {
+      padding: 24px 26px 26px;
+    }
+  }
+</style>

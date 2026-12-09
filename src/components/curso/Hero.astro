@@ -1,0 +1,399 @@
+---
+// Bloco 1 · Hero do curso: selo, título com o nome do curso, apoio e o formulário (o único foco
+// laranja da tela). Ao lado (embaixo, no celular), o Marcelo no galpão com as placas de dados do
+// curso em órbita, como no hero da mentoria. Luz no máximo: feixe a 67,5° e brilho atrás da foto.
+// Entrada só com CSS (o conteúdo aparece mesmo sem JavaScript). A foto e as placas esperam
+// aparecer na tela para entrar (data-revelar), o que no celular acontece depois do formulário.
+import { Picture } from 'astro:assets';
+import fotoGalpao from '../../assets/fotos/curso-marcelo-galpao.jpg';
+import { hero } from '../../conteudo/curso';
+import PlacaDado from '../ui/PlacaDado.astro';
+import Formulario from './Formulario.astro';
+
+const palavras = hero.tituloAntes.split(' ');
+---
+
+<section class="curso-hero" aria-labelledby="curso-hero-titulo">
+  <div class="curso-hero__luz" aria-hidden="true">
+    <div class="feixe curso-hero__feixe"></div>
+    <div class="curso-hero__brilho"></div>
+  </div>
+
+  <div class="container curso-hero__grade">
+    <div class="curso-hero__texto">
+      <p class="rotulo curso-hero__selo">{hero.selo}</p>
+
+      <h1 id="curso-hero-titulo" class="curso-hero__titulo">
+        {
+          palavras.map((palavra, i) => (
+            <>
+              <span class="curso-hero__palavra" style={`--i:${i}`}>
+                {palavra}
+              </span>{' '}
+            </>
+          ))
+        }
+        <span class="curso-hero__palavra" style={`--i:${palavras.length}`}
+          ><span class="marca-ml">{hero.tituloMarca}</span>.</span
+        >
+      </h1>
+
+      <p class="curso-hero__apoio">{hero.apoio}</p>
+
+      <div class="curso-hero__form">
+        <Formulario origem="hero" id="inscricao" />
+      </div>
+    </div>
+
+    <div class="curso-hero__palco" data-revelar>
+      <figure class="placa placa--acesa curso-hero__foto">
+        <Picture
+          src={fotoGalpao}
+          formats={['avif', 'webp']}
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 1024px) 380px, 86vw"
+          alt="Marcelo Zotti, de óculos e camiseta azul-marinho, explicando no galpão da Brazotti, com caixas de produtos ao fundo"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+
+      <div class="curso-hero__dados">
+        {
+          hero.dados.map((dado, i) => (
+            <div class={`curso-hero__orbita curso-hero__orbita--${i + 1}`} style={`--i:${i}`}>
+              <PlacaDado
+                class="curso-hero__dado"
+                numero={dado.numero}
+                rotulo={dado.rotulo}
+                acesa={dado.acesa}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .curso-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: 104px 0 72px;
+    background:
+      radial-gradient(120% 70% at 50% 0%, var(--navy) 0%, transparent 70%),
+      linear-gradient(180deg, var(--navy-profundo) 60%, var(--navy-noite) 100%);
+  }
+
+  /* ---------- Luz ---------- */
+  .curso-hero__luz {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* a luz se apaga antes do fim do bloco, sem corte seco no próximo */
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+
+  /* o feixe acende de cima para baixo */
+  .curso-hero__feixe {
+    --feixe-largura: 300px;
+    --feixe-x: 72%;
+    --feixe-y: -20%;
+    --feixe-altura: 150%;
+    transform-origin: 50% 0;
+    animation: curso-hero-feixe 1600ms var(--saida) backwards;
+  }
+
+  @keyframes curso-hero-feixe {
+    from {
+      opacity: 0;
+      scale: 1 0.15;
+    }
+  }
+
+  .curso-hero__brilho {
+    position: absolute;
+    left: 50%;
+    top: 78%;
+    width: 520px;
+    height: 520px;
+    translate: -50% -50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--azul) 38%, transparent),
+      transparent
+    );
+    animation: curso-hero-brilho 1800ms var(--saida) 200ms backwards;
+  }
+
+  @keyframes curso-hero-brilho {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+
+  /* ---------- Texto ---------- */
+  .curso-hero__grade {
+    display: grid;
+    gap: 56px;
+  }
+
+  .curso-hero__selo {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    padding: 7px 12px;
+    margin-bottom: 20px;
+    border: 1px solid color-mix(in oklab, var(--offwhite) 14%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--navy) 60%, transparent);
+    font-size: 0.75rem; /* mínimo de 12 px para rótulos */
+    letter-spacing: 0.04em; /* cabe em uma linha a 390 px */
+    animation: mov-sobe 900ms var(--saida) 150ms backwards;
+  }
+
+  @media (min-width: 560px) {
+    .curso-hero__selo {
+      letter-spacing: 0.12em;
+    }
+  }
+
+  /* um reflexo atravessa o selo uma vez, a 67,5° */
+  .curso-hero__selo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      calc(var(--desvio-luz) + 90deg),
+      transparent 35%,
+      color-mix(in oklab, var(--azul-luz) 55%, transparent) 50%,
+      transparent 65%
+    );
+    translate: -110% 0;
+    animation: curso-hero-reflexo 1400ms var(--saida) 900ms both;
+    pointer-events: none;
+  }
+
+  @keyframes curso-hero-reflexo {
+    to {
+      translate: 110% 0;
+    }
+  }
+
+  .curso-hero__titulo {
+    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
+    max-width: 15ch;
+  }
+
+  /* título: palavra a palavra, cada uma sai do desfoque e assenta */
+  .curso-hero__palavra {
+    display: inline-block;
+    transform-origin: 0 100%;
+    animation: curso-hero-palavra 1000ms var(--saida) calc(260ms + var(--i) * 80ms) backwards;
+  }
+
+  @keyframes curso-hero-palavra {
+    from {
+      opacity: 0;
+      translate: 0 0.5em;
+      rotate: 4deg;
+      filter: blur(12px);
+    }
+  }
+
+  .curso-hero__apoio {
+    margin-top: 20px;
+    max-width: 34rem;
+    font-size: var(--fs-lead);
+    color: var(--texto-suave);
+    animation: mov-sobe 1000ms var(--saida) 780ms backwards;
+  }
+
+  .curso-hero__form {
+    margin-top: 28px;
+    max-width: 34rem;
+    animation: mov-sobe 1000ms var(--saida) 920ms backwards;
+  }
+
+  /* ---------- Palco: foto + placas ---------- */
+  .curso-hero__palco {
+    position: relative;
+  }
+
+  .curso-hero__foto {
+    width: 88%;
+    margin-inline: auto;
+    padding: 8px;
+    border-radius: 28px;
+    animation: curso-hero-foto 1500ms var(--saida) 280ms backwards;
+  }
+
+  /* corte a 67,5° que sobe revelando a foto (e a borda acesa junto) */
+  @keyframes curso-hero-foto {
+    from {
+      opacity: 0.2;
+      scale: 0.94;
+      clip-path: polygon(-20% 133%, 120% 166%, 120% 200%, -20% 200%);
+    }
+    to {
+      clip-path: polygon(-20% -50%, 120% -17%, 120% 200%, -20% 200%);
+    }
+  }
+
+  .curso-hero__foto :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 21px;
+    /* degradê navy sobre a foto (regra do brand book) */
+    mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    animation: curso-hero-assenta 2200ms var(--saida) 280ms backwards;
+  }
+
+  @keyframes curso-hero-assenta {
+    from {
+      scale: 1.18;
+    }
+  }
+
+  .curso-hero__dados {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: -64px; /* a primeira fileira sobe sobre o pé desfocado da foto */
+  }
+
+  .curso-hero__orbita {
+    display: grid;
+  }
+
+  /* entrada: cada placa sobe desfocada e assenta (na órbita, vem do seu lado) */
+  .curso-hero__dados :global(.curso-hero__dado) {
+    --entra-x: 0px;
+    --entra-y: 28px;
+    animation: curso-hero-placa 1100ms var(--saida) calc(var(--lote, 0ms) + 600ms + var(--i) * 120ms)
+      backwards;
+  }
+
+  @keyframes curso-hero-placa {
+    from {
+      opacity: 0;
+      translate: var(--entra-x) var(--entra-y);
+      scale: 0.86;
+      filter: blur(10px);
+    }
+  }
+
+  @media (min-width: 560px) {
+    .curso-hero__foto {
+      width: 72%;
+    }
+  }
+
+  /* ---------- Telas largas: texto e formulário à esquerda, palco em órbita à direita ---------- */
+  @media (min-width: 1024px) {
+    .curso-hero {
+      padding: 120px 0 96px;
+    }
+
+    .curso-hero__feixe {
+      --feixe-largura: 420px;
+      --feixe-x: 76%;
+      --feixe-y: -30%;
+      --feixe-altura: 170%;
+    }
+
+    .curso-hero__brilho {
+      left: 76%;
+      top: 44%;
+      width: 760px;
+      height: 760px;
+    }
+
+    .curso-hero__grade {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 56px;
+    }
+
+    .curso-hero__palco {
+      aspect-ratio: 1 / 1.1;
+      margin-top: 24px;
+    }
+
+    .curso-hero__foto {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 66%;
+      translate: -50% -50%;
+    }
+
+    .curso-hero__dados {
+      position: absolute;
+      inset: 0;
+      display: block;
+      margin: 0;
+    }
+
+    /* órbita: cada placa flutua no seu ritmo, sem cobrir o rosto nem as mãos */
+    .curso-hero__orbita {
+      position: absolute;
+      width: 36%;
+      min-width: min-content; /* o número nunca sai da placa */
+      animation: curso-hero-flutua var(--flutua, 6s) ease-in-out calc(var(--i) * -1.7s) infinite
+        alternate;
+    }
+
+    .curso-hero__orbita :global(.placa-dado__numero) {
+      font-size: clamp(1.75rem, 1rem + 1.2vw, 2.25rem);
+      white-space: nowrap;
+    }
+
+    @keyframes curso-hero-flutua {
+      from {
+        translate: 0 -5px;
+      }
+      to {
+        translate: 0 7px;
+      }
+    }
+
+    .curso-hero__orbita--1 {
+      --flutua: 6.4s;
+      left: -2%;
+      top: 8%;
+    }
+    .curso-hero__orbita--2 {
+      --flutua: 7.2s;
+      left: -6%;
+      top: 60%;
+    }
+    .curso-hero__orbita--3 {
+      --flutua: 5.6s;
+      right: -4%;
+      top: 2%;
+    }
+    .curso-hero__orbita--4 {
+      --flutua: 6.8s;
+      right: -6%;
+      bottom: 4%;
+    }
+
+    .curso-hero__orbita--1 :global(.curso-hero__dado),
+    .curso-hero__orbita--2 :global(.curso-hero__dado) {
+      --entra-x: -48px;
+      --entra-y: 0px;
+    }
+    .curso-hero__orbita--3 :global(.curso-hero__dado),
+    .curso-hero__orbita--4 :global(.curso-hero__dado) {
+      --entra-x: 48px;
+      --entra-y: 0px;
+    }
+  }
+</style>

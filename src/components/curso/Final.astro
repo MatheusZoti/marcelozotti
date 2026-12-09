@@ -1,0 +1,131 @@
+---
+// Bloco 8 · CTA final: o feixe volta, o resumo do curso em mono e o formulário de novo.
+// É o destino do botão do bloco de fundador e do botão flutuante (#inscricao-final).
+import { final } from '../../conteudo/curso';
+import Formulario from './Formulario.astro';
+---
+
+<section class="bloco final" aria-labelledby="final-titulo">
+  <div class="final__luz" aria-hidden="true">
+    <div class="feixe final__feixe"></div>
+    <div class="final__brilho"></div>
+  </div>
+
+  <div class="container final__grade">
+    <header class="final__topo" data-revelar>
+      <p class="rotulo rotulo-digita" style={`--letras: ${final.rotulo.length}`}>{final.rotulo}</p>
+      <h2 id="final-titulo" class="final__titulo entra">{final.titulo}</h2>
+      <p class="numero final__resumo entra">
+        {
+          final.resumo.map((item, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <span class="final__resumo-item">{item}</span>
+            </>
+          ))
+        }
+      </p>
+      <p class="final__apoio entra">{final.apoio}</p>
+    </header>
+
+    <div class="final__form" data-revelar>
+      <Formulario origem="final" id="inscricao-final" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .final {
+    overflow: clip;
+    background:
+      radial-gradient(100% 70% at 70% 100%, color-mix(in oklab, var(--azul) 20%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--navy-noite), var(--navy-profundo));
+  }
+
+  /* ---------- Luz: o feixe do hero volta, do outro lado ---------- */
+  .final__luz {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 80%, transparent 100%);
+  }
+
+  .final__feixe {
+    --feixe-largura: 320px;
+    --feixe-x: 30%;
+    --feixe-y: -10%;
+    --feixe-altura: 140%;
+  }
+
+  .final__brilho {
+    position: absolute;
+    left: 50%;
+    top: 70%;
+    width: 560px;
+    height: 560px;
+    translate: -50% -50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--azul) 30%, transparent),
+      transparent
+    );
+  }
+
+  .final__grade {
+    display: grid;
+    gap: 36px;
+  }
+
+  .final__topo {
+    display: grid;
+    gap: 14px;
+  }
+
+  .final__titulo {
+    font-size: var(--fs-h2);
+    max-width: 16ch;
+  }
+
+  .final__resumo {
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    color: var(--azul-luz);
+  }
+
+  .final__resumo-item {
+    white-space: nowrap;
+  }
+
+  .final__apoio {
+    max-width: 30rem;
+    font-size: var(--fs-lead);
+    color: var(--texto-suave);
+  }
+
+  .final__form {
+    animation: mov-sobe 1000ms var(--saida) calc(var(--lote, 0ms) + 200ms) backwards;
+  }
+
+  /* ---------- Telas largas: chamada à esquerda, formulário à direita ---------- */
+  @media (min-width: 1024px) {
+    .final__grade {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      gap: 72px;
+      align-items: center;
+    }
+
+    .final__feixe {
+      --feixe-largura: 420px;
+      --feixe-x: 72%;
+      --feixe-y: -30%;
+      --feixe-altura: 170%;
+    }
+
+    .final__brilho {
+      left: 74%;
+      top: 55%;
+      width: 760px;
+      height: 760px;
+    }
+  }
+</style>
