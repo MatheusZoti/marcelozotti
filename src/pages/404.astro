@@ -1,0 +1,377 @@
+---
+// 404 · Página não encontrada. O servidor (public/.htaccess, ErrorDocument) mostra este arquivo
+// em qualquer endereço que não existe, mantendo o código 404 (o Google não indexa o endereço).
+// Mesmo material do site: navy, feixe a 67,5°, número grande em JetBrains Mono como protagonista.
+// Um único foco laranja: o curso, que é o foco atual. Mentoria e links ficam como placas de vidro.
+// Atenção: a página aparece em qualquer caminho (/a/b/c), então todo link e recurso é absoluto.
+import Simbolo from '../assets/logos/simbolo-transparente-p-fundo-escuro.svg';
+import BotaoAcao from '../components/ui/BotaoAcao.astro';
+import SimboloIlimita from '../components/ui/SimboloIlimita.astro';
+import Base from '../layouts/Base.astro';
+
+const ano = new Date().getFullYear();
+
+const caminhos = [
+  { href: '/mentoria/', rotulo: 'Mentoria individual', texto: 'Acompanhamento 1:1 para quem já tem produtos.' },
+  { href: '/links/', rotulo: 'Todos os links', texto: 'WhatsApp, mentoria, curso e Brazotti.' },
+];
+---
+
+<Base
+  titulo="Página não encontrada | Marcelo Zotti"
+  descricao="Esta página não existe ou mudou de endereço."
+  indexar={false}
+>
+  <header class="erro-topo" slot="cabecalho">
+    <div class="container">
+      <a class="erro-topo__marca" href="/" aria-label="Marcelo Zotti, página inicial">
+        <Simbolo class="erro-topo__simbolo" aria-hidden="true" />
+      </a>
+    </div>
+  </header>
+
+  <section class="erro" aria-labelledby="erro-titulo">
+    <div class="erro__luz" aria-hidden="true">
+      <div class="feixe erro__feixe"></div>
+      <div class="erro__brilho"></div>
+    </div>
+
+    <div class="container erro__conteudo">
+      <p class="numero erro__codigo" aria-hidden="true">404</p>
+      <p class="rotulo erro__rotulo">Página não encontrada</p>
+
+      <h1 id="erro-titulo" class="erro__titulo">
+        Esse endereço não existe <span class="erro__titulo-luz">ou mudou de lugar.</span>
+      </h1>
+
+      <p class="erro__apoio">
+        O link pode estar incompleto ou a página saiu do ar. Daqui você chega no que importa:
+      </p>
+
+      <div class="erro__acao">
+        <BotaoAcao href="/curso/" data-link="404-curso">
+          Conhecer o curso
+          <svg slot="depois" class="erro__seta" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path>
+          </svg>
+        </BotaoAcao>
+      </div>
+
+      <ul class="erro__caminhos" role="list">
+        {
+          caminhos.map((c, i) => (
+            <li style={`--i:${i}`}>
+              <a class="placa erro__caminho" href={c.href} data-link={`404${c.href.replaceAll('/', '-').replace(/-$/, '')}`}>
+                <span class="rotulo erro__caminho-rotulo">{c.rotulo}</span>
+                <span class="erro__caminho-texto">{c.texto}</span>
+                <svg class="erro__caminho-seta" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <footer class="erro-rodape" slot="rodape">
+    <div class="container erro-rodape__linha">
+      <p>© {ano} Marcelo Zotti</p>
+      <a class="erro-rodape__credito" href="https://ilimita.com.br" target="_blank" rel="noopener">
+        Feito com amor
+        <SimboloIlimita class="erro-rodape__ilimita" />
+        <span class="visualmente-oculto">pela Ilimita (abre em uma nova aba)</span>
+      </a>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // registra a página 404 e os cliques nas saídas (para achar links quebrados no Analytics)
+  import { registrar } from '../scripts/medir';
+
+  registrar('pagina_404', { caminho: location.pathname, origem: document.referrer || 'direto' });
+
+  document.addEventListener('click', (evento) => {
+    const link = (evento.target as Element).closest<HTMLAnchorElement>('a[data-link]');
+    if (link) registrar('link_click', { destino: link.dataset.link });
+  });
+</script>
+
+<style>
+  /* ---------- Topo: só o símbolo, levando à página inicial ---------- */
+  .erro-topo {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    padding-top: 12px;
+  }
+
+  .erro-topo__marca {
+    display: inline-block;
+    margin-left: -8px; /* o SVG inclui a área de proteção do símbolo */
+    animation: mov-sobe 900ms var(--saida) 120ms backwards;
+  }
+
+  .erro-topo__simbolo {
+    display: block;
+    width: 104px;
+    height: auto;
+  }
+
+  /* ---------- Bloco ---------- */
+  .erro {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding: 112px 0 64px;
+    background:
+      radial-gradient(120% 70% at 50% 0%, var(--navy) 0%, transparent 70%),
+      linear-gradient(180deg, var(--navy-profundo) 60%, var(--navy-noite) 100%);
+  }
+
+  .erro__luz {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+
+  .erro__feixe {
+    --feixe-largura: 300px;
+    --feixe-x: 62%;
+    --feixe-y: -20%;
+    --feixe-altura: 150%;
+    transform-origin: 50% 0;
+    animation: erro-feixe 1600ms var(--saida) backwards;
+  }
+
+  @keyframes erro-feixe {
+    from {
+      opacity: 0;
+      scale: 1 0.15;
+    }
+  }
+
+  .erro__brilho {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 560px;
+    height: 560px;
+    translate: -50% -50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--azul) 34%, transparent),
+      transparent
+    );
+    animation: erro-brilho 1800ms var(--saida) 200ms backwards;
+  }
+
+  @keyframes erro-brilho {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+
+  .erro__conteudo {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* o número é o protagonista: grande, mono, com a luz azul descendo por ele */
+  .erro__codigo {
+    margin: 0;
+    font-size: clamp(6.5rem, 4rem + 14vw, 12rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    background: linear-gradient(180deg, var(--offwhite) 20%, var(--azul-luz) 70%, color-mix(in oklab, var(--azul) 40%, transparent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 40px color-mix(in oklab, var(--azul) 55%, transparent));
+    animation: erro-codigo 1400ms var(--saida) 200ms backwards;
+  }
+
+  @keyframes erro-codigo {
+    from {
+      opacity: 0;
+      translate: 0 0.15em;
+      filter: blur(16px);
+    }
+  }
+
+  .erro__rotulo {
+    margin-top: 18px;
+    color: color-mix(in oklab, var(--offwhite) 80%, var(--azul));
+    animation: mov-sobe 900ms var(--saida) 450ms backwards;
+  }
+
+  .erro__titulo {
+    margin-top: 12px;
+    max-width: 18ch;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    animation: mov-sobe 1000ms var(--saida) 550ms backwards;
+  }
+
+  .erro__titulo-luz {
+    background: linear-gradient(100deg, var(--offwhite) 10%, var(--azul-luz) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .erro__apoio {
+    margin-top: 14px;
+    max-width: 30rem;
+    color: var(--texto-suave);
+    animation: mov-sobe 1000ms var(--saida) 680ms backwards;
+  }
+
+  .erro__acao {
+    margin-top: 28px;
+    width: 100%;
+    max-width: 22rem;
+    animation: mov-sobe 1000ms var(--saida) 800ms backwards;
+  }
+
+  .erro__acao :global(.botao) {
+    width: 100%;
+  }
+
+  .erro__seta,
+  .erro__caminho-seta {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Saídas secundárias: placas de vidro apagadas ---------- */
+  .erro__caminhos {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    max-width: 34rem;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .erro__caminhos li {
+    animation: mov-sobe 900ms var(--saida) calc(940ms + var(--i) * 110ms) backwards;
+  }
+
+  .erro__caminho {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 14px 52px 14px 18px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--texto);
+    transition:
+      border-color var(--transicao),
+      translate 500ms var(--saida);
+  }
+
+  .erro__caminho-rotulo {
+    color: color-mix(in oklab, var(--offwhite) 88%, var(--azul));
+  }
+
+  .erro__caminho-texto {
+    font-size: var(--fs-pequeno);
+    color: var(--texto-suave);
+  }
+
+  .erro__caminho-seta {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    translate: 0 -50%;
+    transition: translate 500ms var(--mola);
+  }
+
+  .erro__caminho:focus-visible {
+    outline: 2px solid var(--azul-fio);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .erro__caminho:hover {
+      translate: 0 -2px;
+      border-color: color-mix(in oklab, var(--azul-fio) 55%, transparent);
+    }
+
+    .erro__caminho:hover .erro__caminho-seta {
+      translate: 3px -50%;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .erro__caminhos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ---------- Rodapé mínimo ---------- */
+  .erro-rodape {
+    background: var(--navy-noite);
+  }
+
+  .erro-rodape__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px 16px;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    color: var(--texto-apagado);
+  }
+
+  .erro-rodape__credito {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--texto-apagado);
+    transition: color var(--transicao);
+  }
+
+  .erro-rodape__credito :global(.erro-rodape__ilimita) {
+    width: auto;
+    height: 18px;
+  }
+
+  @media (hover: hover) {
+    .erro-rodape__credito:hover {
+      color: var(--texto-suave);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .erro-topo {
+      padding-top: 20px;
+    }
+
+    .erro-topo__simbolo {
+      width: 128px;
+    }
+
+    .erro-topo__marca {
+      margin-left: -10px;
+    }
+  }
+</style>

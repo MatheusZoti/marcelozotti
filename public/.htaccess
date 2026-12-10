@@ -1,5 +1,8 @@
 # Configuração do servidor da Hostinger (vai para o public_html junto com o site).
 
+# Endereço que não existe: mostra a página 404 do site (src/pages/404.astro), com o código 404
+ErrorDocument 404 /404.html
+
 # Sempre em HTTPS
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -11,6 +14,20 @@
   # 302 (temporário) de propósito: se o foco mudar, os navegadores não guardam o destino antigo.
   # A query string (UTM, gclid dos anúncios) vai junto. Reserva sem .htaccess: src/pages/index.astro.
   RewriteRule ^$ /curso/ [R=302,L]
+</IfModule>
+
+# Proteções básicas do navegador:
+# - HSTS: depois da primeira visita, o navegador só abre o site em HTTPS (1 ano; sem subdomínios)
+# - nosniff: arquivo é tratado só como o tipo que o servidor diz
+# - Referrer-Policy: outros sites veem só o domínio de onde a pessoa veio, não o endereço completo
+# - X-Frame-Options: o site não pode ser exibido dentro de outro site (golpe de clique)
+# - Permissions-Policy: o site não pede câmera, microfone nem localização
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
 # A página (HTML) é conferida a cada visita: uma atualização aparece na hora

@@ -20,8 +20,7 @@ export const hero = {
   dados: [
     { icone: 'modulos', titulo: '4 módulos', detalhe: 'Do zero ao primeiro pedido' },
     { icone: 'aulas', titulo: '16 aulas + bônus', detalhe: 'Em sequência, sem pular etapa' },
-    // PENDENTE: confirmar com o cliente (slide 2 do módulo 1). Sem confirmação, trocar por
-    // { icone: 'pedidos', titulo: '6+ anos', detalhe: 'Vendendo em marketplaces' }.
+    // confirmado pelo cliente em dez/2026 (slide 2 do módulo 1)
     { icone: 'pedidos', titulo: '600 mil+ pedidos', detalhe: 'Na operação do Marcelo' },
   ],
 };
@@ -122,7 +121,7 @@ export const marcelo = {
   rotulo: 'Quem ensina',
   titulo: 'Empresário que ensina o que faz.',
   tituloLuz: 'Não guru.',
-  // PENDENTE: confirmar com o cliente os dados do slide 2 do módulo 1 (18 anos na indústria
+  // dados do slide 2 do módulo 1, confirmados pelo cliente em dez/2026 (18 anos na indústria
   // farmacêutica; "maior distribuidora especializada em conexões hidráulicas"; lojas oficiais).
   paragrafos: [
     'Depois de 18 anos na indústria farmacêutica, o Marcelo abriu a Brazotti Distribuidora nos fundos de casa, durante a pandemia.',
@@ -132,10 +131,9 @@ export const marcelo = {
   selo: 'Fundador da Brazotti Distribuidora',
   // painel de números: o primeiro é o destaque (placa larga e acesa); o último leva as lojas em etiquetas
   numeros: [
-    // PENDENTE: confirmar "600 mil+" com o cliente
+    // "600 mil+" e as lojas oficiais: confirmados pelo cliente em dez/2026
     { numero: '600 mil+', rotulo: 'pedidos realizados', detalhe: 'na operação da Brazotti' },
     { numero: '6+', rotulo: 'anos vendendo em marketplaces' },
-    // PENDENTE: confirmar as lojas oficiais com o cliente
     { numero: '2', rotulo: 'lojas oficiais', lojas: ['Mercado Livre', 'Shopee'] },
   ],
 };

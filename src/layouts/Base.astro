@@ -13,10 +13,24 @@ interface Props {
   descricao?: string;
   /** false = página fora do Google (ex.: obrigado do curso) */
   indexar?: boolean;
+  /** imagem da prévia ao compartilhar o link (1200 × 630, em public/og/; gerar: npm run og) */
+  imagem?: { caminho: string; alt: string };
 }
 
-const { titulo = SITE.titulo, descricao = SITE.descricao, indexar = true } = Astro.props;
+// o curso é o foco atual: a imagem dele é o padrão (curso, links, 404)
+const imagemPadrao = {
+  caminho: '/og/curso.jpg',
+  alt: 'Marcelo Zotti sorrindo, ao lado do título do curso Do zero às primeiras vendas no Mercado Livre',
+};
+
+const {
+  titulo = SITE.titulo,
+  descricao = SITE.descricao,
+  indexar = true,
+  imagem = imagemPadrao,
+} = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagemUrl = new URL(imagem.caminho, Astro.site);
 ---
 
 <!doctype html>
@@ -27,7 +41,8 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     {!indexar && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonica} />
+    {/* página fora do Google (404, obrigado) não declara canônica */}
+    {indexar && <link rel="canonical" href={canonica} />}
     <meta name="theme-color" content="#06111f" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -50,8 +65,13 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonica} />
-    <!-- PENDENTE: imagem Open Graph 1200×630 -->
+    <meta property="og:image" content={imagemUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagem.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imagemUrl} />
 
     {
       GA_ID && (
