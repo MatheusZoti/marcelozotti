@@ -1,33 +1,26 @@
 ---
 // Página de links (/links) para a bio do Instagram do Marcelo.
-// Mesmo material do site: fundo navy com feixe a 67,5°, placas de vidro e um único foco laranja
-// (o WhatsApp). Quatro destinos, nesta ordem: o curso (foco atual: primeiro e com a placa acesa),
-// o WhatsApp, a mentoria e o site da Brazotti.
+// Mesmo material do site: fundo navy com feixe a 67,5° e um único foco laranja (o WhatsApp).
+// Ordem: WhatsApp (o botão laranja), o curso (foco atual: banner aceso, com a marca do Mercado
+// Livre), a mentoria (com a foto do Marcelo) e a Brazotti (com a foto do estoque).
+// Cada destino é um banner inteiro clicável, com a imagem de um lado (alternando o lado) e um
+// botão de verdade dentro dele, para ficar claro que é para tocar.
 // Movimento: o feixe acende, o retrato chega com uma luz girando na borda, a assinatura é
-// varrida pela luz e os links viram para a frente em cascata. Tudo em CSS: sem JavaScript a
+// varrida pela luz e os banners viram para a frente em cascata. Tudo em CSS: sem JavaScript a
 // página funciona igual (o script só registra os cliques no dataLayer).
 import { Image } from 'astro:assets';
 import fotoEstoque from '../assets/fotos/estoque-brazotti.jpg';
+// recorte do Marcelo da foto do hero (curso-hero-mobile.webp), com os feixes azuis atrás
+import fotoMentoria from '../assets/fotos/links-mentoria.webp';
 import fotoRetrato from '../assets/fotos/marcelo-retrato.jpg';
 import logo from '../assets/logos/logo-transparente-p-fundo-escuro.svg?url';
 import BotaoWhatsApp from '../components/ui/BotaoWhatsApp.astro';
+import MarcaMercadoLivre from '../components/ui/MarcaMercadoLivre.astro';
 import SimboloIlimita from '../components/ui/SimboloIlimita.astro';
 import Base from '../layouts/Base.astro';
 
 const ano = new Date().getFullYear();
 
-// números do curso e da mentoria, no formato "número grande + rótulo pequeno"
-// (fontes: src/conteudo/curso.ts e os pitches da mentoria)
-const dadosCurso = [
-  { numero: '4', rotulo: 'módulos' },
-  { numero: '16', rotulo: 'aulas' },
-  { numero: '+1', rotulo: 'bônus' },
-];
-const dadosMentoria = [
-  { numero: '4', rotulo: 'encontros' },
-  { numero: '8h', rotulo: 'ao vivo' },
-  { numero: '1:1', rotulo: 'individual' },
-];
 
 // poeira no feixe: posições fixas (sorteio com semente), iguais em todo build
 let semente = 23;
@@ -89,82 +82,77 @@ const poeira = Array.from({ length: 10 }, () => ({
       <nav aria-label="Links do Marcelo">
         <ul class="links__lista" role="list">
           <li class="links__item" style="--i:0">
-            <a class="placa placa--acesa holofote cartao cartao--curso" href="/curso/" data-link="curso">
-              <span class="cartao__feixe" aria-hidden="true"></span>
-              <span class="cartao__topo">
-                <span class="rotulo cartao__rotulo">Curso · Lista de espera</span>
-                <span class="cartao__seta" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
-                </span>
-              </span>
-              <span class="cartao__titulo">Do zero às primeiras vendas no <span class="marca-ml">Mercado Livre</span>.</span>
-              <span class="cartao__dados">
-                {
-                  dadosCurso.map((d) => (
-                    <span class="cartao__dado">
-                      <span class="numero cartao__numero">{d.numero}</span>
-                      <span class="cartao__legenda">{d.rotulo}</span>
-                    </span>
-                  ))
-                }
-              </span>
-            </a>
-          </li>
-
-          <li class="links__item" style="--i:1">
             <BotaoWhatsApp origem="links" class="links__whats">
               Falar com o Marcelo
             </BotaoWhatsApp>
           </li>
 
-          <li class="links__item" style="--i:2">
-            <a class="placa cartao cartao--mentoria" href="/mentoria/" data-link="mentoria">
-              <span class="cartao__topo">
-                <span class="rotulo cartao__rotulo">Mentoria individual</span>
-                <span class="cartao__seta" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          <li class="links__item" style="--i:1">
+            <a class="placa placa--acesa holofote banner banner--curso" href="/curso/" data-link="curso">
+              <span class="banner__feixe" aria-hidden="true"></span>
+              <span class="banner__visual" aria-hidden="true">
+                <MarcaMercadoLivre class="banner__ml" />
+              </span>
+              <span class="banner__texto">
+                <span class="rotulo banner__rotulo">Curso · Lista de espera</span>
+                <span class="banner__titulo">Do zero às primeiras vendas no <span class="marca-ml">Mercado Livre</span>.</span>
+                <span class="banner__botao banner__botao--cheio">
+                  Entrar na lista
+                  <span class="banner__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span>
                 </span>
               </span>
-              <span class="cartao__titulo">Aprenda a vender no <span class="marca-ml">Mercado Livre</span> e <span class="marca-shopee">Shopee</span> com quem vende lá todos os dias.</span>
-              <span class="cartao__dados">
-                {
-                  dadosMentoria.map((d) => (
-                    <span class="cartao__dado">
-                      <span class="numero cartao__numero">{d.numero}</span>
-                      <span class="cartao__legenda">{d.rotulo}</span>
-                    </span>
-                  ))
-                }
+            </a>
+          </li>
+
+          <li class="links__item" style="--i:2">
+            <a class="placa banner banner--mentoria banner--inverso" href="/mentoria/" data-link="mentoria">
+              <span class="banner__visual" aria-hidden="true">
+                <Image
+                  class="banner__foto"
+                  src={fotoMentoria}
+                  alt=""
+                  widths={[200, 400]}
+                  sizes="200px"
+                  loading="lazy"
+                />
+              </span>
+              <span class="banner__texto">
+                <span class="rotulo banner__rotulo">Mentoria individual</span>
+                <span class="banner__titulo">Aprenda com o Marcelo, <span class="banner__luz">1:1 e ao vivo.</span></span>
+                <span class="banner__botao">
+                  Conhecer
+                  <span class="banner__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span>
+                </span>
               </span>
             </a>
           </li>
 
           <li class="links__item" style="--i:3">
             <a
-              class="placa cartao cartao--brazotti"
+              class="placa banner banner--brazotti"
               href="https://brazotti.com.br/"
               target="_blank"
               rel="noopener"
               data-link="brazotti"
             >
-              <Image
-                class="cartao__foto"
-                src={fotoEstoque}
-                alt=""
-                widths={[440, 880]}
-                sizes="(min-width: 480px) 440px, 92vw"
-                loading="lazy"
-              />
-              <span class="cartao__topo">
-                <span class="rotulo cartao__rotulo">Operação própria</span>
-                <span class="cartao__seta" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg>
-                </span>
+              <span class="banner__visual" aria-hidden="true">
+                <Image
+                  class="banner__foto"
+                  src={fotoEstoque}
+                  alt=""
+                  widths={[300, 600]}
+                  sizes="240px"
+                  loading="lazy"
+                />
               </span>
-              <span class="cartao__titulo">Brazotti Distribuidora</span>
-              <span class="cartao__texto">
-                A distribuidora fundada pelo Marcelo.
-                <span class="visualmente-oculto">(abre em uma nova aba)</span>
+              <span class="banner__texto">
+                <span class="rotulo banner__rotulo">Operação própria</span>
+                <span class="banner__titulo">Brazotti Distribuidora</span>
+                <span class="banner__botao">
+                  Visitar o site
+                  <span class="banner__seta banner__seta--fora" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+                  <span class="visualmente-oculto">(abre em uma nova aba)</span>
+                </span>
               </span>
             </a>
           </li>
@@ -422,13 +410,13 @@ const poeira = Array.from({ length: 10 }, () => ({
     width: 100%;
   }
 
-  /* ---------- Cartões ---------- */
-  .cartao {
+  /* ---------- Banners: cada destino é um botão grande, com imagem de um lado ---------- */
+  .banner {
+    --visual: 46%;
     position: relative;
     overflow: hidden;
-    display: grid;
-    gap: 10px;
-    padding: 18px 18px 20px;
+    display: block;
+    min-height: 152px;
     text-decoration: none;
     color: var(--texto);
     transition:
@@ -440,134 +428,214 @@ const poeira = Array.from({ length: 10 }, () => ({
   }
 
   /* com overflow escondido, o anel do holofote fica por dentro da borda */
-  .cartao.holofote::before {
+  .banner.holofote::before {
     inset: 0;
   }
 
-  .cartao:active {
+  .banner:active {
     scale: 0.985;
   }
 
-  .cartao:focus-visible {
+  .banner:focus-visible {
     outline: 2px solid var(--azul-fio);
     outline-offset: 3px;
   }
 
-  .cartao__topo {
+  /* imagem: ocupa um lado inteiro do banner e se dissolve no vidro em direção ao texto */
+  .banner__visual {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--visual);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 48%);
+  }
+
+  .banner--inverso .banner__visual {
+    inset: 0 auto 0 0;
+    mask-image: linear-gradient(270deg, transparent 0%, #000 48%);
+  }
+
+  .banner :global(.banner__foto) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      scale 1400ms var(--saida),
+      opacity 600ms ease;
+  }
+
+  .banner__texto {
     position: relative;
     z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .cartao__rotulo {
-    color: color-mix(in oklab, var(--offwhite) 88%, var(--azul));
-  }
-
-  /* seta em vidro: anda no hover */
-  .cartao__seta {
     display: grid;
-    place-items: center;
-    flex: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in oklab, var(--offwhite) 18%, transparent);
-    background: color-mix(in oklab, var(--offwhite) 6%, transparent);
+    justify-items: start;
+    align-content: center;
+    gap: 8px;
+    min-height: 152px;
+    width: calc(100% - var(--visual) + 12%);
+    padding: 18px 0 18px 18px;
+  }
+
+  .banner--inverso .banner__texto {
+    margin-left: auto;
+    padding: 18px 18px 18px 0;
+  }
+
+  .banner__rotulo {
+    font-size: 0.6875rem;
+    color: color-mix(in oklab, var(--offwhite) 82%, var(--azul));
+  }
+
+  .banner__titulo {
+    font-size: 1.1875rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .banner__luz {
+    background: linear-gradient(100deg, var(--offwhite) 10%, var(--azul-luz) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* o botão dentro do banner: pílula de vidro; no curso, cheia de azul (o laranja é do WhatsApp) */
+  .banner__botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 7px 8px 7px 14px;
+    border: 1px solid color-mix(in oklab, var(--offwhite) 22%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--offwhite) 8%, transparent);
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
     transition:
       background-color var(--transicao),
       border-color var(--transicao);
   }
 
-  .cartao__seta svg {
-    width: 18px;
-    height: 18px;
+  .banner__botao--cheio {
+    border-color: color-mix(in oklab, var(--azul-fio) 80%, transparent);
+    background: var(--azul);
+    box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--azul) 90%, transparent);
+  }
+
+  .banner__seta {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--offwhite) 14%, transparent);
+  }
+
+  .banner__seta svg {
+    width: 14px;
+    height: 14px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: translate 500ms var(--mola);
   }
 
-  .cartao__titulo {
-    position: relative;
-    z-index: 1;
-    font-size: 1.375rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-  }
-
-  .cartao__texto {
-    position: relative;
-    z-index: 1;
-    font-size: var(--fs-pequeno);
-    color: var(--texto-suave);
-  }
-
   @media (hover: hover) {
-    .cartao:hover {
+    .banner:hover {
       translate: 0 -3px;
     }
 
-    .cartao:hover .cartao__seta {
-      border-color: var(--azul-fio);
-      background: var(--azul);
+    .banner:hover :global(.banner__foto) {
+      scale: 1.06;
     }
 
-    .cartao--curso:hover .cartao__seta svg,
-    .cartao--mentoria:hover .cartao__seta svg {
-      translate: 3px 0;
+    .banner:hover .banner__seta svg {
+      translate: 2px 0;
     }
 
-    .cartao--brazotti:hover .cartao__seta svg {
+    .banner:hover .banner__seta--fora svg {
       translate: 2px -2px;
     }
 
+    .banner:hover .banner__botao:not(.banner__botao--cheio) {
+      border-color: var(--azul-fio);
+      background: color-mix(in oklab, var(--azul) 45%, transparent);
+    }
+
     /* a placa acesa mantém o brilho de fora no hover */
-    .cartao--curso:hover {
+    .banner--curso:hover {
       box-shadow:
         var(--sombra-acesa),
         0 24px 48px -20px color-mix(in oklab, var(--azul) 60%, transparent);
     }
 
-    .cartao--mentoria:hover,
-    .cartao--brazotti:hover {
+    .banner--mentoria:hover,
+    .banner--brazotti:hover {
       border-color: color-mix(in oklab, var(--azul-fio) 55%, transparent);
       box-shadow: 0 24px 48px -20px color-mix(in oklab, var(--azul) 60%, transparent);
     }
 
-    .cartao--brazotti:hover :global(.cartao__foto) {
-      scale: 1.07;
-      opacity: 0.95;
+    .banner--curso:hover :global(.banner__ml) {
+      scale: 1.05;
     }
   }
 
-  /* --- curso: a placa acesa (foco da página), com os números do curso --- */
-  .cartao--curso {
-    padding-bottom: 18px;
+  /* --- curso: a marca do Mercado Livre acesa no amarelo dela, sobre um halo --- */
+  /* no curso a marca não se dissolve: texto e marca ficam cada um na sua coluna */
+  .banner--curso {
+    --visual: 36%;
+    min-height: 168px;
   }
 
-  /* --- mentoria: placa apagada, um degrau abaixo do curso --- */
-  .cartao--mentoria {
-    padding-bottom: 16px;
+  .banner--curso .banner__texto {
+    min-height: 168px;
+    width: calc(100% - var(--visual));
   }
 
-  .cartao--mentoria .cartao__titulo {
-    font-size: 1.125rem;
+  .banner--curso .banner__titulo {
+    font-size: 1.3125rem;
   }
 
-  .cartao--mentoria .cartao__numero {
-    font-size: 1.25rem;
-    text-shadow: none;
+  .banner--curso .banner__visual {
+    display: grid;
+    place-items: center;
+    mask-image: none;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, #ffe600 26%, transparent),
+      color-mix(in oklab, #ffe600 6%, transparent) 60%,
+      transparent
+    );
   }
 
-  /* feixe a 67,5° que atravessa a placa uma vez, depois que ela chega */
-  .cartao__feixe {
+  .banner--curso :global(.banner__ml) {
+    width: 76%;
+    height: auto;
+    color: #ffe600;
+    filter: drop-shadow(0 0 18px color-mix(in oklab, #ffe600 45%, transparent));
+    transition: scale 700ms var(--saida);
+    animation: links-ml 1400ms var(--saida) 1300ms backwards;
+  }
+
+  @keyframes links-ml {
+    from {
+      opacity: 0;
+      scale: 0.8;
+      filter: blur(8px);
+    }
+  }
+
+  /* feixe a 67,5° que atravessa o banner do curso uma vez, depois que ele chega */
+  .banner__feixe {
     position: absolute;
+    z-index: 2;
     inset: -10% -40%;
     pointer-events: none;
     background: linear-gradient(
@@ -586,75 +654,24 @@ const poeira = Array.from({ length: 10 }, () => ({
     }
   }
 
-  .cartao__dados {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 6px;
-    padding-top: 14px;
-    border-top: 1px solid color-mix(in oklab, var(--offwhite) 16%, transparent);
+  /* --- mentoria: o Marcelo à esquerda, com os feixes azuis da foto --- */
+  .banner--mentoria {
+    --visual: 44%;
   }
 
-  .cartao__dado {
-    display: grid;
-    gap: 2px;
+  .banner--mentoria :global(.banner__foto) {
+    object-position: 50% 30%;
   }
 
-  .cartao__numero {
-    font-size: 1.5rem;
-    line-height: 1.1;
-    color: var(--offwhite);
-    text-shadow: 0 0 22px color-mix(in oklab, var(--azul) 80%, transparent);
+  /* --- Brazotti: foto real do estoque, mais apagada (brand book: degradê navy) --- */
+  .banner--brazotti :global(.banner__foto) {
+    opacity: 0.75;
   }
 
-  .cartao__legenda {
-    font-family: var(--fonte-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: color-mix(in oklab, var(--offwhite) 80%, var(--azul));
-  }
-
-  /* --- Brazotti: foto real do estoque com degradê navy (brand book) --- */
-  .cartao--brazotti {
-    min-height: 156px;
-    align-content: space-between;
-  }
-
-  .cartao--brazotti :global(.cartao__foto) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.8;
-    transition:
-      scale 1400ms var(--saida),
-      opacity 600ms ease;
-  }
-
-  .cartao--brazotti::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, color-mix(in oklab, var(--navy-noite) 88%, transparent), transparent 45%),
-      linear-gradient(0deg, var(--navy-noite) 8%, color-mix(in oklab, var(--navy-noite) 72%, transparent) 45%, transparent 80%);
-  }
-
-  .cartao--brazotti .cartao__rotulo {
-    color: var(--offwhite);
-    text-shadow: 0 1px 10px var(--navy-noite);
-  }
-
-  .cartao--brazotti .cartao__titulo {
-    margin-top: 28px;
-  }
-
-  .cartao--brazotti .cartao__texto {
-    margin-top: -6px;
+  @media (hover: hover) {
+    .banner--brazotti:hover :global(.banner__foto) {
+      opacity: 0.95;
+    }
   }
 
   /* ---------- Rodapé ---------- */
