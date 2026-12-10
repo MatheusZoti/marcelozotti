@@ -28,11 +28,24 @@ export const hero = {
 export const dores = {
   rotulo: 'Para quem é',
   titulo: 'Você quer vender no Mercado Livre, mas ainda não sabe por onde começar?',
+  // cada situação aponta o módulo da grade que responde a ela (nomes iguais aos de `modulos`)
   itens: [
-    'Não sabe se dá para começar no CPF ou se precisa abrir MEI ou empresa.',
-    'Não sabe onde comprar produto sem pagar caro demais.',
-    'Tem medo de vender no prejuízo por não saber calcular tarifa, frete e imposto.',
-    'Já anunciou, mas o anúncio não aparece na busca ou não vende.',
+    {
+      texto: 'Não sabe se dá para começar no CPF ou se precisa abrir MEI ou empresa.',
+      resposta: 'Módulo 01 · Entender',
+    },
+    {
+      texto: 'Não sabe onde comprar produto sem pagar caro demais.',
+      resposta: 'Módulo 02 · Analisar',
+    },
+    {
+      texto: 'Tem medo de vender no prejuízo por não saber calcular tarifa, frete e imposto.',
+      resposta: 'Módulo 02 · Analisar',
+    },
+    {
+      texto: 'Já anunciou, mas o anúncio não aparece na busca ou não vende.',
+      resposta: 'Módulo 03 · Anunciar',
+    },
   ],
   franquezaDestaque: 'Não é para quem procura dinheiro fácil.',
   franqueza: 'É para quem quer aprender a vender do jeito certo, com método e pé no chão.',

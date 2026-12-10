@@ -1,42 +1,89 @@
 ---
-// Bloco 2 · Você se reconhece? Luz apagada (o respiro depois do hero): placas escuras com as
-// situações de quem quer começar e uma linha franca, com barra lateral, sobre para quem não é.
+// Bloco 2 · Você se reconhece? O respiro depois do hero, com a luz baixa. No computador, o título
+// e a linha franca ("não é para quem procura dinheiro fácil") ficam à esquerda; à direita, as
+// situações em fileiras de vidro, com o número grande em contorno e, no pé de cada uma, o módulo
+// do curso que responde a ela. Um fio azul liga as fileiras (o caminho da dúvida até o módulo).
 import { dores } from '../../conteudo/curso';
 ---
 
 <section class="bloco dores" aria-labelledby="dores-titulo">
-  <div class="container">
-    <header class="bloco__topo" data-revelar>
-      <p class="rotulo rotulo-digita" style={`--letras: ${dores.rotulo.length}`}>{dores.rotulo}</p>
-      <h2 id="dores-titulo" class="bloco__titulo entra">{dores.titulo}</h2>
-    </header>
+  <div class="dores__luz" aria-hidden="true"></div>
 
-    <ul class="dores__lista" role="list" data-revelar>
+  <div class="container dores__grade">
+    <div class="dores__lado">
+      <header class="bloco__topo dores__topo" data-revelar>
+        <p class="rotulo rotulo-digita" style={`--letras: ${dores.rotulo.length}`}>{dores.rotulo}</p>
+        <h2 id="dores-titulo" class="bloco__titulo entra">{dores.titulo}</h2>
+      </header>
+
+      <p class="dores__franqueza" data-revelar>
+        <strong>{dores.franquezaDestaque}</strong>
+        {dores.franqueza}
+      </p>
+    </div>
+
+    <ol class="dores__lista" role="list" data-revelar>
       {
         dores.itens.map((item, i) => (
           <li class="placa dores__item" style={`--i:${i}`}>
             <span class="numero dores__numero" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <p>{item}</p>
+            <div class="dores__corpo">
+              <p class="dores__texto">{item.texto}</p>
+              <p class="rotulo dores__resposta">
+                <span class="dores__seta" aria-hidden="true" />
+                <span class="visualmente-oculto">O curso responde no </span>
+                {item.resposta}
+              </p>
+            </div>
           </li>
         ))
       }
-    </ul>
-
-    <p class="dores__franqueza" data-revelar>
-      <strong>{dores.franquezaDestaque}</strong>
-      {dores.franqueza}
-    </p>
+    </ol>
   </div>
 </section>
 
 <style>
   .dores {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     background: var(--navy-noite);
   }
 
+  /* luz baixa: um brilho azul fraco atrás das fileiras, cortado a 67,5° */
+  .dores__luz {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(
+        50% 45% at 72% 55%,
+        color-mix(in oklab, var(--azul) 16%, transparent),
+        transparent 75%
+      ),
+      linear-gradient(
+        calc(var(--desvio-luz, 22.5deg) + 90deg),
+        transparent 40%,
+        color-mix(in oklab, var(--azul-luz) 5%, transparent) 50%,
+        transparent 60%
+      );
+    pointer-events: none;
+  }
+
+  .dores__grade {
+    display: grid;
+    gap: 8px;
+  }
+
+  .dores__topo {
+    margin-bottom: 32px;
+  }
+
+  /* ---------- Fileiras ---------- */
   .dores__lista {
+    position: relative;
     display: grid;
     gap: 12px;
     margin: 0;
@@ -44,60 +91,174 @@ import { dores } from '../../conteudo/curso';
     list-style: none;
   }
 
-  /* placa apagada: vidro escuro, sem luz interna */
+  /* fio que liga as fileiras, passando atrás dos números */
+  .dores__lista::before {
+    content: '';
+    position: absolute;
+    left: calc(20px + 1.4rem);
+    top: 36px;
+    bottom: 36px;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--azul-luz) 60%, transparent),
+      color-mix(in oklab, var(--azul-luz) 8%, transparent)
+    );
+  }
+
   .dores__item {
-    display: flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.8rem minmax(0, 1fr);
     gap: 16px;
-    align-items: baseline;
-    padding: 20px 20px 22px;
-    background: color-mix(in oklab, var(--navy) 42%, transparent);
-    border-color: color-mix(in oklab, var(--offwhite) 7%, transparent);
+    align-items: start;
+    padding: 20px;
+    background: color-mix(in oklab, var(--navy) 46%, transparent);
+    border-color: color-mix(in oklab, var(--offwhite) 8%, transparent);
     box-shadow: none;
     animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + var(--i) * 110ms) backwards;
-    transition: border-color var(--transicao);
+    transition:
+      border-color var(--transicao),
+      background-color var(--transicao),
+      translate var(--transicao);
   }
 
+  /* número grande só em contorno, aceso por dentro (painel de dados) */
   .dores__numero {
-    flex: none;
-    font-size: 0.875rem;
-    color: var(--azul-luz);
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 1px solid var(--azul-fio);
+    border-radius: 12px;
+    background: var(--navy-noite);
+    font-size: 1rem;
+    color: var(--offwhite);
+    box-shadow:
+      0 0 18px color-mix(in oklab, var(--azul-luz) 28%, transparent),
+      inset 0 0 12px color-mix(in oklab, var(--azul-luz) 22%, transparent);
   }
 
-  .dores__item p {
+  .dores__corpo {
+    display: grid;
+    gap: 12px;
+  }
+
+  .dores__texto {
     font-size: 1.0625rem;
     line-height: 1.5;
     color: var(--texto);
+    text-wrap: pretty;
+  }
+
+  /* o módulo que responde: rótulo técnico com uma setinha de 45° */
+  .dores__resposta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 5px 10px 5px 8px;
+    border: 1px solid color-mix(in oklab, var(--azul-fio) 70%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--azul) 12%, transparent);
+    font-size: 0.75rem;
+    color: var(--azul-luz);
+  }
+
+  .dores__seta {
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    rotate: 45deg;
+    translate: -1px 0;
   }
 
   @media (hover: hover) {
     .dores__item:hover {
-      border-color: color-mix(in oklab, var(--azul-fio) 45%, transparent);
+      border-color: color-mix(in oklab, var(--azul-fio) 60%, transparent);
+      background: color-mix(in oklab, var(--navy) 70%, transparent);
+      translate: 4px 0;
     }
   }
 
   /* franqueza: barra lateral azul, como uma nota de quem fala sério */
   .dores__franqueza {
-    max-width: 42rem;
-    margin-top: 40px;
+    max-width: 34rem;
+    margin-top: 32px;
     padding: 4px 0 4px 20px;
     border-left: 2px solid var(--azul);
     font-size: var(--fs-lead);
     color: var(--texto-suave);
+    text-wrap: pretty;
     animation: mov-sobe 900ms var(--saida) var(--lote, 0ms) backwards;
   }
 
   .dores__franqueza strong {
+    display: block;
+    margin-bottom: 4px;
     color: var(--offwhite);
   }
 
+  /* no celular a franqueza fecha o bloco, depois das fileiras */
+  .dores__lado {
+    display: contents;
+  }
+
+  .dores__topo {
+    order: 1;
+  }
+  .dores__lista {
+    order: 2;
+  }
+  .dores__franqueza {
+    order: 3;
+  }
+
   @media (min-width: 768px) {
-    .dores__lista {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    .dores__item {
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: 20px;
+      padding: 24px 26px;
     }
 
-    .dores__item {
-      padding: 24px 26px 26px;
+    .dores__numero {
+      width: 3.2rem;
+      height: 3.2rem;
+      font-size: 1.125rem;
+    }
+
+    .dores__lista::before {
+      left: calc(26px + 1.6rem);
+    }
+  }
+
+  /* computador: título e franqueza à esquerda (presos ao rolar), fileiras à direita */
+  @media (min-width: 1024px) {
+    .dores__grade {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .dores__lado {
+      display: block;
+      position: sticky;
+      top: 96px;
+    }
+
+    .dores__topo {
+      margin-bottom: 0;
+    }
+
+    .dores__franqueza {
+      margin-top: 40px;
+    }
+
+    .dores__lista {
+      gap: 14px;
     }
   }
 </style>
