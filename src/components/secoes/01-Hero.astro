@@ -488,9 +488,10 @@ const quebra = '(min-width: 1024px)';
     }
 
     /* a foto já traz os feixes e o brilho: a luz do bloco fica só à esquerda, bem fraca */
+    /* em telas muito largas o feixe acompanha a caixa central (em 1440 px, 18% = 259 px) */
     .hero__feixe {
       --feixe-largura: 300px;
-      --feixe-x: 18%;
+      --feixe-x: max(18%, 50% - 461px);
       --feixe-y: -30%;
       --feixe-altura: 140%;
       opacity: 0.35;
@@ -520,13 +521,15 @@ const quebra = '(min-width: 1024px)';
     }
 
     /* a foto larga vira o fundo do bloco: presa no canto superior direito, atrás do texto.
-       Os avisos ficam dentro da mesma caixa da foto, então acompanham o Marcelo em qualquer largura. */
+       Os avisos ficam dentro da mesma caixa da foto, então acompanham o Marcelo em qualquer largura.
+       Acima de 1440 px a foto para de crescer e centraliza com a caixa do texto (1200 px), mantendo
+       a composição de 1440 px: o ombro do Marcelo termina na borda direita da caixa. */
     .hero__palco {
       position: absolute;
       z-index: -1;
       top: 0;
-      right: 0;
-      width: min(100vw, 1800px);
+      right: max(0px, 50% - 720px);
+      width: min(100vw, 1440px);
       max-width: none;
       margin: 0;
       aspect-ratio: 1672 / 941;
@@ -603,6 +606,17 @@ const quebra = '(min-width: 1024px)';
     .hero__orbita--4 .hero__dado {
       --entra-x: 48px;
       --entra-y: 0px;
+    }
+  }
+
+  /* telas muito largas: a foto não encosta mais na borda direita da tela, então esse lado
+     também se dissolve no navy */
+  @media (min-width: 1441px) {
+    .hero__foto img {
+      mask-image:
+        linear-gradient(90deg, transparent 4%, #000 34%, #000 92%, transparent 100%),
+        linear-gradient(180deg, #000 58%, transparent 96%);
+      mask-composite: intersect;
     }
   }
 
