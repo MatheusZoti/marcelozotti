@@ -1,16 +1,39 @@
 ---
 // Bloco 1 · Hero do curso: selo, título com o nome do curso, apoio e o formulário (o único foco
-// laranja da tela). Ao lado (embaixo, no celular), o Marcelo (a mesma foto do topo da mentoria) com as placas de dados do
-// curso em órbita, como no hero da mentoria. Luz no máximo: feixe a 67,5° e brilho atrás da foto.
+// laranja da tela). A foto do Marcelo com os feixes de luz é o fundo do bloco (sem moldura):
+// no computador ocupa o lado direito, atrás do texto, com as placas de dados flutuando ao redor;
+// no celular e no tablet vem depois do formulário, na versão vertical, sangrando até as bordas.
+// As bordas da foto se dissolvem no navy, e o pé dela emenda com o bloco seguinte.
 // Entrada só com CSS (o conteúdo aparece mesmo sem JavaScript). A foto e as placas esperam
 // aparecer na tela para entrar (data-revelar), o que no celular acontece depois do formulário.
-import { Picture } from 'astro:assets';
-import fotoHero from '../../assets/fotos/hero-marcelo-retrato.jpg'; // a mesma foto do topo da mentoria
+import { getImage } from 'astro:assets';
+import fotoLarga from '../../assets/fotos/curso-hero-desktop.webp';
+import fotoAlta from '../../assets/fotos/curso-hero-mobile.webp';
 import { hero } from '../../conteudo/curso';
 import PlacaDado from '../ui/PlacaDado.astro';
 import Formulario from './Formulario.astro';
 
 const palavras = hero.tituloAntes.split(' ');
+
+// a mesma foto em dois cortes: larga (computador) e vertical (celular e tablet)
+const larga = Object.fromEntries(
+  await Promise.all(
+    (['avif', 'webp'] as const).map(async (format) => [
+      format,
+      await getImage({ src: fotoLarga, widths: [1024, 1366, 1672], format }),
+    ]),
+  ),
+);
+const alta = Object.fromEntries(
+  await Promise.all(
+    (['avif', 'webp'] as const).map(async (format) => [
+      format,
+      await getImage({ src: fotoAlta, widths: [480, 720, 941], format }),
+    ]),
+  ),
+);
+const fallback = await getImage({ src: fotoAlta, width: 720, format: 'jpg' });
+const quebra = '(min-width: 1024px)';
 ---
 
 <section class="curso-hero" aria-labelledby="curso-hero-titulo">
@@ -46,17 +69,21 @@ const palavras = hero.tituloAntes.split(' ');
     </div>
 
     <div class="curso-hero__palco" data-revelar>
-      <figure class="placa placa--acesa curso-hero__foto">
-        <Picture
-          src={fotoHero}
-          formats={['avif', 'webp']}
-          widths={[360, 540, 720, 960]}
-          sizes="(min-width: 1024px) 380px, 86vw"
-          alt="Marcelo Zotti sorrindo, sentado, de óculos, blazer cinza e camiseta preta"
+      <picture class="curso-hero__foto">
+        <source media={quebra} type="image/avif" srcset={larga.avif.srcSet.attribute} sizes="115vw" />
+        <source media={quebra} type="image/webp" srcset={larga.webp.srcSet.attribute} sizes="115vw" />
+        <source type="image/avif" srcset={alta.avif.srcSet.attribute} sizes="(min-width: 560px) 520px, 100vw" />
+        <source type="image/webp" srcset={alta.webp.srcSet.attribute} sizes="(min-width: 560px) 520px, 100vw" />
+        <img
+          src={fallback.src}
+          width="941"
+          height="1672"
+          alt="Marcelo Zotti sorrindo, sentado, de óculos, blazer cinza e camiseta preta, com feixes de luz azul ao fundo"
           loading="eager"
           fetchpriority="high"
+          decoding="async"
         />
-      </figure>
+      </picture>
 
       <div class="curso-hero__dados">
         {
@@ -219,23 +246,23 @@ const palavras = hero.tituloAntes.split(' ');
   }
 
   /* ---------- Palco: foto + placas ---------- */
+  /* celular: a foto vertical sangra até as bordas da tela, sem moldura; topo, laterais e pé
+     se dissolvem no navy (o pé emenda com o bloco seguinte, que é navy-noite) */
   .curso-hero__palco {
     position: relative;
+    margin-inline: calc(var(--gutter) * -1);
+    margin-top: -24px;
   }
 
   .curso-hero__foto {
-    width: 88%;
-    margin-inline: auto;
-    padding: 8px;
-    border-radius: 28px;
+    display: block;
     animation: curso-hero-foto 1500ms var(--saida) 280ms backwards;
   }
 
-  /* corte a 67,5° que sobe revelando a foto (e a borda acesa junto) */
+  /* corte a 67,5° que sobe revelando a foto */
   @keyframes curso-hero-foto {
     from {
       opacity: 0.2;
-      scale: 0.94;
       clip-path: polygon(-20% 133%, 120% 166%, 120% 200%, -20% 200%);
     }
     to {
@@ -243,20 +270,23 @@ const palavras = hero.tituloAntes.split(' ');
     }
   }
 
-  .curso-hero__foto :global(img) {
+  .curso-hero__foto img {
+    display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 941 / 1180; /* corta parte do céu vazio de cima */
     object-fit: cover;
-    border-radius: 21px;
-    /* degradê navy sobre a foto (regra do brand book) */
-    mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    object-position: 50% 100%;
+    mask-image:
+      linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%),
+      linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-composite: intersect;
     animation: curso-hero-assenta 2200ms var(--saida) 280ms backwards;
   }
 
   @keyframes curso-hero-assenta {
     from {
-      scale: 1.18;
+      scale: 1.08;
     }
   }
 
@@ -265,7 +295,8 @@ const palavras = hero.tituloAntes.split(' ');
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin-top: -64px; /* a primeira fileira sobe sobre o pé desfocado da foto */
+    margin-top: -120px; /* as placas sobem sobre o pé dissolvido da foto */
+    padding-inline: var(--gutter);
   }
 
   .curso-hero__orbita {
@@ -294,9 +325,15 @@ const palavras = hero.tituloAntes.split(' ');
     }
   }
 
+  /* tablet: a foto vertical fica centralizada, com as laterais dissolvidas */
   @media (min-width: 560px) {
-    .curso-hero__foto {
-      width: 72%;
+    .curso-hero__palco {
+      width: min(100%, 520px);
+      margin-inline: auto;
+    }
+
+    .curso-hero__dados {
+      padding-inline: 0;
     }
   }
 
@@ -306,37 +343,63 @@ const palavras = hero.tituloAntes.split(' ');
       padding: 120px 0 96px;
     }
 
+    /* a foto já traz os feixes e o brilho: a luz do bloco fica só à esquerda, bem fraca */
     .curso-hero__feixe {
-      --feixe-largura: 420px;
-      --feixe-x: 76%;
+      --feixe-largura: 300px;
+      --feixe-x: 18%;
       --feixe-y: -30%;
-      --feixe-altura: 170%;
+      --feixe-altura: 140%;
+      opacity: 0.35;
     }
 
     .curso-hero__brilho {
-      left: 76%;
-      top: 44%;
-      width: 760px;
-      height: 760px;
+      display: none;
+    }
+
+    .curso-hero__texto {
+      max-width: 560px;
+    }
+
+    .curso-hero {
+      min-height: min(52vw, 860px);
+      background: var(--navy-profundo);
+    }
+
+    /* o pé do bloco emenda com "Você se reconhece?" (navy-noite) sem linha de corte */
+    .curso-hero::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0;
+      height: 220px;
+      background: linear-gradient(180deg, transparent, var(--navy-noite));
+      pointer-events: none;
     }
 
     .curso-hero__grade {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      align-items: start;
-      gap: 56px;
+      display: block;
     }
 
+    /* a foto larga vira o fundo do bloco: presa no canto superior direito, atrás do texto.
+       As placas ficam dentro da mesma caixa da foto, então acompanham o Marcelo em qualquer largura. */
     .curso-hero__palco {
-      aspect-ratio: 1 / 1.1;
-      margin-top: 24px;
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: min(100vw, 1800px);
+      max-width: none;
+      margin: 0;
+      aspect-ratio: 1672 / 941;
     }
 
-    .curso-hero__foto {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 66%;
-      translate: -50% -50%;
+    .curso-hero__foto img {
+      aspect-ratio: 1672 / 941;
+      object-position: 50% 50%;
+      /* esquerda se dissolve no navy (contraste do texto) e o pé emenda com o bloco seguinte */
+      mask-image:
+        linear-gradient(90deg, transparent 4%, #000 34%),
+        linear-gradient(180deg, #000 58%, transparent 96%);
     }
 
     .curso-hero__dados {
@@ -344,6 +407,7 @@ const palavras = hero.tituloAntes.split(' ');
       inset: 0;
       display: block;
       margin: 0;
+      padding: 0;
     }
 
     /* órbita: cada placa flutua no seu ritmo, sem cobrir o rosto nem as mãos */
@@ -369,26 +433,30 @@ const palavras = hero.tituloAntes.split(' ');
       }
     }
 
+    /* posições em % da caixa da foto. O Marcelo ocupa ~60–92% da largura (cabeça a 5–37% da
+       altura): as placas ficam ao redor dele, sem cobrir o rosto nem as mãos */
+    .curso-hero__orbita {
+      width: auto;
+    }
     .curso-hero__orbita--1 {
       --flutua: 6.4s;
-      left: -2%;
-      top: 8%;
+      left: 49%;
+      top: 22%;
     }
-    /* três placas em zigue-zague: esquerda no alto, direita no meio, esquerda embaixo */
     .curso-hero__orbita--2 {
       --flutua: 7.2s;
-      right: -6%;
-      top: 38%;
+      left: 82%;
+      top: 15%;
     }
     .curso-hero__orbita--3 {
       --flutua: 5.6s;
-      left: -6%;
-      bottom: 6%;
+      left: 50%;
+      top: 63%;
     }
     .curso-hero__orbita--4 {
       --flutua: 6.8s;
-      right: -6%;
-      bottom: 4%;
+      left: 82%;
+      top: 52%;
     }
 
     .curso-hero__orbita--1 :global(.curso-hero__dado),
@@ -400,6 +468,39 @@ const palavras = hero.tituloAntes.split(' ');
     .curso-hero__orbita--4 :global(.curso-hero__dado) {
       --entra-x: 48px;
       --entra-y: 0px;
+    }
+  }
+
+  /* telas de 1024 a 1279 px: o texto estreita e a foto desliza para a direita, para o Marcelo
+     não encostar no texto; as três placas ficam em coluna, à esquerda dele */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .curso-hero__texto {
+      max-width: 460px;
+    }
+
+    .curso-hero__palco {
+      width: 1120px;
+      right: -96px;
+    }
+
+    .curso-hero__orbita--1,
+    .curso-hero__orbita--2,
+    .curso-hero__orbita--3,
+    .curso-hero__orbita--4 {
+      left: 47%;
+    }
+    .curso-hero__orbita--1 {
+      top: 14%;
+    }
+    .curso-hero__orbita--2 {
+      top: 38%;
+    }
+    .curso-hero__orbita--3 {
+      top: 62%;
+    }
+
+    .curso-hero__orbita--2 :global(.curso-hero__dado) {
+      --entra-x: -48px;
     }
   }
 </style>
