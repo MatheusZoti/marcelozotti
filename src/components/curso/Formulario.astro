@@ -82,6 +82,26 @@ const pagina = new URL('/curso/', Astro.site).href;
     />
     <p id={campo('email-erro')} class="lista__erro" data-erro-de="email" hidden></p>
   </div>
+
+  <!-- o botão fica na grade dos campos: no formulário largo ele divide a linha com o e-mail -->
+    <BotaoAcao class="lista__botao">
+      <svg
+        slot="depois"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M5 12h13M13 6l6 6-6 6"></path>
+      </svg>
+      Quero entrar na lista
+    </BotaoAcao>
   </div>
 
   <!-- isca para robôs: escondida de quem enxerga e de quem usa leitor de tela. Nome e rótulo não
@@ -99,28 +119,12 @@ const pagina = new URL('/curso/', Astro.site).href;
   <input type="hidden" name="js" value="" />
   {CHAVES_UTM.map((chave) => <input type="hidden" name={chave} value="" />)}
 
-  <BotaoAcao class="lista__botao">
-    <svg
-      slot="depois"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M5 12h13M13 6l6 6-6 6"></path>
-    </svg>
-    Quero entrar na lista
-  </BotaoAcao>
-  <p class="lista__nota">Grátis · leva 20 segundos · sem spam</p>
   <p class="lista__status" role="status" data-lista-status></p>
-  <p class="lista__privacidade">
-    Seus dados ficam só com a equipe do Marcelo e servem apenas para avisos sobre o curso.
+  <p class="lista__rodape">
+    <span class="lista__nota">Grátis · sem spam</span>
+    <span class="lista__privacidade">
+      Seus dados ficam só com a equipe do Marcelo e servem apenas para avisos sobre o curso.
+    </span>
   </p>
 </form>
 
@@ -131,8 +135,8 @@ const pagina = new URL('/curso/', Astro.site).href;
 <style>
   .lista {
     display: grid;
-    gap: 14px;
-    padding: 22px 18px 18px;
+    gap: 12px;
+    padding: 20px 18px 16px;
     text-align: left;
     /* os campos se arrumam pela largura do próprio formulário (topo ou fim da página) */
     container-type: inline-size;
@@ -142,7 +146,7 @@ const pagina = new URL('/curso/', Astro.site).href;
 
   .lista__campos {
     display: grid;
-    gap: 14px;
+    gap: 12px 14px;
   }
 
   /* formulário largo: nome e WhatsApp lado a lado, e-mail na linha de baixo */
@@ -153,6 +157,35 @@ const pagina = new URL('/curso/', Astro.site).href;
 
     .lista__campo--largo {
       grid-column: 1 / -1;
+    }
+  }
+
+  @container (min-width: 420px) {
+    .lista__botao {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ainda mais largo: o botão divide a linha com o e-mail
+     (uma fileira a menos, o botão sobe para a primeira dobra) */
+  @container (min-width: 460px) {
+    /* a segunda coluna tem a largura do botão (o texto dele não quebra); fixa, para as
+       mensagens de erro quebrarem linha em vez de alargar a coluna */
+    .lista__campos {
+      grid-template-columns: minmax(0, 1fr) 16.5rem;
+    }
+
+    .lista__campo--largo,
+    .lista .lista__botao {
+      grid-column: auto;
+    }
+
+    /* alinhado ao campo de e-mail, logo abaixo da altura do rótulo */
+    .lista .lista__botao {
+      align-self: start;
+      margin-top: calc(var(--fs-pequeno) * 1.4 + 6px);
+      min-height: 52px;
+      white-space: nowrap;
     }
   }
 
@@ -176,6 +209,7 @@ const pagina = new URL('/curso/', Astro.site).href;
 
   .lista__campo label {
     font-size: var(--fs-pequeno);
+    line-height: 1.4;
     font-weight: 600;
     color: var(--texto-suave);
   }
@@ -262,19 +296,24 @@ const pagina = new URL('/curso/', Astro.site).href;
     cursor: progress;
   }
 
+  /* "Grátis · sem spam" e a nota de privacidade juntos, sem roubar espaço do formulário */
+  .lista__rodape {
+    display: grid;
+    gap: 4px;
+    text-align: center;
+  }
+
   .lista__nota {
     font-family: var(--fonte-mono);
     font-size: var(--fs-rotulo);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    text-align: center;
     color: var(--texto-suave);
   }
 
   .lista__privacidade {
     font-size: 0.8125rem;
     line-height: 1.5;
-    text-align: center;
     color: var(--texto-apagado);
   }
 

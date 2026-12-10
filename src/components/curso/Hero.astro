@@ -108,7 +108,7 @@ const quebra = '(min-width: 1024px)';
     position: relative;
     isolation: isolate;
     overflow: clip;
-    padding: 104px 0 72px;
+    padding: 92px 0 72px;
     background:
       radial-gradient(120% 70% at 50% 0%, var(--navy) 0%, transparent 70%),
       linear-gradient(180deg, var(--navy-profundo) 60%, var(--navy-noite) 100%);
@@ -173,7 +173,7 @@ const quebra = '(min-width: 1024px)';
     overflow: hidden;
     display: inline-block;
     padding: 7px 12px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     border: 1px solid color-mix(in oklab, var(--offwhite) 14%, transparent);
     border-radius: 999px;
     background: color-mix(in oklab, var(--navy) 60%, transparent);
@@ -232,7 +232,7 @@ const quebra = '(min-width: 1024px)';
   }
 
   .curso-hero__apoio {
-    margin-top: 20px;
+    margin-top: 14px;
     max-width: 34rem;
     font-size: var(--fs-lead);
     color: var(--texto-suave);
@@ -240,7 +240,7 @@ const quebra = '(min-width: 1024px)';
   }
 
   .curso-hero__form {
-    margin-top: 28px;
+    margin-top: 20px;
     max-width: 34rem;
     animation: mov-sobe 1000ms var(--saida) 920ms backwards;
   }
@@ -340,7 +340,25 @@ const quebra = '(min-width: 1024px)';
   /* ---------- Telas largas: texto e formulário à esquerda, palco em órbita à direita ---------- */
   @media (min-width: 1024px) {
     .curso-hero {
-      padding: 120px 0 96px;
+      padding: 100px 0 88px;
+    }
+
+    /* primeira dobra: título, apoio e formulário cabem em 768 px de altura */
+    .curso-hero__selo {
+      margin-bottom: 16px;
+    }
+
+    .curso-hero__titulo {
+      font-size: clamp(2.5rem, 1.6rem + 1.6vw, 3.125rem);
+    }
+
+    .curso-hero__apoio {
+      margin-top: 14px;
+      font-size: 1.0625rem;
+    }
+
+    .curso-hero__form {
+      margin-top: 22px;
     }
 
     /* a foto já traz os feixes e o brilho: a luz do bloco fica só à esquerda, bem fraca */
@@ -474,8 +492,9 @@ const quebra = '(min-width: 1024px)';
   /* telas de 1024 a 1279 px: o texto estreita e a foto desliza para a direita, para o Marcelo
      não encostar no texto; as três placas ficam em coluna, à esquerda dele */
   @media (min-width: 1024px) and (max-width: 1279px) {
+    /* 520 px: largura mínima para o formulário pôr o botão ao lado do e-mail */
     .curso-hero__texto {
-      max-width: 460px;
+      max-width: 520px;
     }
 
     .curso-hero__palco {
@@ -487,7 +506,7 @@ const quebra = '(min-width: 1024px)';
     .curso-hero__orbita--2,
     .curso-hero__orbita--3,
     .curso-hero__orbita--4 {
-      left: 47%;
+      left: 52%;
     }
     .curso-hero__orbita--1 {
       top: 14%;

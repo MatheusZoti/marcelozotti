@@ -15,7 +15,7 @@ export const hero = {
   tituloAntes: 'Do zero às primeiras vendas no',
   tituloMarca: 'Mercado Livre',
   apoio:
-    'O passo a passo de quem vende lá todos os dias, do produto certo ao primeiro pedido despachado. Entre na lista e garanta a condição de fundador.',
+    'O passo a passo de quem vende lá todos os dias, do produto certo ao primeiro pedido despachado.',
   dados: [
     { numero: '4', rotulo: 'módulos', acesa: true },
     { numero: '16', rotulo: 'aulas + bônus' },
