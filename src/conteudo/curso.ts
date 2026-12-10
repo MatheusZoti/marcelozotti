@@ -129,12 +129,14 @@ export const marcelo = {
     'Hoje a Brazotti é a maior distribuidora especializada em conexões hidráulicas do Mercado Livre e da Shopee, com loja oficial nas duas plataformas.',
     'No curso, ele ensina o que aplica todos os dias na própria operação.',
   ],
+  selo: 'Fundador da Brazotti Distribuidora',
+  // painel de números: o primeiro é o destaque (placa larga e acesa); o último leva as lojas em etiquetas
   numeros: [
     // PENDENTE: confirmar "600 mil+" com o cliente
-    { numero: '600 mil+', rotulo: 'pedidos realizados', acesa: true },
+    { numero: '600 mil+', rotulo: 'pedidos realizados', detalhe: 'na operação da Brazotti' },
     { numero: '6+', rotulo: 'anos vendendo em marketplaces' },
     // PENDENTE: confirmar as lojas oficiais com o cliente
-    { numero: '2', rotulo: 'lojas oficiais, no Mercado Livre e na Shopee' },
+    { numero: '2', rotulo: 'lojas oficiais', lojas: ['Mercado Livre', 'Shopee'] },
   ],
 };
 

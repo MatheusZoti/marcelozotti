@@ -1,13 +1,18 @@
 ---
-// Bloco 5 · Quem ensina: o Marcelo no escritório da Brazotti, a história do slide 2 do módulo 1
-// e os números da operação em linhas de painel (número grande, rótulo ao lado).
-// No celular: título, foto, texto e números; em telas largas, a foto à esquerda.
+// Bloco 5 · Quem ensina: o Marcelo, a história do slide 2 do módulo 1 e os números da operação
+// num painel de dados em bento: o destaque (pedidos) numa placa larga e acesa, com o número
+// grande contando ao aparecer; os outros dois lado a lado, e as lojas oficiais em etiquetas.
+// No celular: título, foto, texto e painel; em telas largas, a foto à esquerda.
 import { Picture } from 'astro:assets';
-import fotoMarcelo from '../../assets/fotos/hero-marcelo-retrato.jpg'; // a mesma foto do topo
+import fotoMarcelo from '../../assets/fotos/hero-marcelo-retrato.jpg';
 import { marcelo } from '../../conteudo/curso';
+
+const [destaque, ...outros] = marcelo.numeros;
 ---
 
 <section class="bloco marcelo" aria-labelledby="marcelo-titulo">
+  <div class="marcelo__feixe" aria-hidden="true"></div>
+
   <div class="container marcelo__grade">
     <header class="marcelo__topo" data-revelar>
       <p class="rotulo rotulo-digita" style={`--letras: ${marcelo.rotulo.length}`}>
@@ -28,31 +33,69 @@ import { marcelo } from '../../conteudo/curso';
         alt="Marcelo Zotti sorrindo, sentado, de óculos, blazer cinza e camiseta preta"
         loading="lazy"
       />
+      <figcaption class="marcelo__selo">
+        <span class="marcelo__selo-ponto" aria-hidden="true"></span>
+        {marcelo.selo}
+      </figcaption>
     </figure>
 
     <div class="marcelo__corpo" data-revelar>
       {marcelo.paragrafos.map((paragrafo) => <p class="marcelo__paragrafo entra">{paragrafo}</p>)}
-
-      <ul class="marcelo__numeros" role="list">
-        {
-          marcelo.numeros.map((item, i) => (
-            <li class:list={['placa', 'marcelo__dado', { 'placa--acesa': item.acesa }]} style={`--i:${i}`}>
-              <span class="numero marcelo__numero">{item.numero}</span>
-              <span class="marcelo__rotulo">{item.rotulo}</span>
-            </li>
-          ))
-        }
-      </ul>
     </div>
+
+    <ul class="marcelo__painel" role="list" data-revelar>
+      <li class="placa placa--acesa marcelo__dado marcelo__dado--destaque" style="--i:0">
+        <span class="marcelo__grade-fundo" aria-hidden="true"></span>
+        <span class="marcelo__rotulo">{destaque.rotulo}</span>
+        <span class="numero marcelo__numero" data-contar data-contar-atraso="250">
+          {destaque.numero}
+        </span>
+        {destaque.detalhe && <span class="marcelo__detalhe">{destaque.detalhe}</span>}
+      </li>
+
+      {
+        outros.map((item, i) => (
+          <li class="placa marcelo__dado" style={`--i:${i + 1}`}>
+            <span class="numero marcelo__numero" data-contar data-contar-atraso={400 + i * 120}>
+              {item.numero}
+            </span>
+            <span class="marcelo__rotulo">{item.rotulo}</span>
+            {item.lojas && (
+              <span class="marcelo__lojas">
+                {item.lojas.map((loja) => (
+                  <span class="marcelo__loja">{loja}</span>
+                ))}
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
   .marcelo {
+    position: relative;
+    isolation: isolate;
     overflow: clip;
     background:
       radial-gradient(70% 50% at 15% 40%, color-mix(in oklab, var(--azul) 16%, transparent), transparent 70%),
       var(--navy-noite);
+  }
+
+  /* um feixe fino a 67,5° atravessa a seção por trás do painel */
+  .marcelo__feixe {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+      112.5deg,
+      transparent 54%,
+      color-mix(in oklab, var(--azul-luz) 9%, transparent) 58%,
+      transparent 63%
+    );
+    pointer-events: none;
   }
 
   .marcelo__grade {
@@ -60,8 +103,9 @@ import { marcelo } from '../../conteudo/curso';
     grid-template-areas:
       'topo'
       'foto'
-      'corpo';
-    gap: 32px;
+      'corpo'
+      'painel';
+    gap: 28px;
   }
 
   .marcelo__topo {
@@ -87,6 +131,7 @@ import { marcelo } from '../../conteudo/curso';
   /* ---------- Foto ---------- */
   .marcelo__foto {
     grid-area: foto;
+    position: relative;
     margin: 0;
     padding: 8px;
     border-radius: 28px;
@@ -116,7 +161,37 @@ import { marcelo } from '../../conteudo/curso';
     filter: brightness(0.9) saturate(0.95);
   }
 
-  /* ---------- Texto e números ---------- */
+  /* selo sobre o pé da foto, no vidro escuro dos avisos do topo */
+  .marcelo__selo {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 48px);
+    padding: 9px 14px;
+    border: 1px solid color-mix(in oklab, var(--offwhite) 12%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--navy-noite) 55%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--offwhite);
+  }
+
+  .marcelo__selo-ponto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--azul-luz);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--azul-luz) 22%, transparent);
+  }
+
+  /* ---------- Texto ---------- */
   .marcelo__corpo {
     grid-area: corpo;
     display: grid;
@@ -133,27 +208,31 @@ import { marcelo } from '../../conteudo/curso';
     color: var(--texto);
   }
 
-  /* números alinhados numa coluna só (a do maior número), rótulos na outra */
-  .marcelo__numeros {
+  /* ---------- Painel de números (bento) ---------- */
+  .marcelo__painel {
+    grid-area: painel;
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 10px 16px;
-    margin: 16px 0 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .marcelo__dado {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: center;
-    padding: 14px 18px;
-    animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + 300ms + var(--i) * 110ms) backwards;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + 200ms + var(--i) * 110ms) backwards;
   }
 
   .marcelo__numero {
-    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+    line-height: 1;
     white-space: nowrap;
     color: var(--offwhite);
   }
@@ -162,23 +241,103 @@ import { marcelo } from '../../conteudo/curso';
     font-family: var(--fonte-mono);
     font-size: 0.75rem;
     line-height: 1.4;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--texto-suave);
   }
 
-  .placa--acesa .marcelo__rotulo {
-    color: color-mix(in oklab, var(--offwhite) 88%, var(--azul));
+  /* destaque: a placa larga e acesa, com grade de painel ao fundo e o número enorme */
+  .marcelo__dado--destaque {
+    grid-column: 1 / -1;
+    gap: 10px;
+    padding: 22px 22px 24px;
   }
 
-  /* ---------- Telas largas: foto à esquerda, texto à direita ---------- */
+  .marcelo__grade-fundo {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(color-mix(in oklab, var(--offwhite) 7%, transparent) 1px, transparent 1px) 0 0 / 100% 28px,
+      linear-gradient(90deg, color-mix(in oklab, var(--offwhite) 7%, transparent) 1px, transparent 1px) 0 0 / 28px 100%;
+    mask-image: radial-gradient(90% 120% at 100% 100%, #000, transparent 70%);
+  }
+
+  /* um risco de luz a 67,5° no canto da placa */
+  .marcelo__dado--destaque::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -40%;
+    right: 14%;
+    width: 2px;
+    height: 180%;
+    rotate: 22.5deg;
+    background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--azul-luz) 70%, transparent), transparent);
+    filter: blur(1px);
+  }
+
+  .marcelo__dado--destaque .marcelo__rotulo {
+    color: color-mix(in oklab, var(--offwhite) 85%, var(--azul));
+  }
+
+  .marcelo__dado--destaque .marcelo__numero {
+    font-size: clamp(3.25rem, 2.2rem + 4.4vw, 5.25rem);
+    letter-spacing: -0.03em;
+    background: linear-gradient(180deg, var(--offwhite) 35%, var(--azul-luz));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .marcelo__detalhe {
+    font-size: var(--fs-pequeno);
+    color: var(--texto-suave);
+  }
+
+  .marcelo__lojas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .marcelo__loja {
+    padding: 4px 10px;
+    border: 1px solid color-mix(in oklab, var(--azul-fio) 70%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--azul) 12%, transparent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--azul-luz);
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .marcelo__dado:not(.marcelo__dado--destaque):hover {
+      border-color: color-mix(in oklab, var(--azul-fio) 55%, transparent);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .marcelo__dado {
+      padding: 22px 24px;
+    }
+
+    .marcelo__dado--destaque {
+      padding: 26px 28px 28px;
+    }
+  }
+
+  /* ---------- Telas largas: foto à esquerda; título, texto e painel à direita ---------- */
   @media (min-width: 1024px) {
     .marcelo__grade {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-areas:
         'foto topo'
-        'foto corpo';
-      grid-template-rows: auto 1fr;
+        'foto corpo'
+        'foto painel';
+      grid-template-rows: auto auto 1fr;
       column-gap: 64px;
       row-gap: 28px;
       align-items: start;
@@ -186,6 +345,10 @@ import { marcelo } from '../../conteudo/curso';
 
     .marcelo__foto {
       align-self: center;
+    }
+
+    .marcelo__painel {
+      gap: 14px;
     }
   }
 </style>
