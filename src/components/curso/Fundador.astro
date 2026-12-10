@@ -1,9 +1,17 @@
 ---
-// Bloco 6 · Condição de fundador: o bloco aceso. Três placas acesas com os benefícios, o "como
-// funciona" em 3 passos e o botão que leva ao formulário do fim da página (o foco laranja da tela).
+// Bloco · Turma de fundadores: o bloco aceso. Benefícios em bento (a condição de fundador é a placa
+// grande; acesso antecipado e bônus empilhados ao lado), o "como funciona" numa linha do tempo
+// acesa e o botão que leva ao formulário do fim da página (o foco laranja da tela).
 // Benefícios e passos só prometem o que a lista entrega: aviso antes, condição da primeira turma.
 import { fundador } from '../../conteudo/curso';
 import BotaoAcao from '../ui/BotaoAcao.astro';
+
+// ícones de traço, na ordem dos benefícios: selo, relógio adiantado, presente
+const icones = [
+  'M12 3l2.6 2 3.3-.2.9 3.2 2.7 1.9-1.2 3.1 1.2 3.1-2.7 1.9-.9 3.2-3.3-.2L12 23l-2.6-2-3.3.2-.9-3.2-2.7-1.9L3.7 13 2.5 9.9l2.7-1.9.9-3.2 3.3.2L12 3zM8.5 13l2.3 2.3 4.7-4.8',
+  'M12 7v5l3 2M21 12a9 9 0 1 1-3-6.7M21 3v5h-5',
+  'M4 11h16v10H4zM2.5 7h19v4h-19zM12 7v14M12 7c-1.5-3-5.5-3.5-5.5-1.2C6.5 7 9 7 12 7zm0 0c1.5-3 5.5-3.5 5.5-1.2C17.5 7 15 7 12 7z',
+];
 ---
 
 <section class="bloco fundador" aria-labelledby="fundador-titulo">
@@ -23,8 +31,33 @@ import BotaoAcao from '../ui/BotaoAcao.astro';
     <ul class="fundador__beneficios" role="list" data-revelar>
       {
         fundador.beneficios.map((beneficio, i) => (
-          <li class="placa placa--acesa holofote fundador__beneficio" style={`--i:${i}`}>
-            <span class="fundador__marca" aria-hidden="true" />
+          <li
+            class:list={[
+              'placa holofote fundador__beneficio',
+              i === 0 ? 'placa--acesa fundador__beneficio--principal' : '',
+            ]}
+            style={`--i:${i}`}
+          >
+            <span class="fundador__icone" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d={icones[i]} />
+              </svg>
+            </span>
+            {i === 0 && (
+              <span class="numero fundador__selo" aria-hidden="true">
+                1ª turma
+              </span>
+            )}
             <h3 class="fundador__beneficio-titulo">{beneficio.titulo}</h3>
             <p>{beneficio.texto}</p>
           </li>
@@ -32,13 +65,13 @@ import BotaoAcao from '../ui/BotaoAcao.astro';
       }
     </ul>
 
-    <div class="fundador__como" data-revelar>
+    <div class="placa fundador__como" data-revelar>
       <h3 class="rotulo fundador__como-titulo">{fundador.passosTitulo}</h3>
       <ol class="fundador__passos" role="list">
         {
           fundador.passos.map((passo, i) => (
-            <li style={`--i:${i}`}>
-              <span class="numero fundador__passo-numero" aria-hidden="true">
+            <li class="fundador__passo" style={`--i:${i}`}>
+              <span class="numero fundador__no" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <p>{passo}</p>
@@ -94,7 +127,14 @@ import BotaoAcao from '../ui/BotaoAcao.astro';
     opacity: 0.8;
   }
 
-  /* ---------- Benefícios ---------- */
+  /* o rótulo "digitado" fica preso à esquerda por padrão; aqui o cabeçalho é centralizado.
+     A margem compensa o espaço reservado ao cursor, para o texto ficar no eixo do título. */
+  .fundador :global(.bloco__topo--centro .rotulo-digita) {
+    justify-self: center;
+    margin-left: 0.9em;
+  }
+
+  /* ---------- Benefícios (bento) ---------- */
   .fundador__beneficios {
     display: grid;
     gap: 14px;
@@ -104,20 +144,68 @@ import BotaoAcao from '../ui/BotaoAcao.astro';
   }
 
   .fundador__beneficio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     padding: 24px 22px 26px;
+    background: color-mix(in oklab, var(--navy) 55%, transparent);
     animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + var(--i) * 130ms) backwards;
   }
 
-  /* losango a 45° (o ângulo da fita do símbolo), aceso */
-  .fundador__marca {
-    display: block;
-    width: 14px;
-    height: 14px;
-    margin: 2px 0 18px 2px;
-    rotate: var(--ang-fita);
-    border-radius: 2px;
-    background: linear-gradient(135deg, var(--offwhite), var(--azul-luz));
-    box-shadow: 0 0 16px var(--azul-luz);
+  /* a placa grande: acesa, com o selo "1ª turma" e o título maior */
+  .fundador__beneficio--principal {
+    position: relative;
+    padding: 28px 24px 30px;
+  }
+
+  /* placas menores: ícone ao lado do texto (celular e computador) */
+  .fundador__beneficio:not(.fundador__beneficio--principal) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+    row-gap: 6px;
+    align-content: center;
+    padding: 22px 20px;
+  }
+
+  .fundador__beneficio:not(.fundador__beneficio--principal) .fundador__icone {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+
+  .fundador__icone {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    border: 1px solid var(--azul-fio);
+    border-radius: 14px;
+    color: var(--azul-luz);
+    background: color-mix(in oklab, var(--azul) 18%, transparent);
+    box-shadow: 0 0 24px color-mix(in oklab, var(--azul-luz) 25%, transparent);
+  }
+
+  .fundador__beneficio--principal .fundador__icone {
+    color: var(--offwhite);
+    background: color-mix(in oklab, var(--azul) 45%, transparent);
+    box-shadow: 0 0 30px color-mix(in oklab, var(--azul-luz) 50%, transparent);
+  }
+
+  .fundador__selo {
+    position: absolute;
+    top: 28px;
+    right: 24px;
+    padding: 5px 10px;
+    border: 1px solid var(--azul-fio);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--offwhite);
+    background: color-mix(in oklab, var(--navy-noite) 50%, transparent);
   }
 
   .fundador__beneficio-titulo {
@@ -125,49 +213,80 @@ import BotaoAcao from '../ui/BotaoAcao.astro';
     letter-spacing: -0.02em;
   }
 
+  .fundador__beneficio--principal .fundador__beneficio-titulo {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+
   .fundador__beneficio p {
-    margin-top: 8px;
     font-size: 1rem;
     line-height: 1.55;
     color: color-mix(in oklab, var(--offwhite) 86%, var(--azul));
   }
 
-  /* ---------- Como funciona ---------- */
+  .fundador__beneficio--principal p {
+    font-size: 1.0625rem;
+    max-width: 26rem;
+  }
+
+  /* ---------- Como funciona (linha do tempo) ---------- */
   .fundador__como {
-    margin-top: 48px;
+    display: grid;
+    margin-top: 20px;
+    padding: 28px 22px 26px;
+    background: color-mix(in oklab, var(--navy-noite) 60%, transparent);
   }
 
   .fundador__como-titulo {
     font-size: 0.75rem;
     font-weight: 500;
+    color: var(--azul-luz);
     animation: mov-aparece 800ms ease var(--lote, 0ms) backwards;
   }
 
   .fundador__passos {
     display: grid;
-    gap: 12px;
-    margin: 18px 0 0;
+    gap: 22px;
+    margin: 22px 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .fundador__passos li {
+  /* celular: linha vertical ligando os nós */
+  .fundador__passo {
     position: relative;
-    display: flex;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 14px;
-    align-items: baseline;
-    padding: 14px 0;
-    border-top: 1px solid color-mix(in oklab, var(--offwhite) 12%, transparent);
+    align-items: center;
     animation: mov-sobe 800ms var(--saida) calc(var(--lote, 0ms) + 150ms + var(--i) * 120ms) backwards;
   }
 
-  .fundador__passo-numero {
-    flex: none;
-    font-size: 0.875rem;
-    color: var(--azul-luz);
+  .fundador__passo:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 44px;
+    height: calc(100% - 22px);
+    width: 2px;
+    background: linear-gradient(180deg, var(--azul-luz), color-mix(in oklab, var(--azul-luz) 20%, transparent));
   }
 
-  .fundador__passos p {
+  .fundador__no {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--azul-luz);
+    border-radius: 50%;
+    font-size: 0.875rem;
+    color: var(--offwhite);
+    background: var(--navy-noite);
+    box-shadow:
+      0 0 18px color-mix(in oklab, var(--azul-luz) 45%, transparent),
+      inset 0 0 12px color-mix(in oklab, var(--azul-luz) 30%, transparent);
+  }
+
+  .fundador__passo p {
     font-size: 1.0625rem;
     line-height: 1.5;
   }
@@ -182,6 +301,10 @@ import BotaoAcao from '../ui/BotaoAcao.astro';
   }
 
   @media (min-width: 560px) {
+    .fundador__acao {
+      justify-self: center;
+    }
+
     .fundador__acao :global(.botao) {
       width: auto;
     }
@@ -189,30 +312,58 @@ import BotaoAcao from '../ui/BotaoAcao.astro';
 
   @media (min-width: 768px) {
     .fundador__beneficios {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 16px;
     }
 
-    .fundador__como {
-      display: grid;
-      justify-items: center;
-      text-align: center;
+    .fundador__beneficio--principal {
+      grid-row: span 2;
+      justify-content: flex-end;
+      min-height: 320px;
+      padding: 32px 32px 34px;
     }
 
+    .fundador__selo {
+      top: 32px;
+      right: 32px;
+    }
+
+    .fundador__como {
+      justify-items: center;
+      margin-top: 16px;
+      padding: 36px 40px 40px;
+    }
+
+    /* computador e tablet: linha horizontal passando pelos nós */
     .fundador__passos {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      text-align: left;
+      gap: 28px;
+      width: 100%;
+      margin-top: 28px;
+    }
+
+    .fundador__passo {
+      grid-template-columns: none;
+      justify-items: center;
+      align-items: start;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .fundador__passo:not(:last-child)::before {
+      left: calc(50% + 30px);
+      top: 21px;
+      width: calc(100% - 60px + 28px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--azul-luz), color-mix(in oklab, var(--azul-luz) 20%, transparent));
+    }
+
+    .fundador__passo p {
+      max-width: 18rem;
     }
 
     .fundador__acao {
       margin-top: 36px;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .fundador__beneficio {
-      padding: 30px 28px 32px;
     }
   }
 </style>
