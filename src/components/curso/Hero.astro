@@ -10,7 +10,6 @@ import { getImage } from 'astro:assets';
 import fotoLarga from '../../assets/fotos/curso-hero-desktop.webp';
 import fotoAlta from '../../assets/fotos/curso-hero-mobile.webp';
 import { hero } from '../../conteudo/curso';
-import PlacaDado from '../ui/PlacaDado.astro';
 import Formulario from './Formulario.astro';
 
 const palavras = hero.tituloAntes.split(' ');
@@ -64,7 +63,7 @@ const quebra = '(min-width: 1024px)';
       <p class="curso-hero__apoio">{hero.apoio}</p>
 
       <div class="curso-hero__form">
-        <Formulario origem="hero" id="inscricao" />
+        <Formulario origem="hero" id="inscricao" rodape={false} />
       </div>
     </div>
 
@@ -89,12 +88,36 @@ const quebra = '(min-width: 1024px)';
         {
           hero.dados.map((dado, i) => (
             <div class={`curso-hero__orbita curso-hero__orbita--${i + 1}`} style={`--i:${i}`}>
-              <PlacaDado
-                class="curso-hero__dado"
-                numero={dado.numero}
-                rotulo={dado.rotulo}
-                acesa={dado.acesa}
-              />
+              <p class="curso-hero__dado">
+                <span class="curso-hero__icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    {dado.icone === 'modulos' && (
+                      <>
+                        <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                        <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                        <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                        <rect x="13" y="13" width="7" height="7" rx="1.5" />
+                      </>
+                    )}
+                    {dado.icone === 'aulas' && (
+                      <>
+                        <path d="M9 6h11M9 12h11M9 18h11" />
+                        <path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17" />
+                      </>
+                    )}
+                    {dado.icone === 'pedidos' && (
+                      <>
+                        <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
+                        <path d="m3 8 9 5 9-5M12 13v8" />
+                      </>
+                    )}
+                  </svg>
+                </span>
+                <span class="curso-hero__aviso">
+                  <strong>{dado.titulo}</strong>
+                  <span>{dado.detalhe}</span>
+                </span>
+              </p>
             </div>
           ))
         }
@@ -290,12 +313,13 @@ const quebra = '(min-width: 1024px)';
     }
   }
 
+  /* no celular, os avisos empilham como notificações sobre o pé dissolvido da foto */
   .curso-hero__dados {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: -120px; /* as placas sobem sobre o pé dissolvido da foto */
+    gap: 8px;
+    width: min(100%, 360px);
+    margin: -120px auto 0;
     padding-inline: var(--gutter);
   }
 
@@ -303,13 +327,62 @@ const quebra = '(min-width: 1024px)';
     display: grid;
   }
 
-  /* número ímpar de placas: a última ocupa a fileira inteira, sem buraco ao lado */
-  .curso-hero__orbita:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  /* aviso: vidro escuro quase transparente, como uma notificação de celular. Fica atrás do
+     formulário na hierarquia: sem brilho, letra pequena, contraste baixo */
+  .curso-hero__dado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 16px 10px 10px;
+    border: 1px solid color-mix(in oklab, var(--offwhite) 9%, transparent);
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--navy-noite) 42%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.8);
+  }
+
+  .curso-hero__icone {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--azul) 75%, transparent),
+      color-mix(in oklab, var(--navy) 80%, transparent)
+    );
+    color: var(--offwhite);
+  }
+
+  .curso-hero__icone svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .curso-hero__aviso {
+    display: grid;
+    gap: 1px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .curso-hero__aviso strong {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: color-mix(in oklab, var(--offwhite) 88%, transparent);
+  }
+
+  .curso-hero__aviso span {
+    font-size: 0.75rem;
+    color: color-mix(in oklab, var(--offwhite) 58%, transparent);
   }
 
   /* entrada: cada placa sobe desfocada e assenta (na órbita, vem do seu lado) */
-  .curso-hero__dados :global(.curso-hero__dado) {
+  .curso-hero__dados .curso-hero__dado {
     --entra-x: 0px;
     --entra-y: 28px;
     animation: curso-hero-placa 1100ms var(--saida) calc(var(--lote, 0ms) + 600ms + var(--i) * 120ms)
@@ -424,6 +497,7 @@ const quebra = '(min-width: 1024px)';
       position: absolute;
       inset: 0;
       display: block;
+      width: auto;
       margin: 0;
       padding: 0;
     }
@@ -437,9 +511,10 @@ const quebra = '(min-width: 1024px)';
         alternate;
     }
 
-    .curso-hero__orbita :global(.placa-dado__numero) {
-      font-size: clamp(1.75rem, 1rem + 1.2vw, 2.25rem);
-      white-space: nowrap;
+    /* profundidade, como na foto de referência: o aviso mais ao fundo fica menor e mais apagado */
+    .curso-hero__orbita--2 .curso-hero__dado {
+      scale: 0.92;
+      opacity: 0.72;
     }
 
     @keyframes curso-hero-flutua {
@@ -477,13 +552,13 @@ const quebra = '(min-width: 1024px)';
       top: 52%;
     }
 
-    .curso-hero__orbita--1 :global(.curso-hero__dado),
-    .curso-hero__orbita--3 :global(.curso-hero__dado) {
+    .curso-hero__orbita--1 .curso-hero__dado,
+    .curso-hero__orbita--3 .curso-hero__dado {
       --entra-x: -48px;
       --entra-y: 0px;
     }
-    .curso-hero__orbita--2 :global(.curso-hero__dado),
-    .curso-hero__orbita--4 :global(.curso-hero__dado) {
+    .curso-hero__orbita--2 .curso-hero__dado,
+    .curso-hero__orbita--4 .curso-hero__dado {
       --entra-x: 48px;
       --entra-y: 0px;
     }
@@ -518,7 +593,7 @@ const quebra = '(min-width: 1024px)';
       top: 62%;
     }
 
-    .curso-hero__orbita--2 :global(.curso-hero__dado) {
+    .curso-hero__orbita--2 .curso-hero__dado {
       --entra-x: -48px;
     }
   }

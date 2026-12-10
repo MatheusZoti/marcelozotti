@@ -12,9 +12,11 @@ interface Props {
   /** âncora do formulário (#inscricao, #inscricao-final); prefixa os ids dos campos */
   id: string;
   titulo?: string;
+  /** "Grátis · sem spam" e a nota de privacidade embaixo do botão (o topo da página não mostra) */
+  rodape?: boolean;
 }
 
-const { origem, id, titulo = 'Entre na lista de espera' } = Astro.props;
+const { origem, id, titulo = 'Entre na lista de espera', rodape = true } = Astro.props;
 const campo = (nome: string) => `${id}-${nome}`;
 const pagina = new URL('/curso/', Astro.site).href;
 ---
@@ -83,7 +85,7 @@ const pagina = new URL('/curso/', Astro.site).href;
     <p id={campo('email-erro')} class="lista__erro" data-erro-de="email" hidden></p>
   </div>
 
-  <!-- o botão fica na grade dos campos: no formulário largo ele divide a linha com o e-mail -->
+  <!-- o botão fica na grade dos campos, ocupando a linha inteira embaixo do e-mail -->
     <BotaoAcao class="lista__botao">
       <svg
         slot="depois"
@@ -120,12 +122,16 @@ const pagina = new URL('/curso/', Astro.site).href;
   {CHAVES_UTM.map((chave) => <input type="hidden" name={chave} value="" />)}
 
   <p class="lista__status" role="status" data-lista-status></p>
-  <p class="lista__rodape">
-    <span class="lista__nota">Grátis · sem spam</span>
-    <span class="lista__privacidade">
-      Seus dados ficam só com a equipe do Marcelo e servem apenas para avisos sobre o curso.
-    </span>
-  </p>
+  {
+    rodape && (
+      <p class="lista__rodape">
+        <span class="lista__nota">Grátis · sem spam</span>
+        <span class="lista__privacidade">
+          Seus dados ficam só com a equipe do Marcelo e servem apenas para avisos sobre o curso.
+        </span>
+      </p>
+    )
+  }
 </form>
 
 <script>
@@ -163,29 +169,6 @@ const pagina = new URL('/curso/', Astro.site).href;
   @container (min-width: 420px) {
     .lista__botao {
       grid-column: 1 / -1;
-    }
-  }
-
-  /* ainda mais largo: o botão divide a linha com o e-mail
-     (uma fileira a menos, o botão sobe para a primeira dobra) */
-  @container (min-width: 460px) {
-    /* a segunda coluna tem a largura do botão (o texto dele não quebra); fixa, para as
-       mensagens de erro quebrarem linha em vez de alargar a coluna */
-    .lista__campos {
-      grid-template-columns: minmax(0, 1fr) 16.5rem;
-    }
-
-    .lista__campo--largo,
-    .lista .lista__botao {
-      grid-column: auto;
-    }
-
-    /* alinhado ao campo de e-mail, logo abaixo da altura do rótulo */
-    .lista .lista__botao {
-      align-self: start;
-      margin-top: calc(var(--fs-pequeno) * 1.4 + 6px);
-      min-height: 52px;
-      white-space: nowrap;
     }
   }
 

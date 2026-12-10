@@ -16,12 +16,13 @@ export const hero = {
   tituloMarca: 'Mercado Livre',
   apoio:
     'O passo a passo de quem vende lá todos os dias, do produto certo ao primeiro pedido despachado.',
+  // avisos flutuando ao redor do Marcelo, no formato de notificação: ícone, linha forte e detalhe
   dados: [
-    { numero: '4', rotulo: 'módulos', acesa: true },
-    { numero: '16', rotulo: 'aulas + bônus' },
+    { icone: 'modulos', titulo: '4 módulos', detalhe: 'Do zero ao primeiro pedido' },
+    { icone: 'aulas', titulo: '16 aulas + bônus', detalhe: 'Em sequência, sem pular etapa' },
     // PENDENTE: confirmar com o cliente (slide 2 do módulo 1). Sem confirmação, trocar por
-    // { numero: '6+', rotulo: 'anos vendendo em marketplaces', acesa: true }.
-    { numero: '600 mil+', rotulo: 'pedidos na operação do Marcelo', acesa: true },
+    // { icone: 'pedidos', titulo: '6+ anos', detalhe: 'Vendendo em marketplaces' }.
+    { icone: 'pedidos', titulo: '600 mil+ pedidos', detalhe: 'Na operação do Marcelo' },
   ],
 };
 
