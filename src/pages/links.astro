@@ -1,7 +1,8 @@
 ---
 // Página de links (/links) para a bio do Instagram do Marcelo.
 // Mesmo material do site: fundo navy com feixe a 67,5°, placas de vidro e um único foco laranja
-// (o WhatsApp). Três destinos: WhatsApp, o site da mentoria e o site da Brazotti.
+// (o WhatsApp). Quatro destinos, nesta ordem: o curso (foco atual: primeiro e com a placa acesa),
+// o WhatsApp, a mentoria e o site da Brazotti.
 // Movimento: o feixe acende, o retrato chega com uma luz girando na borda, a assinatura é
 // varrida pela luz e os links viram para a frente em cascata. Tudo em CSS: sem JavaScript a
 // página funciona igual (o script só registra os cliques no dataLayer).
@@ -15,8 +16,14 @@ import Base from '../layouts/Base.astro';
 
 const ano = new Date().getFullYear();
 
-// números da mentoria (fonte: pitches), no formato "número grande + rótulo pequeno"
-const dados = [
+// números do curso e da mentoria, no formato "número grande + rótulo pequeno"
+// (fontes: src/conteudo/curso.ts e os pitches da mentoria)
+const dadosCurso = [
+  { numero: '4', rotulo: 'módulos' },
+  { numero: '16', rotulo: 'aulas' },
+  { numero: '+1', rotulo: 'bônus' },
+];
+const dadosMentoria = [
   { numero: '4', rotulo: 'encontros' },
   { numero: '8h', rotulo: 'ao vivo' },
   { numero: '1:1', rotulo: 'individual' },
@@ -37,7 +44,7 @@ const poeira = Array.from({ length: 10 }, () => ({
 
 <Base
   titulo="Marcelo Zotti · Links"
-  descricao="Fale com o Marcelo Zotti no WhatsApp, conheça a mentoria individual de marketplaces e a Brazotti Distribuidora."
+  descricao="Entre na lista de espera do curso Do Zero às Primeiras Vendas no Mercado Livre, fale com o Marcelo Zotti no WhatsApp e conheça a mentoria individual e a Brazotti Distribuidora."
 >
   <div class="links">
     <div class="links__luz" aria-hidden="true">
@@ -82,24 +89,18 @@ const poeira = Array.from({ length: 10 }, () => ({
       <nav aria-label="Links do Marcelo">
         <ul class="links__lista" role="list">
           <li class="links__item" style="--i:0">
-            <BotaoWhatsApp origem="links" class="links__whats">
-              Falar com o Marcelo
-            </BotaoWhatsApp>
-          </li>
-
-          <li class="links__item" style="--i:1">
-            <a class="placa placa--acesa holofote cartao cartao--mentoria" href="/" data-link="mentoria">
+            <a class="placa placa--acesa holofote cartao cartao--curso" href="/curso/" data-link="curso">
               <span class="cartao__feixe" aria-hidden="true"></span>
               <span class="cartao__topo">
-                <span class="rotulo cartao__rotulo">Mentoria individual</span>
+                <span class="rotulo cartao__rotulo">Curso · Lista de espera</span>
                 <span class="cartao__seta" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
                 </span>
               </span>
-              <span class="cartao__titulo">Aprenda a vender no <span class="marca-ml">Mercado Livre</span> e <span class="marca-shopee">Shopee</span> com quem vende lá todos os dias.</span>
+              <span class="cartao__titulo">Do zero às primeiras vendas no <span class="marca-ml">Mercado Livre</span>.</span>
               <span class="cartao__dados">
                 {
-                  dados.map((d) => (
+                  dadosCurso.map((d) => (
                     <span class="cartao__dado">
                       <span class="numero cartao__numero">{d.numero}</span>
                       <span class="cartao__legenda">{d.rotulo}</span>
@@ -110,7 +111,35 @@ const poeira = Array.from({ length: 10 }, () => ({
             </a>
           </li>
 
+          <li class="links__item" style="--i:1">
+            <BotaoWhatsApp origem="links" class="links__whats">
+              Falar com o Marcelo
+            </BotaoWhatsApp>
+          </li>
+
           <li class="links__item" style="--i:2">
+            <a class="placa cartao cartao--mentoria" href="/mentoria/" data-link="mentoria">
+              <span class="cartao__topo">
+                <span class="rotulo cartao__rotulo">Mentoria individual</span>
+                <span class="cartao__seta" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                </span>
+              </span>
+              <span class="cartao__titulo">Aprenda a vender no <span class="marca-ml">Mercado Livre</span> e <span class="marca-shopee">Shopee</span> com quem vende lá todos os dias.</span>
+              <span class="cartao__dados">
+                {
+                  dadosMentoria.map((d) => (
+                    <span class="cartao__dado">
+                      <span class="numero cartao__numero">{d.numero}</span>
+                      <span class="cartao__legenda">{d.rotulo}</span>
+                    </span>
+                  ))
+                }
+              </span>
+            </a>
+          </li>
+
+          <li class="links__item" style="--i:3">
             <a
               class="placa cartao cartao--brazotti"
               href="https://brazotti.com.br/"
@@ -489,6 +518,7 @@ const poeira = Array.from({ length: 10 }, () => ({
       background: var(--azul);
     }
 
+    .cartao--curso:hover .cartao__seta svg,
     .cartao--mentoria:hover .cartao__seta svg {
       translate: 3px 0;
     }
@@ -498,12 +528,13 @@ const poeira = Array.from({ length: 10 }, () => ({
     }
 
     /* a placa acesa mantém o brilho de fora no hover */
-    .cartao--mentoria:hover {
+    .cartao--curso:hover {
       box-shadow:
         var(--sombra-acesa),
         0 24px 48px -20px color-mix(in oklab, var(--azul) 60%, transparent);
     }
 
+    .cartao--mentoria:hover,
     .cartao--brazotti:hover {
       border-color: color-mix(in oklab, var(--azul-fio) 55%, transparent);
       box-shadow: 0 24px 48px -20px color-mix(in oklab, var(--azul) 60%, transparent);
@@ -515,9 +546,23 @@ const poeira = Array.from({ length: 10 }, () => ({
     }
   }
 
-  /* --- mentoria: a placa acesa, com os números da mentoria --- */
-  .cartao--mentoria {
+  /* --- curso: a placa acesa (foco da página), com os números do curso --- */
+  .cartao--curso {
     padding-bottom: 18px;
+  }
+
+  /* --- mentoria: placa apagada, um degrau abaixo do curso --- */
+  .cartao--mentoria {
+    padding-bottom: 16px;
+  }
+
+  .cartao--mentoria .cartao__titulo {
+    font-size: 1.125rem;
+  }
+
+  .cartao--mentoria .cartao__numero {
+    font-size: 1.25rem;
+    text-shadow: none;
   }
 
   /* feixe a 67,5° que atravessa a placa uma vez, depois que ela chega */

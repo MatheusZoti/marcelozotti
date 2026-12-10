@@ -2,6 +2,8 @@
 
 Landing page focada em conversão para as mentorias individuais de marketplaces do Marcelo Zotti (cliente da Ilimita). Toda a venda acontece no WhatsApp do Marcelo: a página não vende, ela qualifica e leva para a conversa.
 
+> **Rotas (desde dez/2026, o foco é o curso):** a raiz `marcelozotti.com.br/` redireciona (302) para `/curso/` (lista de espera do curso); esta landing da mentoria fica em `/mentoria/`; `/links/` é a página da bio do Instagram, com o curso em primeiro.
+
 > A pasta `site/` contém uma versão antiga que foi descartada. Não use como base: a estrutura e o visual estão sendo refeitos do zero.
 
 ## Arquivos de referência (leia antes de começar)

@@ -2,10 +2,11 @@
 // à mão, sem dependência extra. Página nova? Acrescente o caminho aqui (com a barra final,
 // igual à URL canônica de cada página).
 // /curso/ só entra com a planilha e o grupo configurados; /curso/obrigado/ nunca entra.
+// A raiz (/) não entra: ela só redireciona para /curso/.
 import type { APIRoute } from 'astro';
 import { CURSO_PRONTO } from '../config/site';
 
-const paginas = ['/', '/links/', ...(CURSO_PRONTO ? ['/curso/'] : [])];
+const paginas = [...(CURSO_PRONTO ? ['/curso/'] : []), '/mentoria/', '/links/'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paginas

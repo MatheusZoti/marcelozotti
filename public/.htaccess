@@ -6,6 +6,11 @@
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # A raiz do domínio leva ao curso (o foco atual). A mentoria fica em /mentoria/.
+  # 302 (temporário) de propósito: se o foco mudar, os navegadores não guardam o destino antigo.
+  # A query string (UTM, gclid dos anúncios) vai junto. Reserva sem .htaccess: src/pages/index.astro.
+  RewriteRule ^$ /curso/ [R=302,L]
 </IfModule>
 
 # A página (HTML) é conferida a cada visita: uma atualização aparece na hora

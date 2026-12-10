@@ -1,0 +1,38 @@
+---
+// /mentoria/ · Landing page da mentoria individual. Até dez/2026 era a página inicial; agora a raiz
+// do domínio leva ao curso (src/pages/index.astro e public/.htaccess).
+import Base from '../../layouts/Base.astro';
+import Cabecalho from '../../components/Cabecalho.astro';
+import Hero from '../../components/secoes/01-Hero.astro';
+import Identificacao from '../../components/secoes/03-Identificacao.astro';
+import CausaReal from '../../components/secoes/04-CausaReal.astro';
+import QuemEMarcelo from '../../components/secoes/05-QuemEMarcelo.astro';
+import Metodo from '../../components/secoes/06-Metodo.astro';
+import Frentes from '../../components/secoes/07-Frentes.astro';
+import ParaQuem from '../../components/secoes/08-ParaQuem.astro';
+import Formatos from '../../components/secoes/10-Formatos.astro';
+import DepoisDoClique from '../../components/secoes/11-DepoisDoClique.astro';
+import Faq from '../../components/secoes/12-Faq.astro';
+import CtaFinal from '../../components/secoes/13-CtaFinal.astro';
+import Rodape from '../../components/secoes/14-Rodape.astro';
+import BotaoFlutuante from '../../components/BotaoFlutuante.astro';
+---
+
+<Base>
+  <Cabecalho slot="cabecalho" />
+  <Hero />
+  <!-- 02 · Prova imediata: aguardando os vídeos de depoimento -->
+  <Identificacao />
+  <CausaReal />
+  <QuemEMarcelo />
+  <Metodo />
+  <Frentes />
+  <ParaQuem />
+  <!-- 09 · Depoimentos completos: aguardando os vídeos -->
+  <Formatos />
+  <DepoisDoClique />
+  <Faq />
+  <CtaFinal />
+  <BotaoFlutuante />
+  <Rodape slot="rodape" />
+</Base>
