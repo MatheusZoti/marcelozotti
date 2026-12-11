@@ -1,7 +1,8 @@
 ---
 // Aviso de cookies, em todas as páginas (layouts/Base.astro). Aparece até a pessoa escolher e
 // volta pelo botão da página de privacidade ([data-cookies-abrir]).
-// Os dois botões têm o mesmo peso, e nenhum é laranja (o laranja é só a ação da página).
+// Aceitar é o destaque, em azul; Recusar continua visível ao lado, com a mesma área de toque.
+// Nenhum é laranja (o laranja é só a ação da página).
 // Sem JavaScript fica escondido: não haveria como guardar a escolha.
 // --aviso-altura sobe os botões flutuantes do celular para o aviso não cobrir a ação principal.
 ---
@@ -13,7 +14,7 @@
   </p>
   <div class="aviso__botoes">
     <button type="button" class="aviso__botao" data-cookies-recusar>Recusar</button>
-    <button type="button" class="aviso__botao" data-cookies-aceitar>Aceitar</button>
+    <button type="button" class="aviso__botao aviso__botao--aceitar" data-cookies-aceitar>Aceitar</button>
   </div>
 </section>
 
@@ -100,12 +101,25 @@
     font: inherit;
     font-weight: 700;
     cursor: pointer;
-    transition: border-color var(--transicao);
+    transition: border-color var(--transicao), background-color var(--transicao);
+  }
+
+  .aviso__botao--aceitar {
+    padding-inline: 20px;
+    border-color: var(--azul-fio);
+    background: var(--azul);
+    color: #fff;
+    box-shadow: 0 0 22px -6px var(--azul);
   }
 
   @media (hover: hover) {
     .aviso__botao:hover {
       border-color: var(--azul-fio);
+    }
+
+    .aviso__botao--aceitar:hover {
+      border-color: var(--offwhite);
+      background: color-mix(in oklab, var(--azul) 86%, var(--navy-noite));
     }
   }
 </style>

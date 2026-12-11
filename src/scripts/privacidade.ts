@@ -1,4 +1,4 @@
-// Escolha da pessoa sobre os cookies de medição (Analytics e Meta).
+// Escolha da pessoa sobre os cookies de medição (Analytics, Google Ads e Meta).
 // Regra decidida em dez/2026: o site mede até a pessoa recusar. Quem recusa não carrega mais o
 // GTM (layouts/Base.astro confere esta mesma chave antes de carregar) e tem os cookies apagados.
 import { GA_ID } from '../config/site';

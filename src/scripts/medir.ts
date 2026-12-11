@@ -1,5 +1,5 @@
 // Registro de eventos para as ferramentas de medição, num lugar só.
-// Tudo vai para o dataLayer, e o Google Tag Manager distribui para o Analytics e o Meta
+// Tudo vai para o dataLayer, e o Google Tag Manager distribui para o Analytics, o Google Ads e o Meta
 // (tags e acionadores em docs/medicao.md). Nunca enviar também por gtag(): o GTM lê os dois
 // caminhos e contaria cada evento em dobro.
 import { recusouCookies } from './privacidade';
