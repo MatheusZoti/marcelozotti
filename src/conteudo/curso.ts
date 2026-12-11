@@ -214,5 +214,5 @@ export const final = {
 
 export const rodape = {
   aviso: 'Conteúdo educativo. Não há promessa de resultado ou faturamento.',
-  privacidade: 'Seus dados são usados só para avisos sobre o curso e não são compartilhados.',
+  privacidade: 'Seu nome, WhatsApp e e-mail servem só para avisos sobre o curso.',
 };

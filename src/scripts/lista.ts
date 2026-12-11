@@ -69,14 +69,15 @@ function conferir(form: HTMLFormElement, nome: Campo): boolean {
   return valido;
 }
 
-async function enviar(form: HTMLFormElement): Promise<boolean> {
+// devolve null se gravou, ou o motivo da falha (vai no evento lista_erro)
+async function enviar(form: HTMLFormElement): Promise<string | null> {
   if (!PLANILHA_URL) {
     if (import.meta.env.DEV) {
       console.warn('[lista] PLANILHA_URL vazio: envio simulado (só no ambiente de desenvolvimento).');
       await espera(600);
-      return true;
+      return null;
     }
-    return false;
+    return 'sem-planilha';
   }
 
   const controle = new AbortController();
@@ -88,11 +89,11 @@ async function enviar(form: HTMLFormElement): Promise<boolean> {
       body: corpo,
       signal: controle.signal,
     });
-    if (!resposta.ok) return false;
+    if (!resposta.ok) return `http-${resposta.status}`;
     const resultado = await resposta.json().catch(() => null);
-    return resultado?.ok === true;
+    return resultado?.ok === true ? null : (resultado?.erro ?? 'resposta');
   } catch {
-    return false; // sem internet, tempo esgotado ou planilha fora do ar
+    return controle.signal.aborted ? 'tempo' : 'rede'; // planilha lenta, sem internet ou fora do ar
   } finally {
     clearTimeout(limite);
   }
@@ -158,7 +159,9 @@ function iniciar(form: HTMLFormElement) {
     definir('referencia', document.referrer);
 
     ocupado(true);
-    if (!(await enviar(form))) {
+    const falha = await enviar(form);
+    if (falha) {
+      registrar('lista_erro', { origem, motivo: falha });
       ocupado(false);
       if (status) status.textContent = MENSAGENS.envio;
       return;

@@ -6,7 +6,7 @@
 import type { APIRoute } from 'astro';
 import { CURSO_PRONTO } from '../config/site';
 
-const paginas = [...(CURSO_PRONTO ? ['/curso/'] : []), '/mentoria/', '/links/'];
+const paginas = [...(CURSO_PRONTO ? ['/curso/'] : []), '/mentoria/', '/links/', '/privacidade/'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paginas

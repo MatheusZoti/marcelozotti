@@ -1,0 +1,151 @@
+---
+// /privacidade/ · Política de privacidade e cookies (LGPD). Descreve só o que o site faz de verdade:
+// mudou o formulário, a planilha ou as tags do GTM (docs/medicao.md), atualize aqui também.
+// PENDENTE: o Marcelo revisar o texto e informar, se quiser, razão social/CNPJ e um e-mail de contato.
+import Simbolo from '../assets/logos/simbolo-transparente-p-fundo-escuro.svg';
+import Base from '../layouts/Base.astro';
+import { linkWhatsApp, telefoneFormatado } from '../config/site';
+
+const contato = linkWhatsApp('Olá! Vim pela página de privacidade do site e quero falar sobre os meus dados.');
+---
+
+<Base
+  titulo="Política de privacidade | Marcelo Zotti"
+  descricao="Quais dados o site de Marcelo Zotti coleta, para que servem, com quem são tratados e como pedir a exclusão ou recusar os cookies."
+>
+  <header class="privacidade-topo" slot="cabecalho">
+    <div class="container">
+      <a href="/" aria-label="Marcelo Zotti, página inicial">
+        <Simbolo class="privacidade-topo__simbolo" aria-hidden="true" />
+      </a>
+    </div>
+  </header>
+
+  <article class="container privacidade">
+    <h1>Política de privacidade</h1>
+    <p class="privacidade__data">Atualizada em 11 de dezembro de 2026</p>
+
+    <p>
+      Esta página explica quais dados o site marcelozotti.com.br coleta, para que servem e como
+      você decide sobre eles. O responsável pelos dados é Marcelo Zotti.
+    </p>
+
+    <h2>Lista de espera do curso</h2>
+    <p>
+      Quando você se inscreve, guardamos seu nome, WhatsApp e e-mail, a data, a página e o link ou
+      anúncio de onde você veio. Seu nome, WhatsApp e e-mail servem só para avisos sobre o curso.
+      As inscrições ficam numa planilha do Google, acessada pela equipe que cuida da lista.
+    </p>
+    <p>
+      Depois da inscrição, entrar no grupo do WhatsApp é opcional. No grupo, seu número pode ficar
+      visível para outros participantes, e você pode sair quando quiser.
+    </p>
+
+    <h2>Conversa no WhatsApp</h2>
+    <p>
+      Os botões de WhatsApp abrem uma conversa com uma mensagem pronta, que pode incluir as
+      respostas que você marcou na página. Nada é enviado até você tocar em enviar. A conversa
+      segue as regras do próprio WhatsApp.
+    </p>
+
+    <h2>Cookies e medição</h2>
+    <p>
+      Usamos o Google Analytics e o Pixel do Meta, carregados pelo Google Tag Manager, para saber
+      quantas pessoas visitam o site e quais anúncios funcionam. Essas ferramentas usam cookies e
+      recebem dados de navegação, como páginas vistas, botões tocados, respostas marcadas na página
+      da mentoria, tipo de aparelho e endereço IP. Com isso, o Meta pode mostrar anúncios do Marcelo
+      a quem visitou o site.
+    </p>
+    <p>
+      O nome, o WhatsApp e o e-mail que você escreve no formulário não são enviados ao Google
+      Analytics nem ao Meta.
+    </p>
+    <p>
+      A medição fica ligada até você recusar. Ao recusar, o site apaga os cookies de medição e para
+      de carregar essas ferramentas neste navegador.
+    </p>
+    <button type="button" class="privacidade__botao" data-cookies-abrir>
+      Rever minha escolha de cookies
+    </button>
+
+    <h2>Onde os dados ficam</h2>
+    <p>
+      Google e Meta podem tratar os dados em servidores fora do Brasil, conforme as políticas de
+      cada empresa. Não vendemos seus dados.
+    </p>
+
+    <h2>Seus direitos</h2>
+    <p>
+      Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar seus
+      dados e sair da lista a qualquer momento. Fale com a equipe pelo WhatsApp
+      <a href={contato} target="_blank" rel="noopener">{telefoneFormatado()}<span class="visualmente-oculto"> (abre o WhatsApp em uma nova aba)</span></a>.
+    </p>
+
+    <p class="privacidade__voltar"><a href="/curso/">Ir para o curso</a> · <a href="/mentoria/">Ir para a mentoria</a></p>
+  </article>
+</Base>
+
+<style>
+  .privacidade-topo {
+    padding-top: 12px;
+  }
+
+  .privacidade-topo a {
+    display: inline-block;
+    margin-left: -8px; /* o SVG inclui a área de proteção do símbolo */
+  }
+
+  .privacidade-topo__simbolo {
+    display: block;
+    width: 104px;
+    height: auto;
+  }
+
+  .privacidade {
+    padding-block: 32px 140px;
+  }
+
+  .privacidade > * {
+    max-width: 42rem;
+  }
+
+  .privacidade h1 {
+    font-size: var(--fs-h2);
+  }
+
+  .privacidade h2 {
+    margin-top: 40px;
+    font-size: 1.25rem;
+  }
+
+  .privacidade p {
+    margin-top: 14px;
+    color: var(--texto-suave);
+  }
+
+  .privacidade a {
+    color: var(--texto);
+    text-underline-offset: 3px;
+  }
+
+  .privacidade__data {
+    font-size: var(--fs-pequeno);
+  }
+
+  .privacidade__botao {
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 0 22px;
+    border: 1px solid color-mix(in oklab, var(--offwhite) 30%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .privacidade .privacidade__voltar {
+    margin-top: 48px;
+  }
+</style>

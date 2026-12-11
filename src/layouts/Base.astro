@@ -6,7 +6,8 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/luz.css';
 import '../styles/movimento.css';
-import { GA_ID, GTM_ID, SITE } from '../config/site';
+import AvisoCookies from '../components/AvisoCookies.astro';
+import { GTM_ID, SITE } from '../config/site';
 
 interface Props {
   titulo?: string;
@@ -29,6 +30,7 @@ const {
   indexar = true,
   imagem = imagemPadrao,
 } = Astro.props;
+const medir = GTM_ID !== '' && import.meta.env.PROD;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const imagemUrl = new URL(imagem.caminho, Astro.site);
 ---
@@ -39,11 +41,14 @@ const imagemUrl = new URL(imagem.caminho, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Google Tag Manager: o mais alto possível no head (GTM_ID em config/site.ts) -->
+    <!-- Google Tag Manager: o mais alto possível no head (GTM_ID em config/site.ts). Não carrega
+         para quem recusou os cookies (scripts/privacidade.ts) nem no ambiente de desenvolvimento -->
     {
-      GTM_ID && (
+      medir && (
         <script is:inline define:vars={{ GTM_ID }}>
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);
+          var recusou = false;
+          try { recusou = localStorage.getItem('mz:cookies') === 'recusado'; } catch (erro) {}
+          if (!recusou) (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);
         </script>
       )
     }
@@ -83,24 +88,10 @@ const imagemUrl = new URL(imagem.caminho, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={imagemUrl} />
 
-    {
-      GA_ID && (
-        <>
-          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-          <script is:inline define:vars={{ GA_ID }}>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', GA_ID);
-          </script>
-        </>
-      )
-    }
   </head>
   <body>
     {
-      GTM_ID && (
+      medir && (
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -117,6 +108,7 @@ const imagemUrl = new URL(imagem.caminho, Astro.site);
       <slot />
     </main>
     <slot name="rodape" />
+    <AvisoCookies />
 
     <script>
       import '../scripts/whatsapp';

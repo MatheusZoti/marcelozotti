@@ -64,7 +64,7 @@
     position: fixed;
     left: 16px;
     right: 16px;
-    bottom: calc(14px + env(safe-area-inset-bottom));
+    bottom: calc(14px + env(safe-area-inset-bottom) + var(--aviso-altura, 0px)); /* acima do aviso de cookies */
     z-index: 50;
     display: flex;
     align-items: center;

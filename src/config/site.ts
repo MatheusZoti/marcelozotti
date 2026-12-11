@@ -4,9 +4,9 @@
 // e este tem 8 (41 9962-6962). Se mudar, altere apenas esta linha.
 export const WHATSAPP_NUMERO = '554199626962';
 
-// Google Analytics 4 (tag do Google direto no site). Vazio = Analytics desligado.
-// Quando o GTM entrar (Google Ads e Meta), o GA4 pode passar para dentro do GTM: nesse caso,
-// deixe GA_ID vazio aqui, senão as visitas são contadas duas vezes.
+// Google Analytics 4. A tag fica DENTRO do GTM, não no site: o GTM também lê os eventos enviados
+// por gtag(), então com os dois juntos cada conversão contaria em dobro.
+// Aqui o ID só serve para desligar o Analytics na hora em que a pessoa recusa os cookies.
 export const GA_ID = 'G-S7F685SD58';
 
 // Contêiner do Google Tag Manager (conta "Marcelo Zotti", contêiner Web marcelozotti.com.br).

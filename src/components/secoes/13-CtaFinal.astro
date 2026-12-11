@@ -180,6 +180,10 @@ const doisDigitos = (n: number) => String(n).padStart(2, '0');
         ? [MENSAGENS_WHATSAPP.final, ...linhas].join('\n')
         : MENSAGENS_WHATSAPP.final;
       botao.href = linkWhatsApp(mensagem);
+      // as mesmas respostas vão no evento whatsapp_click (scripts/whatsapp.ts)
+      botao.dataset.respostas = JSON.stringify(
+        Object.fromEntries(escolhas.map((escolha) => [escolha.name, escolha.value])),
+      );
     };
 
     // "Pular" vira "Próximo" quando a etapa já tem resposta

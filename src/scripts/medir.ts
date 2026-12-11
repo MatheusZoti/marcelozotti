@@ -1,19 +1,19 @@
 // Registro de eventos para as ferramentas de medição, num lugar só.
-// - dataLayer: o Google Tag Manager (quando entrar) lê daqui para Google Ads e Meta.
-// - gtag: o Google Analytics 4 instalado direto no site (GA_ID em config/site.ts).
-//   O gtag não lê os objetos { event } do dataLayer, por isso o evento vai também por ele.
+// Tudo vai para o dataLayer, e o Google Tag Manager distribui para o Analytics e o Meta
+// (tags e acionadores em docs/medicao.md). Nunca enviar também por gtag(): o GTM lê os dois
+// caminhos e contaria cada evento em dobro.
+import { recusouCookies } from './privacidade';
 
 type EventoDataLayer = { event: string; [chave: string]: unknown };
 
 declare global {
   interface Window {
     dataLayer?: EventoDataLayer[];
-    gtag?: (...args: unknown[]) => void;
   }
 }
 
 export function registrar(evento: string, parametros: Record<string, unknown> = {}): void {
+  if (recusouCookies()) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: evento, ...parametros });
-  window.gtag?.('event', evento, parametros);
 }
