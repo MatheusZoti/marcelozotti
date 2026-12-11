@@ -9,8 +9,9 @@ export const WHATSAPP_NUMERO = '554199626962';
 // deixe GA_ID vazio aqui, senão as visitas são contadas duas vezes.
 export const GA_ID = 'G-S7F685SD58';
 
-// PENDENTE: ID do contêiner do Google Tag Manager (ex.: 'GTM-XXXXXXX'). Vazio = GTM desligado.
-export const GTM_ID = '';
+// Contêiner do Google Tag Manager (conta "Marcelo Zotti", contêiner Web marcelozotti.com.br).
+// Vazio = GTM desligado.
+export const GTM_ID = 'GTM-MCLQB7R9';
 
 // ── Curso "Do Zero às Primeiras Vendas no Mercado Livre" (/curso/ e /curso/obrigado/) ──
 // Link do app da Web do Apps Script da planilha (termina em /exec).
