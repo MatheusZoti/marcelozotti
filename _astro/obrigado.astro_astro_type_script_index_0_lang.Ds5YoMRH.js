@@ -1,0 +1,1 @@
+import{t as e}from"./medir.nrCKfStC.js";document.querySelector(`[data-grupo]`)?.addEventListener(`click`,()=>{e(`entrar_grupo`,{origem:`obrigado`})});

@@ -1,0 +1,1 @@
+import{i as e}from"./privacidade.CEnPGnZC.js";function t(t,n={}){e()||(window.dataLayer=window.dataLayer||[],window.dataLayer.push({event:t,...n}))}export{t};
