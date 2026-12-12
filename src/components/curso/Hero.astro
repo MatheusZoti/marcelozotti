@@ -513,6 +513,7 @@ const quebra = '(min-width: 1024px)';
       mask-image:
         linear-gradient(90deg, transparent 4%, #000 34%),
         linear-gradient(180deg, #000 58%, transparent 96%);
+      mask-composite: intersect; /* sem isto as duas máscaras se somam e o pé da foto corta seco */
     }
 
     .curso-hero__dados {
@@ -560,7 +561,7 @@ const quebra = '(min-width: 1024px)';
     }
     .curso-hero__orbita--2 {
       --flutua: 7.2s;
-      left: 82%;
+      right: 1.5%; /* nunca encosta na borda da tela */
       top: 15%;
     }
     .curso-hero__orbita--3 {
@@ -597,37 +598,47 @@ const quebra = '(min-width: 1024px)';
     }
   }
 
-  /* telas de 1024 a 1279 px: o texto estreita e a foto desliza para a direita, para o Marcelo
-     não encostar no texto; as três placas ficam em coluna, à esquerda dele */
+  /* telas de 1024 a 1279 px (tablet deitado, notebook pequeno): não sobra espaço ao lado do
+     Marcelo para as placas em órbita. Elas viram uma pilha só, alinhada, sobre o pé da foto,
+     longe do rosto, como no celular. A foto cresce para acompanhar a altura do formulário. */
   @media (min-width: 1024px) and (max-width: 1279px) {
-    /* 520 px: largura mínima para o formulário pôr o botão ao lado do e-mail */
+    /* 520 px: largura mínima para o formulário pôr nome e WhatsApp lado a lado */
     .curso-hero__texto {
       max-width: 520px;
     }
 
     .curso-hero__palco {
-      width: 1120px;
-      right: -96px;
+      --foto: 1360px;
+      width: var(--foto);
+      right: min(0px, (100vw - 1240px) * 0.42);
+      z-index: 0; /* as placas ficam por cima da sombra do pé do bloco */
+    }
+
+    .curso-hero__texto {
+      position: relative;
+      z-index: 1;
+    }
+
+    .curso-hero__dados {
+      inset: auto auto 4% 64%;
+      display: grid;
+      gap: 8px;
+      width: 290px;
     }
 
     .curso-hero__orbita--1,
     .curso-hero__orbita--2,
-    .curso-hero__orbita--3,
-    .curso-hero__orbita--4 {
-      left: 52%;
-    }
-    .curso-hero__orbita--1 {
-      top: 14%;
-    }
-    .curso-hero__orbita--2 {
-      top: 38%;
-    }
     .curso-hero__orbita--3 {
-      top: 62%;
+      position: static;
+      animation: none;
     }
 
-    .curso-hero__orbita--2 .curso-hero__dado {
-      --entra-x: -48px;
+    .curso-hero__orbita .curso-hero__dado {
+      --entra-x: 0px;
+      --entra-y: 28px;
+      scale: 1;
+      opacity: 1;
+      background: color-mix(in oklab, var(--navy-noite) 72%, transparent);
     }
   }
 </style>

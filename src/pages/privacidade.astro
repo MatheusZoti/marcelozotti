@@ -1,10 +1,10 @@
 ---
 // /privacidade/ · Política de privacidade e cookies (LGPD). Descreve só o que o site faz de verdade:
 // mudou o formulário, a planilha ou as tags do GTM (docs/medicao.md), atualize aqui também.
-// PENDENTE: o Marcelo revisar o texto e informar, se quiser, razão social/CNPJ e um e-mail de contato.
+// PENDENTE: o Marcelo revisar o texto e informar, se quiser, a razão social.
 import Simbolo from '../assets/logos/simbolo-transparente-p-fundo-escuro.svg';
 import Base from '../layouts/Base.astro';
-import { linkWhatsApp, telefoneFormatado } from '../config/site';
+import { CNPJ, EMAIL_CONTATO, linkWhatsApp, telefoneFormatado } from '../config/site';
 
 const contato = linkWhatsApp('Olá! Vim pela página de privacidade do site e quero falar sobre os meus dados.');
 ---
@@ -23,11 +23,12 @@ const contato = linkWhatsApp('Olá! Vim pela página de privacidade do site e qu
 
   <article class="container privacidade">
     <h1>Política de privacidade</h1>
-    <p class="privacidade__data">Atualizada em 11 de dezembro de 2026</p>
+    <p class="privacidade__data">Atualizada em 12 de dezembro de 2026</p>
 
     <p>
       Esta página explica quais dados o site marcelozotti.com.br coleta, para que servem e como
-      você decide sobre eles. O responsável pelos dados é Marcelo Zotti.
+      você decide sobre eles. O responsável pelos dados é Marcelo Zotti,
+      CNPJ <span class="privacidade__fixo">{CNPJ}</span>.
     </p>
 
     <h2>Lista de espera do curso</h2>
@@ -77,7 +78,8 @@ const contato = linkWhatsApp('Olá! Vim pela página de privacidade do site e qu
     <h2>Seus direitos</h2>
     <p>
       Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar seus
-      dados e sair da lista a qualquer momento. Fale com a equipe pelo WhatsApp
+      dados e sair da lista a qualquer momento. Fale com a equipe pelo e-mail
+      <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a> ou pelo WhatsApp
       <a href={contato} target="_blank" rel="noopener">{telefoneFormatado()}<span class="visualmente-oculto"> (abre o WhatsApp em uma nova aba)</span></a>.
     </p>
 
@@ -126,6 +128,10 @@ const contato = linkWhatsApp('Olá! Vim pela página de privacidade do site e qu
   .privacidade a {
     color: var(--texto);
     text-underline-offset: 3px;
+  }
+
+  .privacidade__fixo {
+    white-space: nowrap;
   }
 
   .privacidade__data {

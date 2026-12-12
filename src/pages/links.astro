@@ -17,6 +17,7 @@ import logo from '../assets/logos/logo-transparente-p-fundo-escuro.svg?url';
 import BotaoWhatsApp from '../components/ui/BotaoWhatsApp.astro';
 import MarcaMercadoLivre from '../components/ui/MarcaMercadoLivre.astro';
 import SimboloIlimita from '../components/ui/SimboloIlimita.astro';
+import { INSTAGRAM_BRAZOTTI_URL } from '../config/site';
 import Base from '../layouts/Base.astro';
 
 const ano = new Date().getFullYear();
@@ -130,7 +131,7 @@ const poeira = Array.from({ length: 10 }, () => ({
           <li class="links__item" style="--i:3">
             <a
               class="placa banner banner--brazotti"
-              href="https://brazotti.com.br/"
+              href={INSTAGRAM_BRAZOTTI_URL}
               target="_blank"
               rel="noopener"
               data-link="brazotti"
@@ -149,7 +150,7 @@ const poeira = Array.from({ length: 10 }, () => ({
                 <span class="rotulo banner__rotulo">Operação própria</span>
                 <span class="banner__titulo">Brazotti Distribuidora</span>
                 <span class="banner__botao">
-                  Visitar o site
+                  Ver no Instagram
                   <span class="banner__seta banner__seta--fora" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
                   <span class="visualmente-oculto">(abre em uma nova aba)</span>
                 </span>

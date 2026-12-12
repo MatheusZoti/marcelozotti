@@ -24,6 +24,11 @@ export const PLANILHA_URL =
 export const GRUPO_WHATSAPP_URL = 'https://chat.whatsapp.com/Jrqp1lwCHuJD52wsjnV1cn';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/marcelozotti_/';
+export const INSTAGRAM_BRAZOTTI_URL = 'https://www.instagram.com/brazotti_/';
+
+// Responsável pelos dados na política de privacidade (informados pelo cliente em 12/12/2026).
+export const EMAIL_CONTATO = 'mentoriazotti@gmail.com';
+export const CNPJ = '69.608.287/0001-33';
 
 // Só com os dois links preenchidos a página /curso/ entra no sitemap.
 // NÃO publique (push na main) antes de preencher os dois.

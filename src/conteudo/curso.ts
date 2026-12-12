@@ -7,21 +7,21 @@
 export const pagina = {
   titulo: 'Do Zero às Primeiras Vendas no Mercado Livre · Lista de espera | Marcelo Zotti',
   descricao:
-    'Curso passo a passo para começar a vender no Mercado Livre com Marcelo Zotti, empresário que vende lá todos os dias. Entre na lista de espera e garanta a condição de fundador.',
+    'Curso passo a passo para começar a vender no Mercado Livre com Marcelo Zotti, empresário que vende lá todos os dias. Entre na lista de espera e garanta a condição da primeira edição.',
 };
 
 export const hero = {
-  selo: 'Lista de espera · Turma de fundadores',
-  tituloAntes: 'Do zero às primeiras vendas no',
+  selo: 'Lista de espera · Alunos da primeira edição',
+  tituloAntes: 'Comece do zero e construa seu negócio no',
   tituloMarca: 'Mercado Livre',
   apoio:
-    'O passo a passo de quem vende lá todos os dias, do produto certo ao primeiro pedido despachado.',
+    'Mesmo sem experiência, aprenda tudo o que precisa para dar seus primeiros passos e começar a vender.',
   // avisos flutuando ao redor do Marcelo, no formato de notificação: ícone, linha forte e detalhe
   dados: [
     { icone: 'modulos', titulo: '4 módulos', detalhe: 'Do zero ao primeiro pedido' },
     { icone: 'aulas', titulo: '16 aulas + bônus', detalhe: 'Em sequência, sem pular etapa' },
-    // confirmado pelo cliente em dez/2026 (slide 2 do módulo 1)
-    { icone: 'pedidos', titulo: '600 mil+ pedidos', detalhe: 'Na operação do Marcelo' },
+    // número atualizado pelo cliente em 12/12/2026
+    { icone: 'pedidos', titulo: '+1 milhão de pedidos', detalhe: 'Na operação do Marcelo' },
   ],
 };
 
@@ -47,8 +47,8 @@ export const dores = {
       resposta: 'Módulo 03 · Anunciar',
     },
   ],
-  franquezaDestaque: 'Não é para quem procura dinheiro fácil.',
-  franqueza: 'É para quem quer aprender a vender do jeito certo, com método e pé no chão.',
+  franquezaDestaque: 'Você não precisa ter experiência para começar.',
+  franqueza: 'Neste curso, você terá um passo a passo prático para superar suas dúvidas e começar a vender com estratégia e segurança.',
 };
 
 export interface Modulo {
@@ -109,51 +109,53 @@ export const modulos = {
 };
 
 export const marcelo = {
-  rotulo: 'Quem ensina',
-  titulo: 'Empresário que ensina o que faz.',
-  tituloLuz: 'Não guru.',
-  // dados do slide 2 do módulo 1, confirmados pelo cliente em dez/2026 (18 anos na indústria
-  // farmacêutica; "maior distribuidora especializada em conexões hidráulicas"; lojas oficiais).
+  rotulo: 'Conheça seu mentor',
+  titulo: 'De um negócio nos fundos de casa',
+  tituloLuz: 'a mais de 1 milhão de pedidos.',
+  // texto enviado pelo cliente em 12/12/2026, resumido para caber no bloco. Ficou de fora
+  // "negócios lucrativos" (o brand book não permite promessa de resultado).
   paragrafos: [
-    'Depois de 18 anos na indústria farmacêutica, o Marcelo abriu a Brazotti Distribuidora nos fundos de casa, durante a pandemia.',
-    'Hoje a Brazotti é a maior distribuidora especializada em conexões hidráulicas do Mercado Livre e da Shopee, com loja oficial nas duas plataformas.',
-    'No curso, ele ensina o que aplica todos os dias na própria operação.',
+    'Após 18 anos na indústria farmacêutica, Marcelo Zotti decidiu empreender. Durante a pandemia, fundou a Brazotti Distribuidora nos fundos de casa e a transformou em referência nacional em vendas online nos marketplaces.',
+    'Hoje, está à frente da maior loja oficial especializada exclusivamente em conexões hidráulicas no Mercado Livre e na Shopee.',
+    'Sua missão é compartilhar os métodos e as estratégias que aplica todos os dias no próprio negócio, ajudando novos empreendedores a começar do zero nos marketplaces.',
   ],
-  selo: 'Fundador da Brazotti Distribuidora',
+  selo: { nome: 'Marcelo Zotti', papel: 'Empresário e mentor de marketplaces' },
   // painel de números: o primeiro é o destaque (placa larga e acesa); o último leva as lojas em etiquetas
   numeros: [
-    // "600 mil+" e as lojas oficiais: confirmados pelo cliente em dez/2026
-    { numero: '600 mil+', rotulo: 'pedidos realizados', detalhe: 'na operação da Brazotti' },
+    // "+1 milhão" (12/12/2026) e as lojas oficiais: confirmados pelo cliente
+    { numero: '+1 milhão', rotulo: 'de pedidos realizados', detalhe: 'na operação da Brazotti' },
     { numero: '6+', rotulo: 'anos vendendo em marketplaces' },
     { numero: '2', rotulo: 'lojas oficiais', lojas: ['Mercado Livre', 'Shopee'] },
   ],
 };
 
-// PENDENTE: o cliente define a condição de fundador (o que é e até quando vale).
+// O cliente trocou "turma de fundadores" por "alunos da primeira edição" (12/12/2026); no código o
+// bloco continua se chamando `fundador`.
+// PENDENTE: o cliente define a condição da primeira edição (o que é e até quando vale).
 export const fundador = {
-  rotulo: 'Turma de fundadores',
+  rotulo: 'Alunos da primeira edição',
   titulo: 'Quem entra agora, entra primeiro.',
   apoio:
-    'A primeira turma tem uma condição especial, só para quem estiver na lista quando as inscrições abrirem.',
+    'A primeira edição tem uma condição especial, só para quem estiver na lista quando as inscrições abrirem.',
   beneficios: [
     {
-      titulo: 'Condição de fundador',
-      texto: 'Uma condição especial de entrada, só para a primeira turma.',
+      titulo: 'Condição da primeira edição',
+      texto: 'Uma condição especial de entrada, só para os primeiros alunos.',
     },
     {
       titulo: 'Acesso antes de todo mundo',
       texto: 'As inscrições abrem primeiro no grupo, antes de qualquer anúncio.',
     },
     {
-      titulo: 'Bônus de fundador',
-      texto: 'Um bônus exclusivo da primeira turma, revelado no grupo.',
+      titulo: 'Bônus da primeira edição',
+      texto: 'Um bônus exclusivo dos primeiros alunos, revelado no grupo.',
     },
   ],
   passosTitulo: 'Como funciona',
   passos: [
     'Deixe seu nome, WhatsApp e e-mail.',
     'Entre no grupo de espera no WhatsApp. É só de avisos.',
-    'Na abertura, você recebe a condição de fundador antes de todo mundo.',
+    'Na abertura, você recebe a condição da primeira edição antes de todo mundo.',
   ],
   botao: 'Quero entrar na lista',
 };
@@ -165,12 +167,12 @@ export const faq = {
     {
       pergunta: 'Quando o curso abre?',
       resposta:
-        'Em breve. A data sai primeiro no grupo de espera, junto com a condição de fundador.',
+        'Em breve. A data sai primeiro no grupo de espera, junto com a condição da primeira edição.',
     },
     {
       pergunta: 'Quanto vai custar?',
       resposta:
-        'O valor será apresentado na abertura. Quem está na lista recebe a condição de fundador antes de todo mundo.',
+        'O valor será apresentado na abertura. Quem está na lista recebe a condição da primeira edição antes de todo mundo.',
     },
     {
       pergunta: 'Preciso ter CNPJ para começar?',
@@ -197,7 +199,7 @@ export const faq = {
 };
 
 export const final = {
-  titulo: 'Garanta seu lugar na turma de fundadores.',
+  titulo: 'Garanta seu lugar entre os alunos da primeira edição.',
   botao: 'Quero entrar na lista',
   apoio: 'Grátis. Leva 20 segundos.',
 };

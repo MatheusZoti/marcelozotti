@@ -1,8 +1,8 @@
 ---
-// Bloco · Turma de fundadores: o bloco aceso. Benefícios em bento (a condição de fundador é a placa
+// Bloco · Alunos da primeira edição: o bloco aceso. Benefícios em bento (a condição da primeira edição é a placa
 // grande; acesso antecipado e bônus empilhados ao lado), o "como funciona" numa linha do tempo
 // acesa e o botão que leva ao formulário do topo da página (o foco laranja da tela).
-// Benefícios e passos só prometem o que a lista entrega: aviso antes, condição da primeira turma.
+// Benefícios e passos só prometem o que a lista entrega: aviso antes, condição da primeira edição.
 import { fundador } from '../../conteudo/curso';
 import BotaoAcao from '../ui/BotaoAcao.astro';
 
@@ -55,7 +55,7 @@ const icones = [
             </span>
             {i === 0 && (
               <span class="numero fundador__selo" aria-hidden="true">
-                1ª turma
+                1ª edição
               </span>
             )}
             <h3 class="fundador__beneficio-titulo">{beneficio.titulo}</h3>
@@ -152,7 +152,7 @@ const icones = [
     animation: mov-sobe 900ms var(--saida) calc(var(--lote, 0ms) + var(--i) * 130ms) backwards;
   }
 
-  /* a placa grande: acesa, com o selo "1ª turma" e o título maior */
+  /* a placa grande: acesa, com o selo "1ª edição" e o título maior */
   .fundador__beneficio--principal {
     position: relative;
     padding: 28px 24px 30px;

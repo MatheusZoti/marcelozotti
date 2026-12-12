@@ -1,7 +1,7 @@
 ---
-// Bloco 5 · Quem ensina: o Marcelo, a história do slide 2 do módulo 1 e os números da operação
+// Bloco 5 · Conheça seu mentor: a história do Marcelo e os números da operação
 // num painel de dados em bento: o destaque (pedidos) numa placa larga e acesa, com o número
-// grande contando ao aparecer; os outros dois lado a lado, e as lojas oficiais em etiquetas.
+// grande; os outros dois lado a lado, e as lojas oficiais em etiquetas.
 // No celular: título, foto, texto e painel; em telas largas, a foto à esquerda.
 import { Picture } from 'astro:assets';
 import fotoMarcelo from '../../assets/fotos/hero-marcelo-retrato.jpg';
@@ -35,7 +35,10 @@ const [destaque, ...outros] = marcelo.numeros;
       />
       <figcaption class="marcelo__selo">
         <span class="marcelo__selo-ponto" aria-hidden="true"></span>
-        {marcelo.selo}
+        <span>
+          <strong>{marcelo.selo.nome}</strong>
+          {marcelo.selo.papel}
+        </span>
       </figcaption>
     </figure>
 
@@ -47,9 +50,7 @@ const [destaque, ...outros] = marcelo.numeros;
       <li class="placa placa--acesa marcelo__dado marcelo__dado--destaque" style="--i:0">
         <span class="marcelo__grade-fundo" aria-hidden="true"></span>
         <span class="marcelo__rotulo">{destaque.rotulo}</span>
-        <span class="numero marcelo__numero" data-contar data-contar-atraso="250">
-          {destaque.numero}
-        </span>
+        <span class="numero marcelo__numero">{destaque.numero}</span>
         {destaque.detalhe && <span class="marcelo__detalhe">{destaque.detalhe}</span>}
       </li>
 
@@ -170,15 +171,20 @@ const [destaque, ...outros] = marcelo.numeros;
     align-items: center;
     gap: 10px;
     max-width: calc(100% - 48px);
-    padding: 9px 14px;
+    padding: 10px 18px 10px 16px;
     border: 1px solid color-mix(in oklab, var(--offwhite) 12%, transparent);
-    border-radius: 999px;
+    border-radius: 16px;
     background: color-mix(in oklab, var(--navy-noite) 55%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     font-size: 0.8125rem;
-    font-weight: 600;
-    white-space: nowrap;
+    line-height: 1.4;
+    color: var(--texto-suave);
+  }
+
+  .marcelo__selo strong {
+    display: block;
+    font-size: 1rem;
     color: var(--offwhite);
   }
 
