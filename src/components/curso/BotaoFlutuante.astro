@@ -1,13 +1,13 @@
 ---
-// Botão flutuante do curso, só no celular: leva ao formulário do fim da página.
-// Aparece depois do hero e some quando um formulário, outro botão laranja ou o rodapé está na
+// Botão flutuante do curso, só no celular: leva ao formulário do topo da página.
+// Aparece depois do hero e some quando o formulário, outro botão laranja ou o rodapé está na
 // tela, para nunca haver dois focos laranja ao mesmo tempo (regra do brand book).
-// Começa escondido: sem JavaScript, os formulários continuam ao alcance da rolagem.
+// Começa escondido: sem JavaScript, o formulário continua ao alcance da rolagem.
 ---
 
 <a
   class="curso-flutuante botao-luz"
-  href="#inscricao-final"
+  href="#inscricao"
   data-curso-flutuante
   tabindex="-1"
   aria-hidden="true"
@@ -25,7 +25,7 @@
     aria-hidden="true"
     focusable="false"
   >
-    <path d="M12 5v13M6 13l6 6 6-6"></path>
+    <path d="M12 19V6M6 11l6-6 6 6"></path>
   </svg>
 </a>
 
@@ -34,7 +34,7 @@
   const celular = window.matchMedia('(max-width: 767px)');
 
   if (botao && 'IntersectionObserver' in window) {
-    // o que, estando na tela, esconde o botão: o hero, os formulários, outros botões laranja
+    // o que, estando na tela, esconde o botão: o hero, o formulário, outros botões laranja
     // e o rodapé
     const bloqueios = [
       ...document.querySelectorAll<HTMLElement>('.curso-hero, .lista, .botao--acao, [data-rodape]'),

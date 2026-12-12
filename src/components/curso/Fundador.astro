@@ -1,7 +1,7 @@
 ---
 // Bloco · Turma de fundadores: o bloco aceso. Benefícios em bento (a condição de fundador é a placa
 // grande; acesso antecipado e bônus empilhados ao lado), o "como funciona" numa linha do tempo
-// acesa e o botão que leva ao formulário do fim da página (o foco laranja da tela).
+// acesa e o botão que leva ao formulário do topo da página (o foco laranja da tela).
 // Benefícios e passos só prometem o que a lista entrega: aviso antes, condição da primeira turma.
 import { fundador } from '../../conteudo/curso';
 import BotaoAcao from '../ui/BotaoAcao.astro';
@@ -81,7 +81,7 @@ const icones = [
       </ol>
 
       <div class="fundador__acao">
-        <BotaoAcao href="#inscricao-final">
+        <BotaoAcao href="#inscricao">
           {fundador.botao}
           <svg
             slot="depois"
@@ -96,7 +96,7 @@ const icones = [
             aria-hidden="true"
             focusable="false"
           >
-            <path d="M12 5v13M6 13l6 6 6-6"></path>
+            <path d="M12 19V6M6 11l6-6 6 6"></path>
           </svg>
         </BotaoAcao>
       </div>

@@ -1,5 +1,5 @@
 ---
-// Formulário da lista de espera do curso (aparece no topo e no fim de /curso/).
+// Formulário da lista de espera do curso (no topo de /curso/; os outros botões da página sobem até ele).
 // Envia para a Planilha Google (Apps Script, PLANILHA_URL). Os nomes dos campos são os que o
 // script espera (scripts/apps-script/lista-de-espera.gs). Comportamento em scripts/lista.ts.
 // Sem JavaScript: POST comum para a planilha, com a validação nativa do navegador.
@@ -8,15 +8,13 @@ import { CHAVES_UTM } from '../../scripts/lista-regras';
 import BotaoAcao from '../ui/BotaoAcao.astro';
 
 interface Props {
-  origem: 'hero' | 'final';
-  /** âncora do formulário (#inscricao, #inscricao-final); prefixa os ids dos campos */
+  origem: 'hero';
+  /** âncora do formulário (#inscricao); prefixa os ids dos campos */
   id: string;
   titulo?: string;
-  /** "Grátis · sem spam" e a nota de privacidade embaixo do botão (o topo da página não mostra) */
-  rodape?: boolean;
 }
 
-const { origem, id, titulo = 'Entre na lista de espera', rodape = true } = Astro.props;
+const { origem, id, titulo = 'Entre na lista de espera' } = Astro.props;
 const campo = (nome: string) => `${id}-${nome}`;
 const pagina = new URL('/curso/', Astro.site).href;
 ---
@@ -122,17 +120,6 @@ const pagina = new URL('/curso/', Astro.site).href;
   {CHAVES_UTM.map((chave) => <input type="hidden" name={chave} value="" />)}
 
   <p class="lista__status" role="status" data-lista-status></p>
-  {
-    rodape && (
-      <p class="lista__rodape">
-        <span class="lista__nota">Grátis · sem spam</span>
-        <span class="lista__privacidade">
-          Seu nome, WhatsApp e e-mail servem só para avisos sobre o curso.
-          <a href="/privacidade/">Política de privacidade</a>
-        </span>
-      </p>
-    )
-  }
 </form>
 
 <script>
@@ -145,10 +132,23 @@ const pagina = new URL('/curso/', Astro.site).href;
     gap: 12px;
     padding: 20px 18px 16px;
     text-align: left;
-    /* os campos se arrumam pela largura do próprio formulário (topo ou fim da página) */
+    /* os campos se arrumam pela largura do próprio formulário */
     container-type: inline-size;
-    /* quem chega por #inscricao-final não fica com o formulário colado na borda da tela */
+    /* quem chega por #inscricao não fica com o formulário colado na borda da tela */
     scroll-margin-top: 24px;
+  }
+
+  /* chegou por um botão da página: a borda acende uma vez, para mostrar onde preencher */
+  .lista:target {
+    animation: lista-chegada 1600ms ease-out 900ms;
+  }
+
+  @keyframes lista-chegada {
+    30% {
+      box-shadow:
+        0 0 0 4px color-mix(in oklab, var(--azul-luz) 70%, transparent),
+        0 0 90px var(--azul);
+    }
   }
 
   .lista__campos {
@@ -278,28 +278,6 @@ const pagina = new URL('/curso/', Astro.site).href;
 
   .lista[aria-busy='true'] .lista__botao {
     cursor: progress;
-  }
-
-  /* "Grátis · sem spam" e a nota de privacidade juntos, sem roubar espaço do formulário */
-  .lista__rodape {
-    display: grid;
-    gap: 4px;
-    text-align: center;
-  }
-
-  .lista__nota {
-    font-family: var(--fonte-mono);
-    font-size: var(--fs-rotulo);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--texto-suave);
-  }
-
-  .lista__privacidade {
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: var(--texto-apagado);
-    text-wrap: balance; /* duas linhas parecidas, nunca uma palavra sozinha embaixo */
   }
 
   .lista__isca {

@@ -1,131 +1,187 @@
 ---
-// Bloco 8 · CTA final: o feixe volta, o resumo do curso em mono e o formulário de novo.
-// É o destino do botão do bloco de fundador e do botão flutuante (#inscricao-final).
+// Bloco 8 · CTA final: um banner só, com a foto do Marcelo ao fundo, uma frase e o botão que
+// sobe até o formulário do topo (#inscricao), o único da página. No computador, texto à esquerda
+// e Marcelo à direita; no celular, um cartaz: frase em cima, Marcelo no meio, botão embaixo.
+import { getImage } from 'astro:assets';
+import fotoLarga from '../../assets/fotos/curso-hero-desktop.webp';
+import fotoAlta from '../../assets/fotos/curso-hero-mobile.webp';
 import { final } from '../../conteudo/curso';
-import Formulario from './Formulario.astro';
+import BotaoAcao from '../ui/BotaoAcao.astro';
+
+const larga = await getImage({ src: fotoLarga, widths: [1024, 1366, 1672], format: 'webp' });
+const alta = await getImage({ src: fotoAlta, widths: [480, 720, 941], format: 'webp' });
+const fallback = await getImage({ src: fotoAlta, width: 720, format: 'jpg' });
 ---
 
 <section class="bloco final" aria-labelledby="final-titulo">
-  <div class="final__luz" aria-hidden="true">
-    <div class="feixe final__feixe"></div>
-    <div class="final__brilho"></div>
-  </div>
+  <div class="container">
+    <div class="final__banner" data-revelar>
+      <picture>
+        <source
+          media="(min-width: 768px)"
+          type="image/webp"
+          srcset={larga.srcSet.attribute}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+        />
+        <source type="image/webp" srcset={alta.srcSet.attribute} sizes="100vw" />
+        <img
+          class="final__foto"
+          src={fallback.src}
+          width="941"
+          height="1672"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
 
-  <div class="container final__grade">
-    <header class="final__topo" data-revelar>
-      <p class="rotulo rotulo-digita" style={`--letras: ${final.rotulo.length}`}>{final.rotulo}</p>
-      <h2 id="final-titulo" class="final__titulo entra">{final.titulo}</h2>
-      <p class="numero final__resumo entra">
-        {
-          final.resumo.map((item, i) => (
-            <>
-              {i > 0 && <span aria-hidden="true"> · </span>}
-              <span class="final__resumo-item">{item}</span>
-            </>
-          ))
-        }
-      </p>
-      <p class="final__apoio entra">{final.apoio}</p>
-    </header>
-
-    <div class="final__form" data-revelar>
-      <Formulario origem="final" id="inscricao-final" />
+      <div class="final__texto">
+        <h2 id="final-titulo" class="final__titulo entra">{final.titulo}</h2>
+        <div class="final__acao entra">
+          <BotaoAcao href="#inscricao" class="final__botao">
+            {final.botao}
+            <svg
+              slot="depois"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 19V6M6 11l6-6 6 6"></path>
+            </svg>
+          </BotaoAcao>
+          <p class="final__apoio">{final.apoio}</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .final {
-    overflow: clip;
-    background:
-      radial-gradient(100% 70% at 70% 100%, color-mix(in oklab, var(--azul) 20%, transparent), transparent 70%),
-      linear-gradient(180deg, var(--navy-noite), var(--navy-profundo));
+    background: linear-gradient(180deg, var(--navy-noite), var(--navy-profundo));
   }
 
-  /* ---------- Luz: o feixe do hero volta, do outro lado ---------- */
-  .final__luz {
+  .final__banner {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    min-height: 570px;
+    border: 1px solid color-mix(in oklab, var(--azul-fio) 55%, transparent);
+    border-radius: 28px;
+    box-shadow: 0 0 80px -20px color-mix(in oklab, var(--azul) 80%, transparent);
+  }
+
+  /* a foto inteira sai do fluxo: só o texto ocupa a grade */
+  .final__banner picture {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .final__foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+    /* a luz do banner acende quando ele chega na tela */
+    animation: final-acende 1600ms var(--saida) var(--lote, 0ms) backwards;
+  }
+
+  @keyframes final-acende {
+    from {
+      scale: 1.08;
+      filter: brightness(0.25);
+    }
+  }
+
+  /* sombra só onde há texto: em cima e embaixo no celular, à esquerda no computador */
+  .final__banner::before {
+    content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 80%, transparent 100%);
-  }
-
-  .final__feixe {
-    --feixe-largura: 320px;
-    --feixe-x: 30%;
-    --feixe-y: -10%;
-    --feixe-altura: 140%;
-  }
-
-  .final__brilho {
-    position: absolute;
-    left: 50%;
-    top: 70%;
-    width: 560px;
-    height: 560px;
-    translate: -50% -50%;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in oklab, var(--azul) 30%, transparent),
-      transparent
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--navy-noite) 70%, transparent),
+      transparent 34%,
+      transparent 60%,
+      var(--navy-noite) 96%
     );
   }
 
-  .final__grade {
-    display: grid;
-    gap: 36px;
-  }
-
-  .final__topo {
-    display: grid;
-    gap: 14px;
+  .final__texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 22px 22px;
   }
 
   .final__titulo {
     font-size: var(--fs-h2);
-    max-width: 16ch;
   }
 
-  .final__resumo {
-    font-size: 0.875rem;
-    letter-spacing: 0;
-    color: var(--azul-luz);
-  }
-
-  .final__resumo-item {
-    white-space: nowrap;
+  .final__acao {
+    --lote: 120ms;
+    display: grid;
+    gap: 12px;
+    text-align: center;
   }
 
   .final__apoio {
-    max-width: 30rem;
-    font-size: var(--fs-lead);
-    color: var(--texto-suave);
+    font-size: 1rem;
+    color: var(--offwhite);
   }
 
-  .final__form {
-    animation: mov-sobe 1000ms var(--saida) calc(var(--lote, 0ms) + 200ms) backwards;
+  @media (min-width: 768px) {
+    .final__banner {
+      min-height: 440px;
+    }
+
+    .final__foto {
+      object-position: 100% 12%;
+    }
+
+    .final__banner::before {
+      background: linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--navy-noite) 82%, transparent),
+        transparent 62%
+      );
+    }
+
+    .final__texto {
+      justify-content: center;
+      gap: 32px;
+      width: 58%;
+      padding: 48px 0 48px 40px;
+    }
+
+    .final__acao {
+      justify-items: start;
+      text-align: left;
+    }
   }
 
-  /* ---------- Telas largas: chamada à esquerda, formulário à direita ---------- */
   @media (min-width: 1024px) {
-    .final__grade {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
-      gap: 72px;
-      align-items: center;
+    .final__banner {
+      min-height: 500px;
     }
 
-    .final__feixe {
-      --feixe-largura: 420px;
-      --feixe-x: 72%;
-      --feixe-y: -30%;
-      --feixe-altura: 170%;
+    .final__texto {
+      padding-left: 64px;
     }
 
-    .final__brilho {
-      left: 74%;
-      top: 55%;
-      width: 760px;
-      height: 760px;
+    .final__titulo {
+      max-width: 13ch;
+      font-size: clamp(2.75rem, 1.2rem + 2.9vw, 3.75rem);
     }
   }
 </style>

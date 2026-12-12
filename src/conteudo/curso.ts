@@ -197,10 +197,9 @@ export const faq = {
 };
 
 export const final = {
-  rotulo: 'Lista de espera',
   titulo: 'Garanta seu lugar na turma de fundadores.',
-  resumo: ['4 módulos', '16 aulas + bônus'],
-  apoio: 'Leva 20 segundos. Na próxima tela, você entra no grupo.',
+  botao: 'Quero entrar na lista',
+  apoio: 'Grátis. Leva 20 segundos.',
 };
 
 export const rodape = {

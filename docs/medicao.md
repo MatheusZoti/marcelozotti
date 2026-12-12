@@ -11,7 +11,7 @@ Não instale GA4 nem Pixel direto no site: o GTM lê os dois caminhos e cada con
 
 | Evento | Onde | Parâmetros | GA4 | Meta | Google Ads |
 |---|---|---|---|---|---|
-| `generate_lead` | `/curso/`, depois que a planilha confirma | `origem` (hero, final), `formulario` | sim | `Lead` | Curso - Inscricao na lista de espera |
+| `generate_lead` | `/curso/`, depois que a planilha confirma | `origem` (hero), `formulario` | sim | `Lead` | Curso - Inscricao na lista de espera |
 | `entrar_grupo` | `/curso/obrigado/`, clique no botão do grupo | `origem` | sim | `CompleteRegistration` | Curso - Entrada no grupo do WhatsApp |
 | `whatsapp_click` | botões de WhatsApp | `cta`; no botão final, também `momento`, `formato`, `marketplace` | sim | `Contact` | Mentoria - Clique no WhatsApp |
 | `lista_erro` | `/curso/`, o envio falhou | `origem`, `motivo` | sim | não | não |
