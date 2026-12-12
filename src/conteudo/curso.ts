@@ -52,35 +52,31 @@ export const dores = {
 };
 
 export interface Modulo {
-  numero: string;
   nome: string;
-  tema: string;
+  /** o que a pessoa leva, embaixo de "Você sai com": curto, uma linha ou duas */
+  saiCom: string;
   aulas: string[];
   bonus?: string;
-  resultado: string;
 }
 
+// Na tela aparecem só o nome e o "Você sai com"; as aulas abrem no toque (Modulos.astro).
 export const modulos = {
-  rotulo: 'O caminho',
-  titulo: '4 módulos, do primeiro passo ao primeiro pedido despachado.',
-  apoio: 'Uma sequência pensada para você sair de cada módulo com algo pronto.',
+  titulo: 'Do primeiro passo ao primeiro pedido, em 4 módulos.',
+  saiCom: 'Você sai com',
   lista: [
     {
-      numero: '01',
       nome: 'Entender',
-      tema: 'Plataforma e primeiros passos',
+      saiCom: 'Sua conta criada.',
       aulas: [
         'Por que vender no Mercado Livre',
         'Como acontece uma venda (e quando o dinheiro cai)',
         'Preparando a empresa e a conta (CPF, MEI ou LTDA)',
       ],
       bonus: 'Programa Decola, o atalho oficial para começar',
-      resultado: 'Sua conta criada e o formato da empresa decidido.',
     },
     {
-      numero: '02',
       nome: 'Analisar',
-      tema: 'Produto e precificação',
+      saiCom: 'Produto escolhido e preço calculado.',
       aulas: [
         'Onde encontrar o produto',
         'Como escolher o produto certo',
@@ -88,33 +84,28 @@ export const modulos = {
         'Quanto custa vender no Mercado Livre',
         'Calculando o preço e aprovando o produto',
       ],
-      resultado: 'Um produto validado e o preço calculado.',
     },
     {
-      numero: '03',
       nome: 'Anunciar',
-      tema: 'Anúncios que vendem',
+      saiCom: 'Seu anúncio no ar.',
       aulas: [
         'Anúncio profissional, seu melhor vendedor',
         'Títulos e fotos que atraem cliques',
         'Os detalhes que fazem o anúncio vender mais',
         'Criando um anúncio do zero, na prática',
       ],
-      resultado: 'Seu anúncio no ar, no nível Profissional.',
     },
     {
-      numero: '04',
       nome: 'Operar',
-      tema: 'Gestão e crescimento',
+      saiCom: 'Uma rotina para vender e despachar.',
       aulas: [
         'As primeiras vendas e as perguntas que viram venda',
         'Vendeu! Do pedido ao despacho sem erros',
         'Sua reputação vale dinheiro',
         'A rotina de um vendedor de sucesso',
       ],
-      resultado: 'Uma rotina para vender, despachar e cuidar da reputação.',
     },
-  ] satisfies Modulo[],
+  ] as Modulo[],
 };
 
 export const marcelo = {
