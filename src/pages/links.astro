@@ -75,8 +75,8 @@ const poeira = Array.from({ length: 10 }, () => ({
         </h1>
 
         <p class="links__bio">
-          Empresário que ensina o que aplica. Fundador da Brazotti Distribuidora, há mais de 6 anos
-          vendendo em marketplaces.
+          <strong>Seu negócio no Mercado&nbsp;Livre começa aqui.</strong>
+          Aprenda na prática a vender com quem já realizou mais de 1 milhão de pedidos.
         </p>
       </header>
 
@@ -119,9 +119,9 @@ const poeira = Array.from({ length: 10 }, () => ({
               </span>
               <span class="banner__texto">
                 <span class="rotulo banner__rotulo">Mentoria individual</span>
-                <span class="banner__titulo">Aprenda com o Marcelo, <span class="banner__luz">1:1 e ao vivo.</span></span>
+                <span class="banner__titulo">Venda mais no Mercado&nbsp;Livre <span class="banner__luz">com mentoria individual.</span></span>
                 <span class="banner__botao">
-                  Conhecer
+                  Quero ser mentorado
                   <span class="banner__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span>
                 </span>
               </span>
@@ -380,8 +380,14 @@ const poeira = Array.from({ length: 10 }, () => ({
 
   .links__bio {
     max-width: 24rem;
-    color: var(--texto-suave);
+    color: var(--texto);
+    text-wrap: balance;
     animation: mov-sobe 1000ms var(--saida) 700ms backwards;
+  }
+
+  .links__bio strong {
+    display: block;
+    font-weight: 700;
   }
 
   /* ---------- Lista de links ---------- */
@@ -657,7 +663,31 @@ const poeira = Array.from({ length: 10 }, () => ({
 
   /* --- mentoria: o Marcelo à esquerda, com os feixes azuis da foto --- */
   .banner--mentoria {
-    --visual: 44%;
+    --visual: 40%;
+  }
+
+  .banner--mentoria .banner__texto {
+    width: calc(100% - var(--visual) + 10%);
+    padding-right: 12px;
+  }
+
+  /* acompanha a largura da tela para o título ficar em 2 linhas também no celular */
+  .banner--mentoria .banner__titulo {
+    font-size: clamp(0.9375rem, 4.4vw, 1.1875rem);
+  }
+
+  /* celulares muito estreitos: o botão encolhe e o título pode ir para 3 linhas, sem sair da placa */
+  @media (max-width: 359px) {
+    .banner--mentoria .banner__texto {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .banner--mentoria .banner__botao {
+      gap: 6px;
+      padding-left: 10px;
+      font-size: 0.6875rem;
+      letter-spacing: 0;
+    }
   }
 
   .banner--mentoria :global(.banner__foto) {
