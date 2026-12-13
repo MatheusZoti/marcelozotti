@@ -1,0 +1,1 @@
+import{t as e}from"./medir.nrCKfStC.js";document.addEventListener(`click`,t=>{let n=t.target.closest(`a[data-link]`);n&&e(`link_click`,{destino:n.dataset.link})});
