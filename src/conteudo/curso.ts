@@ -51,6 +51,40 @@ export const dores = {
   franqueza: 'Neste curso, você terá um passo a passo prático para superar suas dúvidas e começar a vender com estratégia e segurança.',
 };
 
+// Depoimentos em vídeo (src/assets/depoimentos/, gerados por scripts/depoimentos/gerar.sh).
+// Os três falam da MENTORIA do Marcelo, não do curso (que ainda não abriu): a seção precisa dizer isso.
+// Frases literais dos vídeos; a descrição é só o que cada um conta de si. Sem frase sobre renda
+// (o brand book não permite promessa de resultado).
+export const depoimentos = {
+  rotulo: 'Depoimentos',
+  titulo: 'Quem já aprendeu com o Marcelo conta como foi.',
+  apoio: 'Relatos de quem passou pela mentoria dele. Toque para assistir.',
+  nota: 'Relatos pessoais sobre a mentoria. Não são promessa de resultado.',
+  lista: [
+    {
+      id: 'isa',
+      nome: 'Isa',
+      quem: 'Já trabalhava com marketplaces',
+      frase: 'Tenho muito mais conhecimento e segurança.',
+      duracao: '0:44',
+    },
+    {
+      id: 'alexandre',
+      nome: 'Alexandre',
+      quem: 'Primeira vez no e-commerce',
+      frase: 'Eu entrei de cabeça, sem saber de nada mesmo. O Marcelo foi fundamental.',
+      duracao: '1:42',
+    },
+    {
+      id: 'guilherme',
+      nome: 'Guilherme',
+      quem: 'Executivo e treinador de vendas',
+      frase: 'Ele realmente pega na mão.',
+      duracao: '1:35',
+    },
+  ],
+} as const;
+
 export interface Modulo {
   nome: string;
   /** o que a pessoa leva, embaixo de "Você sai com": curto, uma linha ou duas */

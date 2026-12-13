@@ -1,0 +1,381 @@
+---
+// Bloco 3 · Depoimentos: três vídeos verticais, logo depois de "Para quem é".
+// Nada de vídeo carrega com a página: só as capas (e quando chegam perto da tela). O toque cria o
+// player no lugar da capa, com a legenda já gravada na imagem. Um vídeo por vez; quando acaba, a
+// capa volta. Sem JavaScript, o toque abre o próprio arquivo do vídeo.
+// Celular e tablet em pé: trilho que desliza para o lado, com a ponta do próximo à vista. Telas
+// largas: os três lado a lado. O play fica no pé, ao lado do nome, para nunca cobrir o rosto, e é
+// azul: o laranja continua só na ação da página.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { depoimentos } from '../../conteudo/curso';
+
+const capas = import.meta.glob<{ default: ImageMetadata }>('../../assets/depoimentos/*.jpg', {
+  eager: true,
+});
+const videos = import.meta.glob<string>('../../assets/depoimentos/*.mp4', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const arquivo = (id: string, tipo: string) => `../../assets/depoimentos/${id}.${tipo}`;
+---
+
+<section class="bloco depoimentos" aria-labelledby="depoimentos-titulo">
+  <div class="depoimentos__feixe" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="bloco__topo" data-revelar>
+      <p class="rotulo rotulo-digita" style={`--letras: ${depoimentos.rotulo.length}`}>
+        {depoimentos.rotulo}
+      </p>
+      <h2 id="depoimentos-titulo" class="bloco__titulo entra">{depoimentos.titulo}</h2>
+      <p class="bloco__apoio entra">{depoimentos.apoio}</p>
+    </header>
+
+    <ul class="depoimentos__trilho" role="list" data-revelar>
+      {
+        depoimentos.lista.map((item, i) => (
+          <li class="depoimento" style={`--i:${i}`} data-depoimento={item.id}>
+            <a class="depoimento__capa" href={videos[arquivo(item.id, 'mp4')]}>
+              <Picture
+                src={capas[arquivo(item.id, 'jpg')].default}
+                formats={['avif', 'webp']}
+                widths={[360, 540, 720]}
+                sizes="(min-width: 1024px) 380px, (min-width: 420px) 320px, 76vw"
+                alt=""
+                loading="lazy"
+              />
+              <span class="numero depoimento__duracao" aria-hidden="true">
+                {item.duracao}
+              </span>
+              <span class="depoimento__texto">
+                <span class="visualmente-oculto">
+                  Assistir ao depoimento em vídeo, {item.duracao}:
+                </span>
+                <q class="depoimento__frase">{item.frase}</q>
+                <span class="depoimento__pe">
+                  <span class="depoimento__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M8 5.2v13.6L19 12 8 5.2Z" />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong class="depoimento__nome">{item.nome}</strong>
+                    <span class="depoimento__quem">{item.quem}</span>
+                  </span>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="depoimentos__nota">{depoimentos.nota}</p>
+  </div>
+</section>
+
+<script>
+  import { registrar } from '../../scripts/medir';
+
+  const itens = document.querySelectorAll<HTMLElement>('[data-depoimento]');
+
+  const fechar = (item: HTMLElement) => {
+    const video = item.querySelector('video');
+    if (!video) return;
+    const comFoco = item.contains(document.activeElement);
+    video.pause();
+    video.remove();
+    item.classList.remove('depoimento--tocando');
+    if (comFoco) item.querySelector('a')?.focus({ preventScroll: true });
+  };
+
+  itens.forEach((item) => {
+    const capa = item.querySelector<HTMLAnchorElement>('.depoimento__capa');
+    if (!capa) return;
+
+    capa.addEventListener('click', (evento) => {
+      // Ctrl/Cmd + clique continua abrindo o arquivo em outra aba
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+      evento.preventDefault();
+      itens.forEach(fechar);
+
+      const video = document.createElement('video');
+      video.className = 'depoimento__video';
+      video.src = capa.href;
+      video.poster = capa.querySelector('img')?.currentSrc ?? '';
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute(
+        'aria-label',
+        `Depoimento de ${item.querySelector('.depoimento__nome')?.textContent ?? ''}`,
+      );
+      video.addEventListener('ended', () => {
+        if (document.fullscreenElement === video) void document.exitFullscreen();
+        fechar(item);
+      });
+      item.append(video);
+      item.classList.add('depoimento--tocando');
+      item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      video.focus({ preventScroll: true });
+      // se o navegador barrar o início automático, os controles já estão na tela
+      video.play().catch(() => {});
+
+      registrar('depoimento_play', { depoimento: item.dataset.depoimento });
+    });
+  });
+</script>
+
+<style>
+  .depoimentos {
+    overflow: clip;
+    background: var(--navy-noite);
+  }
+
+  /* um feixe a 67,5° acende atrás das capas */
+  .depoimentos__feixe {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(60% 46% at 50% 66%, color-mix(in oklab, var(--azul) 30%, transparent), transparent 72%),
+      linear-gradient(
+        calc(var(--desvio-luz) + 90deg),
+        transparent 42%,
+        color-mix(in oklab, var(--azul-luz) 9%, transparent) 50%,
+        transparent 58%
+      );
+    mask-image: linear-gradient(180deg, transparent, #000 24%, #000 76%, transparent);
+    pointer-events: none;
+  }
+
+  /* ---------- Celular: trilho que desliza, sangrando até as bordas da tela ---------- */
+  .depoimentos__trilho {
+    display: flex;
+    gap: 14px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 6px var(--gutter) 22px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .depoimentos__trilho::-webkit-scrollbar {
+    display: none;
+  }
+
+  .depoimento {
+    position: relative;
+    flex: none;
+    width: min(76vw, 320px);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--offwhite) 14%, transparent);
+    border-radius: 24px;
+    background: var(--navy-profundo);
+    scroll-snap-align: center;
+    animation: mov-sobe 1000ms var(--saida) calc(var(--lote, 0ms) + 120ms + var(--i) * 130ms) backwards;
+    transition:
+      border-color 400ms ease,
+      box-shadow 400ms ease,
+      opacity 400ms ease;
+  }
+
+  .depoimento__capa {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    color: var(--offwhite);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .depoimento__capa:focus-visible {
+    outline: 3px solid var(--azul-luz);
+    outline-offset: -4px;
+  }
+
+  .depoimento__capa :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 900ms var(--saida);
+  }
+
+  /* degradê navy no pé (brand book): a frase e o nome sempre legíveis */
+  .depoimento__capa::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--navy-noite) 30%, transparent),
+      transparent 24%,
+      transparent 48%,
+      color-mix(in oklab, var(--navy-noite) 88%, transparent) 78%,
+      var(--navy-noite)
+    );
+  }
+
+  .depoimento__duracao,
+  .depoimento__texto {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .depoimento__duracao {
+    top: 16px;
+    right: 16px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--navy-noite) 72%, transparent);
+    font-size: 0.8125rem;
+  }
+
+  .depoimento__texto {
+    inset: auto 18px 20px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .depoimento__frase {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    quotes: '“' '”';
+    text-wrap: balance;
+  }
+
+  .depoimento__pe {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .depoimento__play {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid color-mix(in oklab, var(--offwhite) 45%, transparent);
+    border-radius: 50%;
+    background: var(--azul);
+    box-shadow: 0 0 34px color-mix(in oklab, var(--azul) 80%, transparent);
+    transition: scale 400ms var(--mola);
+  }
+
+  .depoimento__play svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+  }
+
+  .depoimento__nome,
+  .depoimento__quem {
+    display: block;
+    line-height: 1.35;
+  }
+
+  .depoimento__nome {
+    font-size: 1rem;
+  }
+
+  .depoimento__quem {
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--offwhite) 80%, var(--navy));
+  }
+
+  .depoimento :global(.depoimento__video) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--navy-noite);
+    object-fit: contain;
+  }
+
+  /* tocando: a placa acende e as outras baixam a luz */
+  .depoimento--tocando {
+    border-color: var(--azul-fio);
+    box-shadow: 0 0 46px color-mix(in oklab, var(--azul) 50%, transparent);
+  }
+
+  .depoimento--tocando .depoimento__capa {
+    visibility: hidden;
+  }
+
+  .depoimentos__trilho:has(.depoimento--tocando) .depoimento:not(.depoimento--tocando) {
+    opacity: 0.5;
+  }
+
+  /* o botão flutuante do celular cobriria os controles do vídeo */
+  :global(body:has(.depoimento--tocando) .curso-flutuante) {
+    visibility: hidden;
+  }
+
+  @media (hover: hover) {
+    .depoimento:hover {
+      border-color: color-mix(in oklab, var(--azul-fio) 80%, transparent);
+    }
+
+    .depoimento:hover .depoimento__capa :global(img) {
+      scale: 1.04;
+    }
+
+    .depoimento:hover .depoimento__play {
+      scale: 1.1;
+    }
+  }
+
+  .depoimentos__nota {
+    margin-top: 6px;
+    font-size: var(--fs-pequeno);
+    color: var(--texto-apagado);
+  }
+
+  /* ---------- Telas largas: os três lado a lado ---------- */
+  @media (min-width: 1024px) {
+    .depoimentos__trilho {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .depoimento {
+      width: auto;
+    }
+
+    .depoimento__texto {
+      inset: auto 22px 24px;
+    }
+
+    .depoimento__frase {
+      font-size: 1.3125rem;
+    }
+
+    .depoimentos__nota {
+      margin-top: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .depoimento,
+    .depoimento__play,
+    .depoimento__capa :global(img) {
+      transition: none;
+    }
+  }
+</style>

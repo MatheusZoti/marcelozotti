@@ -2,6 +2,8 @@
 referencias/
 Fotos do profissional/
 videos/
+# originais dos depoimentos (centenas de MB): só as versões web entram no Git
+*.MOV
 site/
 selo-garantia-7-dias.png
 

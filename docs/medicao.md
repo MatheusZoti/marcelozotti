@@ -16,6 +16,7 @@ Não instale GA4 nem Pixel direto no site: o GTM lê os dois caminhos e cada con
 | `whatsapp_click` | botões de WhatsApp | `cta`; no botão final, também `momento`, `formato`, `marketplace` | sim | `Contact` | Mentoria - Clique no WhatsApp |
 | `lista_erro` | `/curso/`, o envio falhou | `origem`, `motivo` | sim | não | não |
 | `link_click` | `/links/` e 404 | `destino` | sim | não | não |
+| `depoimento_play` | `/curso/`, play num depoimento | `depoimento` (isa, alexandre, guilherme) | **ainda não**: falta incluir no acionador do GTM | não | não |
 | `pagina_404` | 404 | `caminho`, `origem` | sim | não | não |
 
 O clique no WhatsApp ou no grupo não garante que a conversa começou ou que a pessoa entrou.
